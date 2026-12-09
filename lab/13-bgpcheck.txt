@@ -1,0 +1,12 @@
+now Tue Dec  8 04:54:23 UTC 2026
+Dec  8 04:52:23.532616 spine2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:54:03.373160 spine2 ERR #orchagent: message repeated 119 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:54:03.402058 spine2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:54:06.569363 spine2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:54:07.402056 spine2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+  BGP state = Established, up for 00:02:17
+    Notifications:          0          4
+  Connections established 6; dropped 5
+  Last reset never
+Local host: 10.0.2.6, Local port: 179
+Foreign host: 10.0.2.7, Foreign port: 39368

@@ -1,0 +1,18 @@
+=== APPL
+protocol
+bgp
+nexthop
+10.0.1.0,10.0.2.0,10.0.3.0,10.0.4.0
+ifname
+Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight
+1,1,1,1
+=== NEIGH
+neigh
+aa:c1:ab:52:55:c2
+family
+IPv4
+=== ASIC_ROUTE
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"192.168.2.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID
+oid:0x50000000005f7

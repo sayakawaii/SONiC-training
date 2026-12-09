@@ -1,0 +1,110 @@
+=== APPL LAG*
+
+=== ASIC LAG / LAG_MEMBER
+=== CONFIG PORTCHANNEL
+
+=== sairedis.rec head
+2026-11-30.03:32:31.610216|#|recording on: /var/log/swss/sairedis.rec
+2026-11-30.03:32:31.610278|a|INIT_VIEW
+2026-11-30.03:32:31.619656|A|SAI_STATUS_SUCCESS
+2026-11-30.03:32:31.629425|c|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_INIT_SWITCH=true|SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY=0x56f843a1b580|SAI_SWITCH_ATTR_SWITCH_SHUTDOWN_REQUEST_NOTIFY=0x56f843a1b480|SAI_SWITCH_ATTR_SRC_MAC_ADDRESS=6E:24:9B:4F:A5:5D
+2026-11-30.03:32:32.028666|g|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_DEFAULT_VIRTUAL_ROUTER_ID=oid:0x0
+total 5344
+drwxr-xr-x 2 root root    4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root    4096 Nov 30 03:32 ..
+-rw-r--r-- 1 root root 5413896 Dec  8 04:39 sairedis.rec
+-rw-r--r-- 1 root root   36964 Dec  8 04:39 swss.rec
+=== sairedis boot: port create
+2026-11-30.03:32:34.711276|C|SAI_OBJECT_TYPE_PORT||oid:0x1000000000148|SAI_PORT_ATTR_HW_LANE_LIST=4:1,2,3,4|SAI_PORT_ATTR_SPEED=100000|SAI_PORT_ATTR_HOST_TX_SIGNAL_ENABLE=false||oid:0x1000000000149|SA
+0
+2026-11-30.03:32:32.161419|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_HOSTIF|ATTR_ID=SAI_HOSTIF_ATTR_QUEUE
+2026-11-30.03:32:32.161860|Q|attribute_capability|SAI_STATUS_SUCCESS|OBJECT_TYPE=SAI_OBJECT_TYPE_HOSTIF|ATTR_ID=SAI_HOSTIF_ATTR_QUEUE|CREATE_IMP=true|SET_IMP=true|GET_IMP=true
+=== sairedis LAG
+2026-11-30.03:32:32.084073|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_LAG|ATTR_ID=SAI_LAG_ATTR_TPID
+2026-11-30.03:32:32.084840|Q|attribute_capability|SAI_STATUS_SUCCESS|OBJECT_TYPE=SAI_OBJECT_TYPE_LAG|ATTR_ID=SAI_LAG_ATTR_TPID|CREATE_IMP=true|SET_IMP=true|GET_IMP=true
+2026-11-30.03:32:32.258712|G|SAI_STATUS_SUCCESS|SAI_SWITCH_ATTR_SUPPORTED_OBJECT_TYPE_LIST=8:SAI_OBJECT_TYPE_PORT,SAI_OBJECT_TYPE_LAG,SAI_OBJECT_TYPE_TAM,SAI_OBJECT_TYPE_TAM_COLLECTOR,SAI_OBJECT_TYPE_TAM_REPORT,SAI_OBJECT_TYPE_TAM_TRANSPORT,SAI_OBJEC
+=== syslog addPortBulk
+Nov 30 03:32:32.153166 leaf2 NOTICE #orchagent: :- initializePorts: Get 6 ports
+Nov 30 03:32:35.162761 leaf2 NOTICE #orchagent: :- addPortBulk: Created ports: 281474976710984,281474976710985,281474976710986,281474976710987,281474976710988,281474976710989,281474976710990,281474976710991,281474976710992,281474976710993,281474976710994,281474976710995,281474976710996,281474976710997,281474976710998,281474976710999,281474976711000,281474976711001,281474976711002,281474976711003,281474976711004,281474976711005,281474976711006,281474976711007,281474976711008,281474976711009
+=== syslog portsyncd startup lines
+Nov 30 03:32:27.011333 leaf2 NOTICE #portsyncd: :- handlePortConfigFromConfigDB: Getting port configuration from ConfigDB...
+Nov 30 03:32:33.616183 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:0 oper:0 addr:12:f3:8d:89:b1:73 ifindex:3 master:0 type:tun flags:4098
+Nov 30 03:32:33.616475 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet0(ok:down) to state db
+Nov 30 03:32:33.616508 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:4098
+Nov 30 03:32:33.616670 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet0(ok:down) to state db
+Nov 30 03:32:33.983682 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet4 admin:0 oper:0 addr:12:14:92:ac:4a:e4 ifindex:4 master:0 type:tun flags:4098
+Nov 30 03:32:33.984076 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet4(ok:down) to state db
+Nov 30 03:32:33.984169 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet4 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:4 master:0 type:tun flags:4098
+=== syslog portmgrd lines
+Nov 30 03:32:49.408132 leaf2 NOTICE #portmgrd: :- main: --- Starting portmgrd ---
+Nov 30 03:32:49.564184 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 MTU to 9100
+Nov 30 03:32:49.590455 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to down
+Nov 30 03:32:49.607658 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet100 MTU to 9100
+Nov 30 03:32:49.742031 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet100 admin status to down
+Nov 30 03:32:49.807655 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet104 MTU to 9100
+Nov 30 03:32:49.825040 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet104 admin status to down
+Nov 30 03:32:49.860089 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet108 MTU to 9100
+=== hwsku.json
+{
+    "interfaces": {
+        "Ethernet0": {
+             "default_brkout_mode": "1x100G[40G]"
+        },
+        "Ethernet4": {
+            "default_brkout_mode": "1x100G[40G]"
+        },
+        "Ethernet8": {
+             "default_brkout_mode": "1x100G[40G]"
+        },
+        "Ethernet12": {
+             "default_brkout_mode": "1x100G[40G]"
+        },
+        "Ethernet16": {
+=== platform.json head
+{
+    "interfaces": {
+        "Ethernet0": {
+            "index": "0,0,0,0",
+            "lanes": "25,26,27,28",
+            "breakout_modes": {
+                "1x100G[40G]": ["fortyGigE0/0"],
+                "2x50G": ["fortyGigE0/0", "fortyGigE0/2"],
+                "4x25G[10G]": ["fortyGigE0/0", "fortyGigE0/1", "fortyGigE0/2", "fortyGigE0/3"],
+                "2x25G(2)+1x50G(2)": ["fortyGigE0/0", "fortyGigE0/1", "fortyGigE0/2"],
+                "1x50G(2)+2x25G(2)": ["fortyGigE0/0", "fortyGigE0/2", "fortyGigE0/3"]
+            }
+        },
+       "Ethernet4": {
+            "index": "1,1,1,1",
+            "lanes": "29,30,31,32",
+            "breakout_modes": {
+                "1x100G[40G]": ["fortyGigE0/4"],
+                "2x50G": ["fortyGigE0/4", "fortyGigE0/6"],
+                "4x25G[10G]": ["fortyGigE0/4", "fortyGigE0/5", "fortyGigE0/6", "fortyGigE0/7"]
+            }
+        },
+        "Ethernet8": {
+            "index": "2,2,2,2",
+            "lanes": "33,34,35,36",
+            "breakout_modes": {
+                "1x100G[40G]": ["fortyGigE0/8"],
+                "2x50G": ["fortyGigE0/8", "fortyGigE0/10"],
+                "2x25G(2)+1x50G(2)": ["fortyGigE0/8", "fortyGigE0/9", "fortyGigE0/10"],
+                "1x50G(2)+2x25G(2)": ["fortyGigE0/8", "fortyGigE0/10", "fortyGigE0/11"]
+=== lanemap.ini
+eth2:29,30,31,32
+eth5:45,46,47,48
+eth6:41,42,43,44
+eth1:25,26,27,28
+eth3:33,34,35,36
+eth4:37,38,39,40
+=== sai.profile
+SAI_VS_SWITCH_TYPE=SAI_VS_SWITCH_TYPE_BCM56850
+SAI_VS_HOSTIF_USE_TAP_DEVICE=true
+SAI_VS_INTERFACE_LANE_MAP_FILE=/usr/share/sonic/hwsku/lanemap.ini
+SAI_VS_CORE_PORT_INDEX_MAP_FILE=/usr/share/sonic/hwsku/coreportindexmap.ini
+SAI_VS_INTERFACE_FABRIC_LANE_MAP_FILE=/usr/share/sonic/hwsku/fabriclanemap.ini
+=== port_config.ini wc
+   7 /usr/share/sonic/hwsku/port_config.ini
+  33 /usr/share/sonic/hwsku/port_config.ini.orig
+  40 total

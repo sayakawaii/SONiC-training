@@ -1,0 +1,195 @@
+##### 0. ORIGINAL STATE  Tue Dec  8 04:40:45 UTC 2026
+CONFIG_DB FLEX_COUNTER_TABLE keys: [ ]
+CONFIG_DB DEBUG_COUNTER keys: [ ]
+FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER:
+FLEX_COUNTER_STATUS	disable
+POLL_INTERVAL	1000
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+STATS_MODE	STATS_MODE_READ
+COUNTERS:oid* count: 0
+RATES* count: 0
+FLEX_COUNTER_TABLE (db5) count: 0
+
+##### 1. counterpoll port enable  04:40:45.870
+Type       Interval (in ms)    Status
+---------  ------------------  --------
+PORT_STAT  default (1000)      enable
+CONFIG_DB:
+FLEX_COUNTER_STATUS	enable
+FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER:
+FLEX_COUNTER_STATUS	enable
+POLL_INTERVAL	1000
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_TABLE:PORT_STAT_COUNTER:* count: 32
+-- FLEX_COUNTER_TABLE:PORT_STAT_COUNTER:oid:0x1000000000003
+PORT_COUNTER_ID_LIST	SAI_PORT_STAT_DROPPED_TRIM_PACKETS,SAI_PORT_STAT_IF_IN_FEC_CORRECTED_BITS,SAI_PORT_STAT_IF_IN_FEC_CODEWORD_ERRORS_S14,SAI_PORT_STAT_IF_IN_FEC_CODEWORD_ERRORS_S11,SAI_PORT_STAT_IF_IN_FEC_CODEWORD_ERRORS_S10,SAI
+COUNTERS:oid* count: 32
+fields in COUNTERS:oid:0x1000000000003: 41
+-- selected Ethernet0 counters
+SAI_PORT_STAT_IF_IN_OCTETS 99135400
+SAI_PORT_STAT_IF_IN_UCAST_PKTS 1301939
+SAI_PORT_STAT_IF_IN_NON_UCAST_PKTS 0
+SAI_PORT_STAT_IF_OUT_OCTETS 97137422
+SAI_PORT_STAT_IF_OUT_UCAST_PKTS 1271666
+SAI_PORT_STAT_IF_IN_ERRORS 0
+SAI_PORT_STAT_IF_IN_DISCARDS 0
+SAI_PORT_STAT_ETHER_IN_PKTS_64_OCTETS 
+-- linux eth for Ethernet0: kernel Ethernet0 stats
+99135485
+1301940
+-- RATES:oid:0x1000000000003
+	
+-- RATES:oid:0x1000000000003:PORT
+	
+-- sairedis.rec new p| lines
+2026-12-08.04:40:46.189519|p|PORT_STAT_COUNTER:oid:0x1000000000107,oid:0x1000000000105,oid:0x1000000000104,oid:0x10000000000f3,oid:0x1000000000100,oid:0x1000000000101,oid:0x10000000000fe,oid:0x10000000000f2,oid:0x10000000000ff,oid:0x10000000000fd,oid:0x1000000
+2026-12-08.04:40:46.207191|p|PORT_STAT_COUNTER|FLEX_COUNTER_STATUS=enable
+-- new p| line count: 2
+-- portstat
+      IFACE    STATE      RX_OK    RX_BPS    RX_UTIL    RX_ERR    RX_DRP    RX_OVR      TX_OK    TX_BPS    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+-----------  -------  ---------  --------  ---------  --------  --------  --------  ---------  --------  ---------  --------  --------  --------
+  Ethernet0        U  1,301,939       N/A        N/A         0         0         0  1,271,666       N/A        N/A         0         0         0
+  Ethernet4        U  1,271,136       N/A        N/A         0        28         0  1,199,545       N/A        N/A         0         0         0
+  Ethernet8        U  1,343,818       N/A        N/A         0         0         0  1,308,345       N/A        N/A         0         0         0
+ Ethernet12        U  1,294,511       N/A        N/A         0         0         0  1,297,170       N/A        N/A         0         0         0
+ Ethernet16        X          0       N/A        N/A         0         0         0          0       N/A        N/A         0         0         0
+ Ethernet20        X          0       N/A        N/A         0         0         0          0       N/A        N/A         0         0         0
+
+##### 2. config rate smoothing-interval 5 port  04:40:50.707
+PORT_SMOOTH_INTERVAL	5
+PORT_ALPHA	0.3333333333333333
+-- RATES:oid:0x1000000000003
+SAI_PORT_STAT_IF_IN_UCAST_PKTS_last	1301948
+SAI_PORT_STAT_IF_IN_NON_UCAST_PKTS_last	0
+SAI_PORT_STAT_IF_OUT_UCAST_PKTS_last	1271676
+SAI_PORT_STAT_IF_OUT_NON_UCAST_PKTS_last	0
+SAI_PORT_STAT_IF_IN_OCTETS_last	99136089
+SAI_PORT_STAT_IF_OUT_OCTETS_last	97138177
+RX_BPS	151
+RX_PPS	2
+TX_BPS	151
+TX_PPS	2
+-- RATES:oid:0x1000000000003:PORT
+INIT_DONE	DONE
+-- portstat
+      IFACE    STATE      RX_OK      RX_BPS    RX_UTIL    RX_ERR    RX_DRP    RX_OVR      TX_OK      TX_BPS    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+-----------  -------  ---------  ----------  ---------  --------  --------  --------  ---------  ----------  ---------  --------  --------  --------
+  Ethernet0        U  1,301,951  173.00 B/s      0.00%         0         0         0  1,271,679  183.67 B/s      0.00%         0         0         0
+  Ethernet4        U  1,271,140    0.00 B/s      0.00%         0        28         0  1,199,556  130.07 B/s      0.00%         0         0         0
+  Ethernet8        U  1,343,831  173.00 B/s      0.00%         0         0         0  1,308,358  183.67 B/s      0.00%         0         0         0
+ Ethernet12        U  1,294,524  173.00 B/s      0.00%         0         0         0  1,297,177  117.67 B/s      0.00%         0         0         0
+ Ethernet16        X          0    0.00 B/s      0.00%         0         0         0          0    0.00 B/s      0.00%         0         0         0
+ Ethernet20        X          0    0.00 B/s      0.00%         0         0         0          0    0.00 B/s      0.00%         0         0         0
+-- portstat -R (rates)
+      IFACE    STATE      RX_OK      RX_BPS    RX_PPS    RX_UTIL      TX_OK      TX_BPS    TX_PPS    TX_UTIL
+-----------  -------  ---------  ----------  --------  ---------  ---------  ----------  --------  ---------
+  Ethernet0        U  1,301,953  165.67 B/s    2.22/s      0.00%  1,271,681  172.78 B/s    2.22/s      0.00%
+  Ethernet4        U  1,271,149  249.00 B/s    3.00/s      0.00%  1,199,563  295.72 B/s    3.35/s      0.00%
+  Ethernet8        U  1,343,833  165.67 B/s    2.22/s      0.00%  1,308,360  172.78 B/s    2.22/s      0.00%
+ Ethernet12        U  1,294,526  165.67 B/s    2.22/s      0.00%  1,297,178  106.78 B/s    1.22/s      0.00%
+ Ethernet16        X          0    0.00 B/s    0.00/s      0.00%          0    0.00 B/s    0.00/s      0.00%
+ Ethernet20        X          0    0.00 B/s    0.00/s      0.00%          0    0.00 B/s    0.00/s      0.00%
+
+##### 3. counterpoll port interval 5000  04:40:57.354
+FLEX_COUNTER_STATUS	enable
+POLL_INTERVAL	5000
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+STATS_MODE	STATS_MODE_READ
+04:41:00.727 IN_UCAST=1301958 kernel_rx=1301964
+04:41:01.745 IN_UCAST=1301958 kernel_rx=1301966
+04:41:02.762 IN_UCAST=1301958 kernel_rx=1301968
+04:41:03.780 IN_UCAST=1301958 kernel_rx=1301970
+04:41:04.797 IN_UCAST=1301958 kernel_rx=1301972
+04:41:05.814 IN_UCAST=1301958 kernel_rx=1301974
+04:41:06.831 IN_UCAST=1301958 kernel_rx=1301976
+restored interval:
+1000
+2026-12-08.04:40:46.189519|p|PORT_STAT_COUNTER:oid:0x1000000000107,oid:0x1000000000105,oid:0x1000000000104,oid:0x10000000000f3,oid:0x1000000000100,oid:0x1000000000101,oid:0x10000000000fe,oid:0x1000000
+2026-12-08.04:40:46.207191|p|PORT_STAT_COUNTER|FLEX_COUNTER_STATUS=enable
+2026-12-08.04:40:57.672379|p|PORT_STAT_COUNTER|FLEX_COUNTER_STATUS=enable
+2026-12-08.04:40:57.673394|p|PORT_STAT_COUNTER|POLL_INTERVAL=5000
+2026-12-08.04:41:07.138585|p|PORT_STAT_COUNTER|FLEX_COUNTER_STATUS=enable
+2026-12-08.04:41:07.140306|p|PORT_STAT_COUNTER|POLL_INTERVAL=1000
+
+##### 4. debug counter install  04:41:08.191
+-- CONFIG_DB
+DEBUG_COUNTER|DEBUG_0 => desc training test drop_monitor_status disabled type PORT_INGRESS_DROPS 
+DEBUG_COUNTER_DROP_REASON|DEBUG_0|L3_ANY => NULL NULL 
+-- COUNTERS_DEBUG_NAME_PORT_STAT_MAP
+DEBUG_0	SAI_PORT_STAT_IN_CONFIGURED_DROP_REASONS_0_DROPPED_PKTS
+-- ASIC_DB debug counter
+ASIC_STATE:SAI_OBJECT_TYPE_DEBUG_COUNTER:oid:0x550000000005ed
+SAI_DEBUG_COUNTER_ATTR_TYPE	SAI_DEBUG_COUNTER_TYPE_PORT_IN_DROP_REASONS
+SAI_DEBUG_COUNTER_ATTR_IN_DROP_REASON_LIST	1:SAI_IN_DROP_REASON_L3_ANY
+-- sairedis new lines (non-p)
+2026-12-08.04:41:08.406305|c|SAI_OBJECT_TYPE_DEBUG_COUNTER:oid:0x550000000005ed|SAI_DEBUG_COUNTER_ATTR_TYPE=SAI_DEBUG_COUNTER_TYPE_PORT_IN_DROP_REASONS|SAI_DEBUG_COUNTER_ATTR_IN_DROP_REASON_LIST=1:SAI_IN_DROP_REASON_L3_A
+2026-12-08.04:41:08.408235|g|SAI_OBJECT_TYPE_DEBUG_COUNTER:oid:0x550000000005ed|SAI_DEBUG_COUNTER_ATTR_INDEX=756718360
+2026-12-08.04:41:08.409209|G|SAI_STATUS_SUCCESS|SAI_DEBUG_COUNTER_ATTR_INDEX=0
+-- sairedis new p lines
+2026-12-08.04:41:08.409292|p|DEBUG_COUNTER|POLL_INTERVAL=1000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=enable
+2026-12-08.04:41:08.410289|p|DEBUG_COUNTER:oid:0x1000000000003|PORT_DEBUG_COUNTER_ID_LIST=SAI_PORT_STAT_IN_CONFIGURED_DROP_REASONS_0_DROPPED_PKTS
+2026-12-08.04:41:08.411416|p|DEBUG_COUNTER|POLL_INTERVAL=1000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=enable
+count 64
+-- Ethernet0 debug field
+SAI_PORT_STAT_IN_CONFIGURED_DROP_REASONS_0_DROPPED_PKTS	0
+-- dropstat
+      IFACE    STATE    RX_ERR    RX_DROPS    TX_ERR    TX_DROPS    DEBUG_0
+-----------  -------  --------  ----------  --------  ----------  ---------
+  Ethernet0        U         0           0         0           0          0
+  Ethernet4        U         0          28         0           0          0
+  Ethernet8        U         0           0         0           0          0
+ Ethernet12        U         0           0         0           0          0
+ Ethernet16        X         0           0         0           0          0
+ Ethernet20        X         0           0         0           0          0
+-- show dropcounters configuration
+Counter    Alias    Group    Type                Reasons    Description    Drop Monitor    Window    Drop Count Threshold    Incident Count Threshold
+---------  -------  -------  ------------------  ---------  -------------  --------------  --------  ----------------------  --------------------------
+DEBUG_0    DEBUG_0  N/A      PORT_INGRESS_DROPS  L3_ANY     training test  disabled        N/A       N/A                     N/A
+
+##### 5. debug counter uninstall  04:41:12.294
+CONFIG_DB DEBUG_COUNTER keys: [ ]
+ASIC_DB DEBUG_COUNTER: [ ]
+COUNTERS_DEBUG_NAME_PORT_STAT_MAP hlen: 0
+-- syslog new lines (debug/drop counter)
+Dec  8 04:41:08.403478 spine1 NOTICE #orchagent: :- addDropReason: Added drop reason L3_ANY to drop counter DEBUG_0
+Dec  8 04:41:08.483498 spine1 NOTICE #orchagent: :- reconcileFreeDropCounters: Successfully matched drop reasons to counter DEBUG_0
+Dec  8 04:41:08.483507 spine1 NOTICE #orchagent: :- installDebugCounter: Successfully created drop counter DEBUG_0
+Dec  8 04:41:12.572817 spine1 NOTICE #orchagent: :- uninstallDebugCounter: Successfully deleted drop counter DEBUG_0
+
+##### 6. counterpoll port disable -> stale values  04:41:15.573
+FLEX_COUNTER_STATUS	disable
+POLL_INTERVAL	1000
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+STATS_MODE	STATS_MODE_READ
+04:41:17.910 IN_UCAST=1301992 kernel_rx=1302000
+04:41:19.929 IN_UCAST=1301992 kernel_rx=1302002
+04:41:21.946 IN_UCAST=1301992 kernel_rx=1302004
+-- portstat after disable
+      IFACE    STATE      RX_OK      RX_BPS    RX_UTIL    RX_ERR    RX_DRP    RX_OVR      TX_OK      TX_BPS    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+-----------  -------  ---------  ----------  ---------  --------  --------  --------  ---------  ----------  ---------  --------  --------  --------
+  Ethernet0        U  1,301,992  168.82 B/s      0.00%         0         0         0  1,271,702   96.33 B/s      0.00%         0         0         0
+  Ethernet4        U  1,271,182  104.39 B/s      0.00%         0        28         0  1,199,607  173.65 B/s      0.00%         0         0         0
+  Ethernet8        U  1,343,870  165.88 B/s      0.00%         0         0         0  1,308,397  166.33 B/s      0.00%         0         0         0
+ Ethernet12        U  1,294,563  165.88 B/s      0.00%         0         0         0  1,297,197   93.91 B/s      0.00%         0         0         0
+-- syslog new lines total: 105
+Dec  8 04:40:49.624051 spine1 NOTICE #syncd: message repeated 191 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:40:50.356515 spine1 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth2, ifflags: 0x1183, ifindex: 63
+Dec  8 04:40:50.357005 spine1 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 63, ifflags: 0x1183, ifname: eth2
+Dec  8 04:40:50.357063 spine1 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY
+Dec  8 04:40:50.357767 spine1 NOTICE #syncd: :- send_port_oper_status_notification: send event SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY for port oid:0x100000004: SAI_PORT_OPER_STATUS_DOWN
+Dec  8 04:40:50.360585 spine1 ERR #orchagent: message repeated 231 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:50.360672 spine1 NOTICE #orchagent: :- handleNotification: Get port state change notification id:1000000000005 status:2 oper_error_status:0x1
+Dec  8 04:40:50.360733 spine1 NOTICE #orchagent: :- updatePortOperStatus: Port Ethernet4 oper state set from up to down
+Dec  8 04:40:50.364289 spine1 NOTICE #orchagent: :- setHostIntfsOperStatus: Set operation status DOWN to host interface Ethernet4
+Dec  8 04:40:50.364377 spine1 NOTICE #orchagent: :- publish: EVENT_PUBLISHED: {"sonic-events-swss:if-state":{"ifname":"Ethernet4","status":"down","timestamp":"2026-12-08T04:40:50.364337Z"}}
+Dec  8 04:40:50.364571 spine1 NOTICE #orchagent: :- updatePortErrorStatus: Port Ethernet4 error state set from 0x0-> 0x1
+Dec  8 04:40:50.364575 spine1 NOTICE #orchagent: :- updatePortErrorStatus: Port Ethernet4 oper error event: mac_local_fault occurred
+Dec  8 04:40:50.365219 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:50.625046 spine1 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:40:54.632059 spine1 NOTICE #syncd: message repeated 4 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:40:54.894101 spine1 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth2, ifflags: 0x111c3, ifindex: 63
+Dec  8 04:40:54.896240 spine1 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 63, ifflags: 0x111c3, ifname: eth2
+Dec  8 04:40:54.896261 spine1 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY
+Dec  8 04:40:54.896272 spine1 NOTICE #syncd: :- send_port_oper_status_notification: send event SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY for port oid:0x100000004: SAI_PORT_OPER_STATUS_UP
+Dec  8 04:40:54.896902 spine1 ERR #orchagent: message repeated 16 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]

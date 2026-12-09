@@ -1,0 +1,105 @@
+  Interface            Lanes    Speed    MTU    FEC           Alias    Vlan    Oper    Admin    Type    Asym PFC
+-----------  ---------------  -------  -----  -----  --------------  ------  ------  -------  ------  ----------
+  Ethernet0      25,26,27,28      10G   9100    N/A    fortyGigE0/0  routed      up       up     N/A         N/A
+  Ethernet4      29,30,31,32      10G   9100    N/A    fortyGigE0/4  routed      up       up     N/A         N/A
+  Ethernet8      33,34,35,36      10G   9100    N/A    fortyGigE0/8  routed      up       up     N/A         N/A
+ Ethernet12      37,38,39,40      10G   9100    N/A   fortyGigE0/12  routed      up       up     N/A         N/A
+ Ethernet16      45,46,47,48      10G   9100    N/A   fortyGigE0/16   trunk      up       up     N/A         N/A
+ Ethernet20      41,42,43,44      10G   9100    N/A   fortyGigE0/20   trunk      up       up     N/A         N/A
+ Ethernet24          1,2,3,4     100G   9100    N/A   fortyGigE0/24  routed    down     down     N/A         N/A
+ Ethernet28          5,6,7,8     100G   9100    N/A   fortyGigE0/28  routed    down     down     N/A         N/A
+ Ethernet32      13,14,15,16     100G   9100    N/A   fortyGigE0/32  routed    down     down     N/A         N/A
+ Ethernet36       9,10,11,12     100G   9100    N/A   fortyGigE0/36  routed    down     down     N/A         N/A
+=== IPINTF
+Traceback (most recent call last):
+  File "/usr/local/bin/show", line 6, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1675, in invoke
+    rv = super().invoke(ctx)
+         ^^^^^^^^^^^^^^^^^^^
+=== VLAN
++-----------+----------------+------------+----------------+-------------+
+|   VLAN ID | IP Address     | Ports      | Port Tagging   | Proxy ARP   |
++===========+================+============+================+=============+
+|       101 | 192.168.1.1/24 | Ethernet16 | untagged       | disabled    |
+|           |                | Ethernet20 | untagged       |             |
++-----------+----------------+------------+----------------+-------------+
+=== ROUTE
+Usage: show ip route [OPTIONS] [IPADDRESS] [vrf <vrf_name>] [...]
+Try 'show ip route -h' for help.
+
+Error: Unable to get summary from bgp []
+=== ARP
+Address       MacAddress         Iface       Vlan
+------------  -----------------  ----------  ------
+10.0.1.0      72:98:2f:41:c2:cc  Ethernet0   -
+10.0.2.0      6a:ea:41:2e:d2:0f  Ethernet4   -
+10.0.3.0      62:e7:63:d3:52:8e  Ethernet8   -
+10.0.4.0      0a:95:e4:39:6f:e4  Ethernet12  -
+192.168.1.10  aa:c1:ab:52:55:c2  Ethernet16  101
+Total number of entries 5 
+=== MAC
+  No.    Vlan  MacAddress         Port        Type
+-----  ------  -----------------  ----------  -------
+    1     101  AA:C1:AB:52:55:C2  Ethernet16  Dynamic
+    2     101  AA:C1:AB:24:53:D1  Ethernet20  Dynamic
+Total number of entries 2
+=== PC
+Flags: A - active, I - inactive, Up - up, Dw - Down, N/A - not available,
+       S - selected, D - deselected, * - not synced
+No.    Team Dev    Protocol    Ports
+-----  ----------  ----------  -------
+=== CRM
+
+Resource Name           Used Count    Available Count
+--------------------  ------------  -----------------
+ipv4_route                      22             100000
+ipv6_route                       3              10000
+ipv4_nexthop                     5              32000
+ipv6_nexthop                     0              32000
+ipv4_neighbor                    5               4000
+ipv6_neighbor                    0               2000
+nexthop_group_member             4              16000
+nexthop_group                    1                400
+fdb_entry                        2                800
+ipmc_entry                       0                100
+snat_entry                       0                100
+dnat_entry                       0                100
+mpls_inseg                       0               1000
+mpls_nexthop                     0               1000
+srv6_my_sid_entry                0                  0
+
+
+Stage    Bind Point    Resource Name      Used Count    Available Count
+-------  ------------  ---------------  ------------  -----------------
+INGRESS  PORT          acl_group                   0                200
+INGRESS  PORT          acl_table                   0                  3
+INGRESS  LAG           acl_group                   0                200
+INGRESS  LAG           acl_table                   0                  3
+INGRESS  VLAN          acl_group                   0                200
+INGRESS  VLAN          acl_table                   0                  3
+INGRESS  RIF           acl_group                   0                200
+INGRESS  RIF           acl_table                   0                  3
+INGRESS  SWITCH        acl_group                   0                200
+INGRESS  SWITCH        acl_table                   1                  3
+EGRESS   PORT          acl_group                   0                200
+EGRESS   PORT          acl_table                   0                  3
+EGRESS   LAG           acl_group                   0                200
+EGRESS   LAG           acl_table                   0                  3
+EGRESS   VLAN          acl_group                   0                200
+EGRESS   VLAN          acl_table                   0                  3
+EGRESS   RIF           acl_group                   0                200
+EGRESS   RIF           acl_table                   0                  3

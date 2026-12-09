@@ -1,0 +1,74 @@
+=== CRM config
+
+=== hostif err context
+96:Nov 30 03:32:23.525572 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_HOSTIF
+3505:Nov 30 03:32:30.425868 leaf1 ERR #orchagent: :- handleSaiFailure: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+3506:Nov 30 03:32:30.426006 leaf1 NOTICE #orchagent: :- publish: EVENT_PUBLISHED: {"sonic-events-swss:sai-operation-failure":{"api":"SAI_API_HOSTIF","operation":"create","status":"SAI_STATUS_FAILURE","timestamp":"2026-11-30T03:32:30.425883Z"}}
+Nov 30 03:32:23.517031 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_ROUTE
+Nov 30 03:32:23.518107 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_NEXT_HOP
+Nov 30 03:32:23.519427 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_NEXT_HOP_GROUP
+Nov 30 03:32:23.520023 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_ROUTER_INTERFACE
+Nov 30 03:32:23.521911 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_NEIGHBOR
+Nov 30 03:32:23.522754 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_ACL
+Nov 30 03:32:23.525572 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_HOSTIF
+Nov 30 03:32:23.526392 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_MIRROR
+Nov 30 03:32:23.527183 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_SAMPLEPACKET
+Nov 30 03:32:23.528362 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_STP
+Nov 30 03:32:23.529113 leaf1 NOTICE #syncd: :- saiLoglevelNotify: Setting SAI loglevel SAI_LOG_LEVEL_NOTICE on SAI_API_LAG
+=== hostif fail count
+4633
+      1 Dec 8 03:17:28.160388
+      1 Dec 8 03:22:28.025578
+      1 Dec 8 03:22:28.154383
+=== sairedis hostif fail
+1061:2026-11-30.03:34:32.782607|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000143|SAI_HOSTIF_ATTR_OPER_STATUS=true
+1069:2026-11-30.03:34:33.201429|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000144|SAI_HOSTIF_ATTR_OPER_STATUS=true
+1079:2026-11-30.03:34:33.625200|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000145|SAI_HOSTIF_ATTR_OPER_STATUS=true
+1090:2026-11-30.03:34:34.062218|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000147|SAI_HOSTIF_ATTR_OPER_STATUS=true
+1099:2026-11-30.03:34:34.484123|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000146|SAI_HOSTIF_ATTR_OPER_STATUS=true
+=== failure dump
+total 12
+drwxr-xr-x 2 root root 4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root 4096 Nov 30 03:32 ..
+=== ERR summary
+   2304 #orchagent start
+    130 #syncd processQuadEvent
+     26 #syncd vs_create_hostif_tap_interface
+     26 #syncd sendApiResponse
+     26 #syncd ifup
+     26 #syncd create
+     26 #syncd bulkGet
+     26 #orchagent initializePortMtuBulk
+     26 #orchagent handleSaiFailure
+     26 #orchagent create
+=== syslog lines
+647462 /var/log/syslog
+Nov 30 03:32:13.614685 leaf1 INFO #super
+=== NOTICE route samples
+=== loglevel
+LOGGER|SAI_API_DASH_HA
+LOGGER|SAI_API_MIRROR
+LOGGER|SAI_API_SYSTEM_PORT
+LOGGER|SAI_API_PREFIX_COMPRESSION
+LOGGER|SAI_API_DASH_DIRECTION_LOOKUP
+LOGGER|SAI_API_DASH_TUNNEL
+LOGGER|vlanmgrd
+LOGGER|SAI_API_IPSEC
+LOGGER|SAI_API_DASH_TRUSTED_VNI
+LOGGER|SAI_API_TWAMP
+LOGLEVEL
+NOTICE
+LOGOUTPUT
+SYSLOG
+=== config cmd
+/usr/local/bin/config
+0
+=== zebra offload
+Routing entry for 192.168.2.0/24
+  Known via "bgp", distance 20, metric 0, best
+  Last update 01w0d23h ago
+  * 10.0.1.0, via Ethernet0, weight 1
+  * 10.0.2.0, via Ethernet4, weight 1
+  * 10.0.3.0, via Ethernet8, weight 1
+  * 10.0.4.0, via Ethernet12, weight 1
+

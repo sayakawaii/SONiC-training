@@ -1,0 +1,203 @@
+=== 04:53:47 restore WARM_RESTART_TABLE to baseline
+0
+=== STATE WARM_RESTART_ENABLE_TABLE
+
+=== CONFIG WARM_RESTART
+
+=== STATE WARM_RESTART_TABLE
+WARM_RESTART_TABLE|bgp: restore_count 0 state disabled 
+WARM_RESTART_TABLE|coppmgrd: restore_count 0 
+WARM_RESTART_TABLE|fdbsyncd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|intfmgrd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|natsyncd: restore_count 0 
+WARM_RESTART_TABLE|nbrmgrd: restore_count 0 
+WARM_RESTART_TABLE|neighsyncd: restore_count 0 
+WARM_RESTART_TABLE|orchagent: restore_count 0 
+WARM_RESTART_TABLE|portsyncd: restore_count 0 
+WARM_RESTART_TABLE|syncd: restore_count 0 
+WARM_RESTART_TABLE|teammgrd: restore_count 0 
+WARM_RESTART_TABLE|teamsyncd: restore_count 0 
+WARM_RESTART_TABLE|tunnelmgrd: restore_count 0 
+WARM_RESTART_TABLE|vlanmgrd: restore_count 0 
+WARM_RESTART_TABLE|vrfmgrd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|vxlanmgrd: restore_count 0 
+=== NEIGH_RESTORE_TABLE
+
+=== show warm_restart state
+name          restore_count  state
+----------  ---------------  --------
+vxlanmgrd                 0
+teamsyncd                 0
+intfmgrd                  0  disabled
+coppmgrd                  0
+bgp                       0  disabled
+syncd                     0
+tunnelmgrd                0
+neighsyncd                0
+fdbsyncd                  0  disabled
+natsyncd                  0
+vrfmgrd                   0  disabled
+teammgrd                  0
+nbrmgrd                   0
+orchagent                 0
+portsyncd                 0
+vlanmgrd                  0
+=== supervisorctl
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 14142, uptime 0:01:58
+buffermgrd                       RUNNING   pid 14150, uptime 0:01:57
+coppmgrd                         RUNNING   pid 13823, uptime 0:02:13
+fabricmgrd                       RUNNING   pid 14193, uptime 0:01:47
+fdbsyncd                         RUNNING   pid 13917, uptime 0:02:11
+fpmsyncd                         RUNNING   pid 13923, uptime 0:02:08
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 14068, uptime 0:02:02
+mgmtd                            RUNNING   pid 529, uptime 8 days, 1:21:00
+natmgrd                          RUNNING   pid 14167, uptime 0:01:51
+natsyncd                         RUNNING   pid 14185, uptime 0:01:50
+nbrmgrd                          RUNNING   pid 14154, uptime 0:01:55
+neighsyncd                       RUNNING   pid 13914, uptime 0:02:12
+orchagent                        RUNNING   pid 13769, uptime 0:02:15
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 13937, uptime 0:02:04
+portsyncd                        RUNNING   pid 13766, uptime 0:02:16
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 133, uptime 8 days, 1:21:38
+restore_neighbors                EXITED    Dec 08 04:48 AM
+rsyslogd                         RUNNING   pid 128, uptime 8 days, 1:21:40
+sflowmgrd                        RUNNING   pid 14164, uptime 0:01:52
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 531, uptime 8 days, 1:20:57
+syncd                            RUNNING   pid 13742, uptime 0:02:17
+teammgrd                         RUNNING   pid 13926, uptime 0:02:07
+teamsyncd                        RUNNING   pid 13920, uptime 0:02:09
+tunnelmgrd                       RUNNING   pid 14188, uptime 0:01:48
+vlanmgrd                         RUNNING   pid 14098, uptime 0:02:01
+vrfmgrd                          RUNNING   pid 13929, uptime 0:02:06
+vxlanmgrd                        RUNNING   pid 14157, uptime 0:01:54
+zebra                            RUNNING   pid 14135, uptime 0:02:00
+=== bgp summary
+10.0.1.6        4      65100       109       109       12    0    0 00:01:42            7       12 N/A
+10.0.2.6        4      65100       109       109       12    0    0 00:01:42            7       12 N/A
+10.0.3.6        4      65100       109       109       12    0    0 00:01:42            7       12 N/A
+10.0.4.6        4      65100       109       109       12    0    0 00:01:42            7       12 N/A
+Total number of neighbors 4
+=== route count FRR
+connected            7                    7                    
+ebgp                 10                   10                   
+ibgp                 0                    0                    
+Totals               18                   18                   
+=== APPL ROUTE: 16  ASIC ROUTE_ENTRY: 25  ASIC dbsize: 1532
+=== kernel proto bgp: 34
+=== ip neigh: 5  APPL NEIGH: 5
+=== PortInitDone: 1
+=== Vlan104 / IPs
+Ethernet0        UNKNOWN        10.0.1.7/31 fe80::fcfe:76ff:fe24:6c9e/64 
+Ethernet4        UNKNOWN        10.0.2.7/31 fe80::fcfe:76ff:fe24:6c9e/64 
+Ethernet8        UNKNOWN        10.0.3.7/31 fe80::fcfe:76ff:fe24:6c9e/64 
+Ethernet12       UNKNOWN        10.0.4.7/31 fe80::fcfe:76ff:fe24:6c9e/64 
+Ethernet20       UNKNOWN        fe80::fcfe:76ff:fe24:6c9e/64 
+Ethernet16       UNKNOWN        fe80::fcfe:76ff:fe24:6c9e/64 
+Ethernet24       DOWN           
+Ethernet28       DOWN           
+Ethernet36       DOWN           
+Ethernet32       DOWN           
+Ethernet40       DOWN           
+Ethernet44       DOWN           
+Ethernet52       DOWN           
+Ethernet48       DOWN           
+Ethernet56       DOWN           
+Ethernet60       DOWN           
+Ethernet68       DOWN           
+Ethernet64       DOWN           
+Ethernet72       DOWN           
+Ethernet76       DOWN           
+Ethernet104      DOWN           
+Ethernet108      DOWN           
+Ethernet116      DOWN           
+Ethernet112      DOWN           
+Ethernet124      DOWN           
+Ethernet120      DOWN           
+Ethernet84       DOWN           
+Ethernet80       DOWN           
+Ethernet88       DOWN           
+Ethernet92       DOWN           
+Ethernet100      DOWN           
+Ethernet96       DOWN           
+Loopback0        UNKNOWN        10.255.2.4/32 fe80::f0d9:beff:feb1:f9b0/64 
+Vlan104@Bridge   UP             192.168.4.1/24 fe80::fcfe:76ff:fe24:6c9e/64 
+=== FRR running-config diff vs before-A1
+no diff
+=== GR mode
+Codes: GR - Graceful Restart, * -  Inheriting Global GR Config,
+Global BGP GR Mode :  Helper
+    Local GR Mode: Helper*
+=== ASIC object types
+      1 SAI_OBJECT_TYPE_ACL_TABLE
+      1 SAI_OBJECT_TYPE_BRIDGE
+      2 SAI_OBJECT_TYPE_BRIDGE_PORT
+      3 SAI_OBJECT_TYPE_BUFFER_POOL
+      3 SAI_OBJECT_TYPE_BUFFER_PROFILE
+      1 SAI_OBJECT_TYPE_DTEL
+      2 SAI_OBJECT_TYPE_FDB_ENTRY
+      2 SAI_OBJECT_TYPE_HASH
+      7 SAI_OBJECT_TYPE_HOSTIF
+      2 SAI_OBJECT_TYPE_HOSTIF_TABLE_ENTRY
+     16 SAI_OBJECT_TYPE_HOSTIF_TRAP
+      7 SAI_OBJECT_TYPE_HOSTIF_TRAP_GROUP
+      1 SAI_OBJECT_TYPE_HOSTIF_USER_DEFINED_TRAP
+    256 SAI_OBJECT_TYPE_INGRESS_PRIORITY_GROUP
+      5 SAI_OBJECT_TYPE_NEIGHBOR_ENTRY
+      4 SAI_OBJECT_TYPE_NEXT_HOP
+      1 SAI_OBJECT_TYPE_NEXT_HOP_GROUP
+      4 SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER
+      7 SAI_OBJECT_TYPE_POLICER
+     33 SAI_OBJECT_TYPE_PORT
+     32 SAI_OBJECT_TYPE_PORT_SERDES
+      4 SAI_OBJECT_TYPE_QOS_MAP
+    672 SAI_OBJECT_TYPE_QUEUE
+      6 SAI_OBJECT_TYPE_ROUTER_INTERFACE
+     25 SAI_OBJECT_TYPE_ROUTE_ENTRY
+      2 SAI_OBJECT_TYPE_SCHEDULER
+    416 SAI_OBJECT_TYPE_SCHEDULER_GROUP
+      1 SAI_OBJECT_TYPE_STP
+      1 SAI_OBJECT_TYPE_SWITCH
+      1 SAI_OBJECT_TYPE_TAM
+      1 SAI_OBJECT_TYPE_TAM_COLLECTOR
+      1 SAI_OBJECT_TYPE_TAM_TRANSPORT
+      1 SAI_OBJECT_TYPE_VIRTUAL_ROUTER
+      2 SAI_OBJECT_TYPE_VLAN
+      2 SAI_OBJECT_TYPE_VLAN_MEMBER
+      1 SAI_OBJECT_TYPE_WRED
+PING 192.168.4.10 (192.168.4.10) 56(84) bytes of data.
+64 bytes from 192.168.4.10: icmp_seq=1 ttl=61 time=2.75 ms
+64 bytes from 192.168.4.10: icmp_seq=2 ttl=61 time=1.53 ms
+64 bytes from 192.168.4.10: icmp_seq=3 ttl=61 time=1.07 ms
+64 bytes from 192.168.4.10: icmp_seq=4 ttl=61 time=1.20 ms
+64 bytes from 192.168.4.10: icmp_seq=5 ttl=61 time=1.70 ms
+
+--- 192.168.4.10 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 1204ms
+rtt min/avg/max/mdev = 1.071/1.651/2.748/0.592 ms
+Usage: ip [ OPTIONS ] OBJECT { COMMAND | help }
+       ip [ -force ] -batch filename
+where  OBJECT := { address | addrlabel | amt | fou | help | ila | ioam | l2tp |
+                   link | macsec | maddress | monitor | mptcp | mroute | mrule |
+                   neighbor | neighbour | netconf | netns | nexthop | ntable |
+                   ntbl | route | rule | sr | tap | tcpmetrics |
+                   token | tunnel | tuntap | vrf | xfrm }
+       OPTIONS := { -V[ersion] | -s[tatistics] | -d[etails] | -r[esolve] |
+                    -h[uman-readable] | -iec | -j[son] | -p[retty] |
+                    -f[amily] { inet | inet6 | mpls | bridge | link } |
+                    -4 | -6 | -M | -B | -0 |
+                    -l[oops] { maximum-addr-flush-attempts } | -br[ief] |
+                    -o[neline] | -t[imestamp] | -ts[hort] | -b[atch] [filename] |
+                    -rc[vbuf] [size] | -n[etns] name | -N[umeric] | -a[ll] |
+                    -c[olor]}
+0
+bash: line 1: redis-cli: command not found
+bash: line 1: redis-cli: command not found
+=== post-ping neigh
+192.168.4.10 lladdr aa:c1:ab:cc:16:4f REACHABLE 
+APPL NEIGH: 6  ASIC dbsize: 1534  ASIC NEIGH: 6

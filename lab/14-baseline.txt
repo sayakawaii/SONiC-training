@@ -1,0 +1,196 @@
+spine3
+Tue Dec  8 04:35:59 UTC 2026
+== CONFIG keys
+     32 BREAKOUT_CFG
+     32 BUFFER_PG
+      3 BUFFER_POOL
+      3 BUFFER_PROFILE
+     96 BUFFER_QUEUE
+      1 CABLE_LENGTH
+      1 CONFIG_DB_INITIALIZED
+      1 DEVICE_METADATA
+      1 DSCP_TO_TC_MAP
+      8 FEATURE
+      8 INTERFACE
+     92 LOGGER
+      2 LOOPBACK_INTERFACE
+      1 MAP_PFC_PRIORITY_TO_QUEUE
+      1 PORT_QOS_MAP
+     32 PORT
+      2 SCHEDULER
+      1 TC_TO_PRIORITY_GROUP_MAP
+      1 TC_TO_QUEUE_MAP
+      1 WRED_PROFILE
+== VXLAN/VRF/VNET config
+
+
+
+
+== loopback
+LOOPBACK_INTERFACE|Loopback0
+LOOPBACK_INTERFACE|Loopback0|10.255.1.3/32
+== bgp
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.1.3, local AS number 65100 VRF default vrf-id 0
+BGP table version 9
+RIB entries 17, using 2176 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.3.1        4      65101    694737    694734        9    0    0 01w1d01h            2        9 N/A
+10.0.3.3        4      65102    694728    694727        9    0    0 01w1d01h            2        9 N/A
+10.0.3.5        4      65103    694721    694719        9    0    0 01w1d01h            2        9 N/A
+10.0.3.7        4      65104    694711    694710        9    0    0 01w1d01h            2        9 N/A
+
+Total number of neighbors 4
+== procs
+root         169  0.2  0.5 167332 35504 ?        Sl   Nov30  24:20 /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m 62:e7:63:d3:52:8e
+root         226  0.0  0.1  92860  9188 ?        Sl   Nov30   0:56 /usr/bin/fdbsyncd
+root         283  0.0  0.1 101340  9752 ?        Sl   Nov30   0:57 /usr/bin/fpmsyncd
+frr          501  0.0  0.2 576740 13680 ?        Sl   Nov30   2:44 /usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+root         519  0.0  0.1  93140  9644 ?        Sl   Nov30   1:54 /usr/bin/vxlanmgrd
+== sai tunnel objs
+
+== DEVICE_METADATA
+buffer_model
+traditional
+hwsku
+Force10-S6000
+mac
+62:e7:63:d3:52:8e
+switch_type
+switch
+== supervisor
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 579, uptime 8 days, 1:02:30
+buffermgrd                       RUNNING   pid 512, uptime 8 days, 1:02:57
+coppmgrd                         RUNNING   pid 193, uptime 8 days, 1:03:25
+fabricmgrd                       RUNNING   pid 540, uptime 8 days, 1:02:47
+fdbsyncd                         RUNNING   pid 226, uptime 8 days, 1:03:19
+fpmsyncd                         RUNNING   pid 283, uptime 8 days, 1:03:15
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 475, uptime 8 days, 1:03:05
+mgmtd                            RUNNING   pid 507, uptime 8 days, 1:03:01
+natmgrd                          RUNNING   pid 529, uptime 8 days, 1:02:52
+natsyncd                         RUNNING   pid 532, uptime 8 days, 1:02:51
+nbrmgrd                          RUNNING   pid 516, uptime 8 days, 1:02:56
+neighsyncd                       RUNNING   pid 209, uptime 8 days, 1:03:22
+orchagent                        RUNNING   pid 169, uptime 8 days, 1:03:27
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 344, uptime 8 days, 1:03:08
+portsyncd                        RUNNING   pid 148, uptime 8 days, 1:03:29
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 109, uptime 8 days, 1:03:35
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 104, uptime 8 days, 1:03:36
+sflowmgrd                        RUNNING   pid 526, uptime 8 days, 1:02:53
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 509, uptime 8 days, 1:02:59
+syncd                            RUNNING   pid 142, uptime 8 days, 1:03:31
+teammgrd                         RUNNING   pid 328, uptime 8 days, 1:03:12
+teamsyncd                        RUNNING   pid 238, uptime 8 days, 1:03:17
+tunnelmgrd                       RUNNING   pid 535, uptime 8 days, 1:02:49
+vlanmgrd                         RUNNING   pid 481, uptime 8 days, 1:03:04
+vrfmgrd                          RUNNING   pid 331, uptime 8 days, 1:03:09
+vxlanmgrd                        RUNNING   pid 519, uptime 8 days, 1:02:55
+zebra                            RUNNING   pid 501, uptime 8 days, 1:03:02
+spine4
+Tue Dec  8 04:36:00 UTC 2026
+== CONFIG keys
+     32 BREAKOUT_CFG
+     32 BUFFER_PG
+      3 BUFFER_POOL
+      3 BUFFER_PROFILE
+     96 BUFFER_QUEUE
+      1 CABLE_LENGTH
+      1 CONFIG_DB_INITIALIZED
+      1 DEVICE_METADATA
+      1 DSCP_TO_TC_MAP
+      8 FEATURE
+      8 INTERFACE
+     92 LOGGER
+      2 LOOPBACK_INTERFACE
+      1 MAP_PFC_PRIORITY_TO_QUEUE
+      1 PORT_QOS_MAP
+     32 PORT
+      2 SCHEDULER
+      1 TC_TO_PRIORITY_GROUP_MAP
+      1 TC_TO_QUEUE_MAP
+      1 WRED_PROFILE
+== VXLAN/VRF/VNET config
+
+
+
+
+== loopback
+LOOPBACK_INTERFACE|Loopback0|10.255.1.4/32
+LOOPBACK_INTERFACE|Loopback0
+== bgp
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.1.4, local AS number 65100 VRF default vrf-id 0
+BGP table version 9
+RIB entries 17, using 2176 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.4.1        4      65101    694738    694735        9    0    0 01w1d01h            2        9 N/A
+10.0.4.3        4      65102    694729    694728        9    0    0 01w1d01h            2        9 N/A
+10.0.4.5        4      65103    694722    694720        9    0    0 01w1d01h            2        9 N/A
+10.0.4.7        4      65104    694712    694711        9    0    0 01w1d01h            2        9 N/A
+
+Total number of neighbors 4
+== procs
+root         165  0.2  0.5 167332 35312 ?        Sl   Nov30  25:10 /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m 0a:95:e4:39:6f:e4
+root         231  0.0  0.1  92860  9208 ?        Sl   Nov30   0:56 /usr/bin/fdbsyncd
+root         321  0.0  0.1 101340  9768 ?        Sl   Nov30   0:56 /usr/bin/fpmsyncd
+frr          497  0.0  0.2 577020 13720 ?        Sl   Nov30   2:44 /usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+root         515  0.0  0.1  93140  9600 ?        Sl   Nov30   1:54 /usr/bin/vxlanmgrd
+== sai tunnel objs
+
+== DEVICE_METADATA
+buffer_model
+traditional
+hwsku
+Force10-S6000
+mac
+0a:95:e4:39:6f:e4
+switch_type
+switch
+== supervisor
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 576, uptime 8 days, 1:02:25
+buffermgrd                       RUNNING   pid 508, uptime 8 days, 1:03:00
+coppmgrd                         RUNNING   pid 179, uptime 8 days, 1:03:27
+fabricmgrd                       RUNNING   pid 536, uptime 8 days, 1:02:50
+fdbsyncd                         RUNNING   pid 231, uptime 8 days, 1:03:23
+fpmsyncd                         RUNNING   pid 321, uptime 8 days, 1:03:17
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 471, uptime 8 days, 1:03:08
+mgmtd                            RUNNING   pid 503, uptime 8 days, 1:03:03
+natmgrd                          RUNNING   pid 525, uptime 8 days, 1:02:55
+natsyncd                         RUNNING   pid 528, uptime 8 days, 1:02:53
+nbrmgrd                          RUNNING   pid 512, uptime 8 days, 1:02:59
+neighsyncd                       RUNNING   pid 210, uptime 8 days, 1:03:25
+orchagent                        RUNNING   pid 165, uptime 8 days, 1:03:29
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 340, uptime 8 days, 1:03:11
+portsyncd                        RUNNING   pid 156, uptime 8 days, 1:03:31
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 105, uptime 8 days, 1:03:38
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 100, uptime 8 days, 1:03:40
+sflowmgrd                        RUNNING   pid 522, uptime 8 days, 1:02:56
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 505, uptime 8 days, 1:03:02
+syncd                            RUNNING   pid 138, uptime 8 days, 1:03:34
+teammgrd                         RUNNING   pid 324, uptime 8 days, 1:03:15
+teamsyncd                        RUNNING   pid 294, uptime 8 days, 1:03:20
+tunnelmgrd                       RUNNING   pid 531, uptime 8 days, 1:02:52
+vlanmgrd                         RUNNING   pid 477, uptime 8 days, 1:03:07
+vrfmgrd                          RUNNING   pid 327, uptime 8 days, 1:03:13
+vxlanmgrd                        RUNNING   pid 515, uptime 8 days, 1:02:57
+zebra                            RUNNING   pid 497, uptime 8 days, 1:03:05

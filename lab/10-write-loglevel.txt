@@ -1,0 +1,33 @@
+=== BEFORE ===
+LOGLEVEL	NOTICE
+LOGOUTPUT	SYSLOG
+orchagent                     NOTICE
+portsyncd                     NOTICE
+syncd                         NOTICE
+=== STEP1: swssloglevel -l INFO -c orchagent ===
+04:57:59
+rc=0
+INFO
+--- orchagent lines in 20s at INFO, by level
+--- sample
+=== STEP2: swssloglevel -l DEBUG -c orchagent (10s) ===
+04:58:19
+rc=0
+--- orchagent lines in 10s at DEBUG, by level
+--- sample DEBUG
+--- top functions at DEBUG
+=== RESTORE: swssloglevel -l NOTICE -c orchagent ===
+04:58:29
+rc=0
+--- orchagent non-NOTICE lines in 10s after restore
+0
+=== VERIFY ===
+LOGLEVEL	NOTICE
+LOGOUTPUT	SYSLOG
+orchagent                     NOTICE
+portsyncd                     NOTICE
+syncd                         NOTICE
+10.0.1.1        4      65101    696109    696113       35    0    0 01:31:47            2        9 N/A
+10.0.1.3        4      65102    696107    696109       35    0    0 00:17:50            2        9 N/A
+10.0.1.5        4      65103    696096    696097       35    0    0 01w1d01h            2        9 N/A
+10.0.1.7        4      65104    696060    696059       35    0    0 00:06:38            2        9 N/A

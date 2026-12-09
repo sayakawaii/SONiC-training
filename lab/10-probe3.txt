@@ -1,0 +1,65 @@
+=== window INFO (04:57:59-04:58:18) orchagent by level ===
+     21 ERR
+     11 INFO
+--- INFO samples
+Dec  8 04:58:00.424502 spine1 INFO #orchagent: :- set: setting attribute 0x10000004 status: SAI_STATUS_SUCCESS
+Dec  8 04:58:01.510344 spine1 INFO #orchagent: :- set: setting attribute 0x10000004 status: SAI_STATUS_SUCCESS
+Dec  8 04:58:03.424418 spine1 INFO #orchagent: :- set: setting attribute 0x10000004 status: SAI_STATUS_SUCCESS
+Dec  8 04:58:05.424395 spine1 INFO #orchagent: :- set: setting attribute 0x10000004 status: SAI_STATUS_SUCCESS
+=== window DEBUG (04:58:19-04:58:28) orchagent by level ===
+    305 DEBUG
+     12 ERR
+      6 INFO
+--- DEBUG samples
+Dec  8 04:58:19.315500 spine1 DEBUG #orchagent: :> select: enter
+Dec  8 04:58:19.424521 spine1 DEBUG #orchagent: :< select: exit
+Dec  8 04:58:19.424535 spine1 DEBUG #orchagent: :> flush: enter
+Dec  8 04:58:19.424647 spine1 DEBUG #orchagent: :> stub_set_switch_attribute: enter
+Dec  8 04:58:19.424655 spine1 DEBUG #orchagent: :> set: enter
+Dec  8 04:58:19.424662 spine1 DEBUG #orchagent: message repeated 2 times: [ :> set: enter]
+Dec  8 04:58:19.424666 spine1 DEBUG #orchagent: :> isRedisAttribute: enter
+Dec  8 04:58:19.424670 spine1 DEBUG #orchagent: :< isRedisAttribute: exit
+Dec  8 04:58:19.424674 spine1 DEBUG #orchagent: :> containsSwitch: enter
+Dec  8 04:58:19.424683 spine1 DEBUG #orchagent: :> contains: enter
+--- DEBUG top functions
+     36 :> doTask:
+     36 :< doTask:
+     22 :> select:
+     21 :< select:
+     12 message repeated
+     12 :> set:
+     12 :> isRedisAttribute:
+     12 :> flush:
+     12 :< set:
+     12 :< isRedisAttribute:
+=== after restore (04:58:35-04:58:44) orchagent by level ===
+=== HOSTIF ERR: first occurrence and rate ===
+Nov 30 03:32:45.063573 spine1 ERR #orchagent: :- handleSaiFailure: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+4770
+      2 04:47
+      4 04:51
+      2 04:52
+      2 04:57
+     34 04:58
+--- lines right before first HOSTIF failure
+Nov 30 03:32:45.062502 spine1 ERR #syncd: :- sendApiResponse: api SAI_COMMON_API_CREATE failed in syncd mode: SAI_STATUS_FAILURE
+Nov 30 03:32:45.063099 spine1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_TYPE: SAI_HOSTIF_TYPE_NETDEV
+Nov 30 03:32:45.063106 spine1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_OBJ_ID: oid:0x10000000000ec
+Nov 30 03:32:45.063109 spine1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_NAME: Ethernet24
+Nov 30 03:32:45.063113 spine1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_QUEUE: 7
+Nov 30 03:32:45.063116 spine1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_OPER_STATUS: false
+Nov 30 03:32:45.063499 spine1 ERR #orchagent: :- create: create status: SAI_STATUS_FAILURE
+Nov 30 03:32:45.063565 spine1 ERR #orchagent: :- addHostIntfs: Failed to create host interface for port Ethernet24
+Nov 30 03:32:45.063573 spine1 ERR #orchagent: :- handleSaiFailure: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Nov 30 03:32:45.063629 spine1 NOTICE #orchagent: :- publish: EVENT_PUBLISHED: {"sonic-events-swss:sai-operation-failure":{"api":"SAI_API_HOSTIF","operation":"create","status":"SAI_STATUS_FAILURE","timestamp":"2026-11-30T
+Nov 30 03:32:45.063687 spine1 NOTICE #orchagent: :- notifySyncd: sending syncd: SYNCD_INVOKE_DUMP
+--- sairedis.rec create hostif failures
+78
+2026-12-08.04:40:54.897893|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd0000000000e9|SAI_HOSTIF_ATTR_OPER_STATUS=true
+2026-12-08.04:51:35.222532|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd0000000000eb|SAI_HOSTIF_ATTR_OPER_STATUS=false
+2026-12-08.04:51:51.586140|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd0000000000eb|SAI_HOSTIF_ATTR_OPER_STATUS=true
+2026-11-30.03:32:48.469074|E|SAI_STATUS_FAILURE
+2026-11-30.03:32:48.552126|E|SAI_STATUS_FAILURE
+2026-11-30.03:32:48.670047|E|SAI_STATUS_FAILURE
+--- 0x10000004 set source
+     11 :-

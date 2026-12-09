@@ -1,0 +1,29 @@
+=== RESTORE
+04:43:49.700702547
+=== NEW sairedis.rec
+2026-12-08.04:43:49.738498|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"172.16.83.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.04:43:49.741257|R|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d000000000608||oid:0x2d000000000607
+2026-12-08.04:43:49.743714|r|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000606
+=== NEW syslog syncd (INFO)
+Dec  8 04:43:49.739274 leaf3 INFO #syncd: :- processSingleEvent: key: SAI_OBJECT_TYPE_ROUTE_ENTRY:1 op: bulkremove
+Dec  8 04:43:49.739368 leaf3 INFO #syncd: :- processBulkQuadEvent: bulk SAI_OBJECT_TYPE_ROUTE_ENTRY executing with 1 items
+Dec  8 04:43:49.739402 leaf3 INFO #syncd: :- remove_internal: removing object: {"dest":"172.16.83.0/24","switch_id":"oid:0x2100000000","vr":"oid:0x300000000"}
+Dec  8 04:43:49.741818 leaf3 INFO #syncd: :- processSingleEvent: key: SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER:2 op: bulkremove
+Dec  8 04:43:49.741879 leaf3 INFO #syncd: :- processBulkQuadEvent: bulk SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER executing with 2 items
+Dec  8 04:43:49.742039 leaf3 INFO #syncd: :- remove_internal: removing object: oid:0x2d00000017
+Dec  8 04:43:49.742048 leaf3 INFO #syncd: :- remove_internal: removing object: oid:0x2d00000016
+Dec  8 04:43:49.744436 leaf3 INFO #syncd: :- processSingleEvent: key: SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000606 op: remove
+Dec  8 04:43:49.744503 leaf3 INFO #syncd: :- remove_internal: removing object: oid:0x500000003
+=== VERIFY
+syncd loglevel: NOTICE
+running-config IDENTICAL
+VIDTORID: 1496
+RIDTOVID: 1496
+VIDCOUNTER: 1544
+ASIC NHG count: 1
+ROUTE_TABLE keys: 16
+ASIC ROUTE_ENTRY: 25
+10.0.1.4        4      65100    695200    695199       30    0    0 01w1d01h            7       12 N/A
+10.0.2.4        4      65100    695197    695199       30    0    0 01w1d01h            7       12 N/A
+10.0.3.4        4      65100    695198    695199       30    0    0 01w1d01h            7       12 N/A
+10.0.4.4        4      65100    695197    695199       30    0    0 01w1d01h            7       12 N/A

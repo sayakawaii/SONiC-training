@@ -1,0 +1,247 @@
+=== SNAPSHOT BEFORE 04:40:35
+cfgdb keys: 324
+cfgdb md5: b96239a2328310e14285c38b4537ce45
+appl PORT/VLAN*/LAG*/INTF: 34/3/0/12
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 2/2/2/0/0/6
+kernel: 1 vlan/pc netdevs; Ethernet0 mtu 9100; Ethernet24 mtu 9100 DOWN
+bgp:
+10.0.1.2        4      65100    695012    695012       20    0    0 01w1d01h            7       12 N/A
+10.0.2.2        4      65100    695011    695013       20    0    0 01w1d01h            7       12 N/A
+10.0.3.2        4      65100    695011    695012       20    0    0 01w1d01h            7       12 N/A
+10.0.4.2        4      65100    695011    695012       20    0    0 01w1d01h            7       12 N/A
+=== ORIGINAL
+alias
+fortyGigE0/0
+index
+0
+lanes
+25,26,27,28
+speed
+100000
+subport
+0
+admin_status
+up
+9100
+up
+up
+3
+Ethernet0 oid oid:0x1000000000005
+9122
+
+########## CASE MTU: config interface mtu Ethernet0 1500
+=== MARK 04:40:41.454
+CONFIG mtu=1500 APPL mtu=1500 STATE mtu=1500 kernel=1500 ASIC=1522
+RIF ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005e9 MTU=1500
+--- swss.rec delta
+2026-12-08.04:40:41.962847|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-12-08.04:40:41.974362|PORT_TABLE:Ethernet0|SET|mtu:1500
+2026-12-08.04:40:41.984395|PORT_TABLE:Ethernet0|SET|admin_status:up
+2026-12-08.04:40:41.985854|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:40:41.985887|ROUTE_TABLE:0.0.0.0/0|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:40:41.974653|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000005|SAI_PORT_ATTR_MTU=1522
+2026-12-08.04:40:41.981255|s|SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005e9|SAI_ROUTER_INTERFACE_ATTR_MTU=1500
+2026-12-08.04:40:41.986227|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+--- syslog delta (swss daemons)
+Dec  8 04:40:41.496203 leaf2 NOTICE #syncd: message repeated 189 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:40:41.966484 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet0, ifflags: 0x11043, ifindex: 3
+Dec  8 04:40:41.969180 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:69699
+Dec  8 04:40:41.970293 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 MTU to 1500
+Dec  8 04:40:41.971080 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet0(ok:up) to state db
+Dec  8 04:40:41.977699 leaf2 NOTICE #syncd: :- vs_get_veth_name: using eth1 instead of vEthernet0
+Dec  8 04:40:41.979171 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth1, ifflags: 0x111c3, ifindex: 64
+Dec  8 04:40:41.979407 leaf2 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 64, ifflags: 0x111c3, ifname: eth1
+Dec  8 04:40:41.982464 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:41.973593 leaf2 ERR #orchagent: message repeated 229 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:41.983238 leaf2 NOTICE #orchagent: :- setRouterIntfsMtu: Set router interface Ethernet0 MTU to 1500
+Dec  8 04:40:41.983257 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 MTU to 1500
+Dec  8 04:40:41.983665 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:42.497084 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+
+########## RESTORE MTU 9100
+=== MARK 04:40:45.237
+1
+CONFIG mtu= APPL mtu=9100 kernel=9100 ASIC=9122
+--- swss.rec delta
+2026-12-08.04:40:45.737569|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-12-08.04:40:45.743469|PORT_TABLE:Ethernet0|SET|mtu:9100
+2026-12-08.04:40:45.754089|PORT_TABLE:Ethernet0|SET|admin_status:up
+2026-12-08.04:40:45.760186|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:40:45.760229|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:40:47.847048|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-12-08.04:40:47.852413|PORT_TABLE:Ethernet0|SET|admin_status:up
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:40:45.743604|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000005|SAI_PORT_ATTR_MTU=9122
+2026-12-08.04:40:45.748360|s|SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005e9|SAI_ROUTER_INTERFACE_ATTR_MTU=9100
+2026-12-08.04:40:45.760326|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+--- syslog delta (swss daemons)
+Dec  8 04:40:45.501082 leaf2 NOTICE #syncd: message repeated 3 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:40:45.741427 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet0, ifflags: 0x11043, ifindex: 3
+Dec  8 04:40:45.741559 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:69699
+Dec  8 04:40:45.742569 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 MTU to 9100
+Dec  8 04:40:45.747014 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet0(ok:up) to state db
+Dec  8 04:40:45.747166 leaf2 NOTICE #syncd: :- vs_get_veth_name: using eth1 instead of vEthernet0
+Dec  8 04:40:45.748341 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth1, ifflags: 0x111c3, ifindex: 64
+Dec  8 04:40:45.748493 leaf2 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 64, ifflags: 0x111c3, ifname: eth1
+Dec  8 04:40:45.750287 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:45.742766 leaf2 ERR #orchagent: message repeated 10 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:45.753073 leaf2 NOTICE #orchagent: :- setRouterIntfsMtu: Set router interface Ethernet0 MTU to 9100
+Dec  8 04:40:45.753082 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 MTU to 9100
+Dec  8 04:40:45.753645 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:46.502264 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+
+########## CASE SHUT: config interface shutdown Ethernet0
+=== MARK 04:40:49.978
+APPL: down down 4 Tue Dec 08 04:40:50 2026 
+STATE: state	ok netdev_oper_status	down admin_status	down mtu	9100 supported_speeds	 host_tx_ready	false speed	10000 fec	N/A 
+kernel: Ethernet0        DOWN           6e:24:9b:4f:a5:5d <BROADCAST,MULTICAST> 
+ASIC ADMIN_STATE=false
+10.0.1.2        4      65100    695021    695021        0    0    0 00:00:04       Active        0 N/A
+--- swss.rec delta
+2026-12-08.04:40:50.327114|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-12-08.04:40:50.348219|PORT_TABLE:Ethernet0|SET|admin_status:down
+2026-12-08.04:40:50.362997|NEIGH_TABLE:Ethernet0:10.0.1.2|DEL
+2026-12-08.04:40:50.363031|NEIGH_TABLE:eth0:172.31.254.1|SET|neigh:9a:af:e4:ae:55:cb|family:IPv4
+2026-12-08.04:40:50.371453|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:40:50.371479|ROUTE_TABLE:fe80::/64|DEL
+2026-12-08.04:40:50.371488|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:40:50.371496|ROUTE_TABLE:10.0.1.2/31|DEL
+2026-12-08.04:40:50.519915|ROUTE_TABLE:10.255.2.1|SET|protocol:bgp|nexthop:10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.04:40:50.520056|ROUTE_TABLE:192.168.1.0/24|SET|protocol:bgp|nexthop:10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.04:40:50.520071|ROUTE_TABLE:192.168.3.0/24|SET|protocol:bgp|nexthop:10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.04:40:50.520081|ROUTE_TABLE:10.255.2.4|SET|protocol:bgp|nexthop:10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.04:40:50.520090|ROUTE_TABLE:192.168.4.0/24|SET|protocol:bgp|nexthop:10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.04:40:50.520098|ROUTE_TABLE:10.255.2.3|SET|protocol:bgp|nexthop:10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.04:40:50.520106|ROUTE_TABLE:10.255.1.1|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:40:50.348592|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000005|SAI_PORT_ATTR_ADMIN_STATE=false
+2026-12-08.04:40:50.364261|n|port_state_change|[{"port_error_status":"SAI_PORT_ERROR_STATUS_MAC_LOCAL_FAULT","port_id":"oid:0x1000000000005","port_state":"SAI_PORT_OPER_STATUS_DOWN"}]|
+2026-12-08.04:40:50.365460|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000142|SAI_HOSTIF_ATTR_OPER_STATUS=false
+2026-12-08.04:40:50.367388|r|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER:oid:0x2d0000000005f8
+2026-12-08.04:40:50.371574|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.0.1.2/31","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.04:40:50.372764|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:40:50.520361|c|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000602|SAI_NEXT_HOP_GROUP_ATTR_TYPE=SAI_NEXT_HOP_GROUP_TYPE_DYNAMIC_UNORDERED_ECMP
+2026-12-08.04:40:50.521743|C|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d000000000603|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID=oid:0x5000000000602|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_ID=oid:0x40000000005f4|SAI_NEXT_HOP_GROUP_
+2026-12-08.04:40:50.523241|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.04:40:50.524322|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.2.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x5000000000602||{"dest":"10.255.2.3/32","switch_id":"oid:
+2026-12-08.04:40:50.526296|R|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d0000000005fb||oid:0x2d0000000005fa||oid:0x2d0000000005f9
+2026-12-08.04:40:50.527786|r|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x50000000005f7
+2026-12-08.04:40:50.529265|r|SAI_OBJECT_TYPE_NEXT_HOP:oid:0x40000000005f5
+2026-12-08.04:40:50.530827|r|SAI_OBJECT_TYPE_NEIGHBOR_ENTRY:{"ip":"10.0.1.2","rif":"oid:0x60000000005e9","switch_id":"oid:0x21000000000000"}
+--- syslog delta (swss daemons)
+Dec  8 04:40:49.505063 leaf2 NOTICE #syncd: message repeated 3 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:40:50.342794 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet0, ifflags: 0x1002, ifindex: 3
+Dec  8 04:40:50.343152 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:4098
+Dec  8 04:40:50.344086 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet0(ok:down) to state db
+Dec  8 04:40:47.851921 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:50.347086 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to down
+Dec  8 04:40:50.351565 leaf2 NOTICE #syncd: :- vs_get_veth_name: using eth1 instead of vEthernet0
+Dec  8 04:40:50.352675 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth1, ifflags: 0x1182, ifindex: 64
+Dec  8 04:40:50.355179 leaf2 NOTICE #syncd: :- setPort: if admin DOWN success on eth1
+Dec  8 04:40:50.356787 leaf2 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 64, ifflags: 0x1182, ifname: eth1
+Dec  8 04:40:50.357616 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY
+Dec  8 04:40:50.357808 leaf2 NOTICE #syncd: :- send_port_oper_status_notification: send event SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY for port oid:0x100000004: SAI_PORT_OPER_STATUS_DOWN
+Dec  8 04:40:50.347313 leaf2 ERR #orchagent: message repeated 11 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:50.359564 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 admin status to down
+Dec  8 04:40:50.359663 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:50.364363 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:50.364398 leaf2 NOTICE #orchagent: :- handleNotification: Get port state change notification id:1000000000005 status:2 oper_error_status:0x1
+Dec  8 04:40:50.364532 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port Ethernet0 oper state set from up to down
+Dec  8 04:40:50.366786 leaf2 NOTICE #orchagent: :- setHostIntfsOperStatus: Set operation status DOWN to host interface Ethernet0
+Dec  8 04:40:50.367132 leaf2 NOTICE #orchagent: :- publish: EVENT_PUBLISHED: {"sonic-events-swss:if-state":{"ifname":"Ethernet0","status":"down","timestamp":"2026-12-08T04:40:50.367099Z"}}
+Dec  8 04:40:50.369739 leaf2 NOTICE #orchagent: :- updatePortErrorStatus: Port Ethernet0 error state set from 0x0-> 0x1
+Dec  8 04:40:50.369830 leaf2 NOTICE #orchagent: :- updatePortErrorStatus: Port Ethernet0 oper error event: mac_local_fault occurred
+Dec  8 04:40:50.370412 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:50.506262 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:40:50.519251 leaf2 ERR #orchagent: message repeated 11 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:50.521416 leaf2 NOTICE #orchagent: :- addNextHopGroup: Create next hop group 10.0.2.2@Ethernet4,10.0.3.2@Ethernet8,10.0.4.2@Ethernet12
+Dec  8 04:40:50.525875 leaf2 NOTICE #orchagent: :- addRoutePost: Update Nexthop Group 10.0.1.2@Ethernet0,10.0.2.2@Ethernet4,10.0.3.2@Ethernet8,10.0.4.2@Ethernet12
+Dec  8 04:40:50.526274 leaf2 NOTICE #orchagent: :- removeNextHopGroup: Delete next hop group 10.0.1.2@Ethernet0,10.0.2.2@Ethernet4,10.0.3.2@Ethernet8,10.0.4.2@Ethernet12
+Dec  8 04:40:50.526281 leaf2 WARNING #orchagent: :- removeNextHopGroup: NHFLAGS_IFDOWN set for next hop group member 10.0.1.2@Ethernet0 with next_hop_id 2d0000000005f8
+Dec  8 04:40:50.530705 leaf2 NOTICE #orchagent: :- removeNeighbor: Removed next hop 10.0.1.2 on Ethernet0
+Dec  8 04:40:50.531887 leaf2 NOTICE #orchagent: :- removeNeighbor: Removed neighbor 72:98:2f:41:c2:cc on Ethernet0
+Dec  8 04:40:50.532086 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+
+########## STARTUP Ethernet0
+=== MARK 04:40:54.527
+APPL: up up 5 Tue Dec 08 04:40:54 2026 
+STATE: state	ok netdev_oper_status	up admin_status	up mtu	9100 supported_speeds	 host_tx_ready	false speed	10000 fec	N/A 
+--- swss.rec delta
+2026-12-08.04:40:54.886558|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-12-08.04:40:54.892661|PORT_TABLE:Ethernet0|SET|admin_status:up
+2026-12-08.04:40:54.908905|NEIGH_TABLE:Ethernet0:10.0.1.2|SET|neigh:72:98:2f:41:c2:cc|family:IPv4
+2026-12-08.04:40:54.915693|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:40:54.915719|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:40:54.915732|ROUTE_TABLE:10.0.1.2/31|SET|protocol:kernel|nexthop:0.0.0.0|ifname:Ethernet0|weight:1
+2026-12-08.04:40:56.230152|ROUTE_TABLE:10.255.2.1|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:40:56.230216|ROUTE_TABLE:192.168.1.0/24|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:40:56.230228|ROUTE_TABLE:10.255.2.4|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:40:56.230238|ROUTE_TABLE:192.168.3.0/24|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:40:56.230248|ROUTE_TABLE:192.168.4.0/24|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:40:56.230257|ROUTE_TABLE:10.255.2.3|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:40:56.230267|ROUTE_TABLE:10.255.1.1|SET|protocol:bgp|nexthop:10.0.1.2|ifname:Ethernet0|weight:1
+2026-12-08.04:40:56.360156|ROUTE_TABLE:fe80::/64|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:40:54.892790|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000005|SAI_PORT_ATTR_ADMIN_STATE=true
+2026-12-08.04:40:54.897230|n|port_state_change|[{"port_error_status":"SAI_PORT_ERROR_STATUS_MAC_LOCAL_FAULT","port_id":"oid:0x1000000000005","port_state":"SAI_PORT_OPER_STATUS_UP"}]|
+2026-12-08.04:40:54.898274|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000142|SAI_HOSTIF_ATTR_OPER_STATUS=true
+2026-12-08.04:40:54.909097|c|SAI_OBJECT_TYPE_NEIGHBOR_ENTRY:{"ip":"10.0.1.2","rif":"oid:0x60000000005e9","switch_id":"oid:0x21000000000000"}|SAI_NEIGHBOR_ENTRY_ATTR_DST_MAC_ADDRESS=72:98:2F:41:C2:CC
+2026-12-08.04:40:54.912385|c|SAI_OBJECT_TYPE_NEXT_HOP:oid:0x4000000000606|SAI_NEXT_HOP_ATTR_TYPE=SAI_NEXT_HOP_TYPE_IP|SAI_NEXT_HOP_ATTR_IP=10.0.1.2|SAI_NEXT_HOP_ATTR_ROUTER_INTERFACE_ID=oid:0x60000000005e9
+2026-12-08.04:40:54.915832|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.0.1.2/31","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x60000000005e9
+2026-12-08.04:40:54.917362|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:40:56.230532|c|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000607|SAI_NEXT_HOP_GROUP_ATTR_TYPE=SAI_NEXT_HOP_GROUP_TYPE_DYNAMIC_UNORDERED_ECMP
+2026-12-08.04:40:56.233026|C|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d000000000608|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID=oid:0x5000000000607|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_ID=oid:0x4000000000606|SAI_NEXT_HOP_GROUP_
+2026-12-08.04:40:56.235801|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x4000000000606
+2026-12-08.04:40:56.238153|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.2.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x5000000000607||{"dest":"10.255.2.3/32","switch_id":"oid:
+2026-12-08.04:40:56.240438|R|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d000000000605||oid:0x2d000000000604||oid:0x2d000000000603
+2026-12-08.04:40:56.244805|r|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000602
+--- syslog delta (swss daemons)
+Dec  8 04:40:54.510116 leaf2 NOTICE #syncd: message repeated 4 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:40:54.890331 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet0, ifflags: 0x11043, ifindex: 3
+Dec  8 04:40:54.890499 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:69699
+Dec  8 04:40:54.891463 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet0(ok:up) to state db
+Dec  8 04:40:54.892461 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:54.893469 leaf2 NOTICE #syncd: :- vs_get_veth_name: using eth1 instead of vEthernet0
+Dec  8 04:40:54.893739 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth1, ifflags: 0x11183, ifindex: 64
+Dec  8 04:40:54.893836 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: eth1, ifflags: 0x111c3, ifindex: 64
+Dec  8 04:40:54.894203 leaf2 NOTICE #syncd: :- setPort: if admin UP success on eth1
+Dec  8 04:40:54.894315 leaf2 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 64, ifflags: 0x11183, ifname: eth1
+Dec  8 04:40:54.894343 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY
+Dec  8 04:40:54.894360 leaf2 NOTICE #syncd: :- send_port_oper_status_notification: send event SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY for port oid:0x100000004: SAI_PORT_OPER_STATUS_UP
+Dec  8 04:40:54.894413 leaf2 NOTICE #syncd: :- syncOnLinkMsg: newlink: ifindex: 64, ifflags: 0x111c3, ifname: eth1
+Dec  8 04:40:54.892411 leaf2 ERR #orchagent: message repeated 13 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:54.894694 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 admin status to up
+Dec  8 04:40:54.897599 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:54.897633 leaf2 NOTICE #orchagent: :- handleNotification: Get port state change notification id:1000000000005 status:1 oper_error_status:0x1
+Dec  8 04:40:54.897643 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port Ethernet0 oper state set from down to up
+Dec  8 04:40:54.899786 leaf2 NOTICE #orchagent: :- setHostIntfsOperStatus: Set operation status UP to host interface Ethernet0
+Dec  8 04:40:54.899826 leaf2 NOTICE #orchagent: :- publish: EVENT_PUBLISHED: {"sonic-events-swss:if-state":{"ifname":"Ethernet0","status":"up","timestamp":"2026-12-08T04:40:54.899797Z"}}
+Dec  8 04:40:54.901302 leaf2 NOTICE #syncd: :- vs_get_veth_name: using eth1 instead of vEthernet0
+Dec  8 04:40:54.902352 leaf2 NOTICE #orchagent: :- handleNotification: Ethernet0 oper speed is 10000
+Dec  8 04:40:54.904820 leaf2 WARNING #syncd: :- refresh_read_only: need to recalculate RO: SAI_PORT_ATTR_OPER_PORT_FEC_MODE
+Dec  8 04:40:54.906390 leaf2 NOTICE #orchagent: :- getPortOperFec: Failed to get oper fec for Ethernet0
+Dec  8 04:40:54.907450 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:54.907593 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:54.911449 leaf2 NOTICE #orchagent: :- addNeighbor: Created neighbor ip 10.0.1.2, 72:98:2f:41:c2:cc on Ethernet0
+Dec  8 04:40:54.915198 leaf2 NOTICE #orchagent: :- addNextHop: Created next hop 10.0.1.2 on Ethernet0
+Dec  8 04:40:54.915269 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:40:55.511083 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:40:56.229071 leaf2 ERR #orchagent: message repeated 4 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:40:56.232489 leaf2 NOTICE #orchagent: :- addNextHopGroup: Create next hop group 10.0.1.2@Ethernet0,10.0.2.2@Ethernet4,10.0.3.2@Ethernet8,10.0.4.2@Ethernet12
+Dec  8 04:40:56.239568 leaf2 NOTICE #orchagent: :- addRoutePost: Update Nexthop Group 10.0.2.2@Ethernet4,10.0.3.2@Ethernet8,10.0.4.2@Ethernet12
+Dec  8 04:40:56.240418 leaf2 NOTICE #orchagent: :- removeNextHopGroup: Delete next hop group 10.0.2.2@Ethernet4,10.0.3.2@Ethernet8,10.0.4.2@Ethernet12
+Dec  8 04:40:56.246874 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+=== CONFIG PORT|Ethernet0 after
+alias
+fortyGigE0/0
+index
+0
+lanes
+25,26,27,28
+speed
+100000
+subport
+0
+admin_status
+up

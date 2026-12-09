@@ -1,0 +1,201 @@
+##### Tue Dec  8 04:57:04 UTC 2026 BASELINE
+319
+cable=0m
+BUFFER_PG|Ethernet16|0
+0
+port attrs:
+(end)
+BUFFER_PROFILE 3
+BUFFER_POOL 3
+wd queues: 0
+
+
+10.0.2.1        4      65101    696013    696010       27    0    0 01w1d01h            2        9 N/A
+10.0.2.3        4      65102    696006    696002       27    0    0 01w1d01h            2        9 N/A
+10.0.2.5        4      65103    695996    695994       27    0    0 01w1d01h            2        9 N/A
+10.0.2.7        4      65104    695961    695957       27    0    0 00:04:58            2        9 N/A
+##### Tue Dec  8 04:57:04 UTC 2026 STEP1 CABLE_LENGTH|AZURE Ethernet16 5m
+0
+--- swss.rec
+--- sairedis.rec
+--- syslog
+##### Tue Dec  8 04:57:08 UTC 2026 STEP2 PORT_QOS_MAP|Ethernet16 pfc_enable 3,4 pfcwd_sw_enable 3,4
+2
+--- swss.rec
+2026-12-08.04:57:08.175258|PORT_QOS_MAP|Ethernet16|SET|pfc_enable:3,4|pfcwd_sw_enable:3,4
+2026-12-08.04:57:08.179301|BUFFER_PROFILE_TABLE:pg_lossless_100000_5m_profile|SET|pool:ingress_lossless_pool|xon:18432|xon_offset:2496|xoff:55120|size:56368|dynamic_th:-3
+2026-12-08.04:57:08.183440|BUFFER_PG_TABLE:Ethernet16:3-4|SET|profile:pg_lossless_100000_5m_profile
+--- sairedis.rec
+2026-12-08.04:57:08.175799|s|SAI_OBJECT_TYPE_PORT:oid:0x10000000000f3|SAI_PORT_ATTR_PRIORITY_FLOW_CONTROL=24
+2026-12-08.04:57:08.179780|c|SAI_OBJECT_TYPE_BUFFER_PROFILE:oid:0x190000000005f5|SAI_BUFFER_PROFILE_ATTR_POOL_ID=oid:0x180000000005be|SAI_BUFFER_PROFILE_ATTR_XON_TH=18432|SAI_BUFFER_PROFILE_ATTR_XON_O
+2026-12-08.04:57:08.183843|S|SAI_OBJECT_TYPE_INGRESS_PRIORITY_GROUP||oid:0x1a0000000004df|SAI_INGRESS_PRIORITY_GROUP_ATTR_BUFFER_PROFILE=oid:0x190000000005f5||oid:0x1a0000000004e0|SAI_INGRESS_PRIORITY
+--- syslog
+Dec  8 04:57:08.173595 spine2 NOTICE #buffermgrd: :- doSpeedUpdateTask: Creating new profile 'pg_lossless_100000_5m_profile'
+Dec  8 04:57:08.178030 spine2 NOTICE #orchagent: :- handlePortQosMapTable: Applied QoS maps to ports
+Dec  8 04:57:08.181757 spine2 NOTICE #orchagent: :- processBufferProfile: Created buffer profile pg_lossless_100000_5m_profile with type BUFFER_PROFILE_TABLE
+Dec  8 04:57:08.183643 spine2 NOTICE #orchagent: :- processPriorityGroup: Set buffer PG Ethernet16:3-4 to BUFFER_PROFILE_TABLE:pg_lossless_100000_5m_profile
+Dec  8 04:57:08.185244 spine2 NOTICE #orchagent: :- processPriorityGroupBulk: Set 2 ingress priority groups buffer profile took 0.001436 sec
+-- BUFFER_PROFILE|pg_lossless_100000_5m_profile [db4]
+pool	ingress_lossless_pool
+xon	18432
+xon_offset	2496
+xoff	55120
+size	56368
+dynamic_th	-3
+-- BUFFER_PG|Ethernet16|3-4 [db4]
+profile	pg_lossless_100000_5m_profile
+-- BUFFER_PROFILE_TABLE:pg_lossless_100000_5m_profile [db0]
+pool	ingress_lossless_pool
+xon	18432
+xon_offset	2496
+xoff	55120
+size	56368
+dynamic_th	-3
+-- BUFFER_PG_TABLE:Ethernet16:3-4 [db0]
+profile	pg_lossless_100000_5m_profile
+port attrs:
+SAI_PORT_ATTR_PRIORITY_FLOW_CONTROL	24
+new lossless profile in ASIC: ASIC_STATE:SAI_OBJECT_TYPE_BUFFER_PROFILE:oid:0x190000000005f5
+SAI_BUFFER_PROFILE_ATTR_POOL_ID	oid:0x180000000005be
+SAI_BUFFER_PROFILE_ATTR_XON_TH	18432
+SAI_BUFFER_PROFILE_ATTR_XON_OFFSET_TH	2496
+SAI_BUFFER_PROFILE_ATTR_XOFF_TH	55120
+SAI_BUFFER_PROFILE_ATTR_RESERVED_BUFFER_SIZE	56368
+SAI_BUFFER_PROFILE_ATTR_THRESHOLD_MODE	SAI_BUFFER_PROFILE_THRESHOLD_MODE_DYNAMIC
+SAI_BUFFER_PROFILE_ATTR_SHARED_DYNAMIC_TH	-3
+##### Tue Dec  8 04:57:13 UTC 2026 STEP3 PFC_WD|Ethernet16 action alert detection 200 restoration 200
+3
+--- swss.rec
+2026-12-08.04:57:13.406077|PFC_WD|Ethernet16|SET|action:alert|detection_time:200|restoration_time:200
+--- sairedis.rec
+2026-12-08.04:57:13.409010|p|PFC_WD:oid:0x10000000000f3|PORT_COUNTER_ID_LIST=SAI_PORT_STAT_PFC_4_RX_PKTS,SAI_PORT_STAT_PFC_4_RX_PAUSE_DURATION_US,SAI_PORT_STAT_PFC_3_RX_PAUSE_DURATION_US,SAI_PORT_STAT
+2026-12-08.04:57:13.411345|p|PFC_WD:oid:0x15000000000198,oid:0x15000000000197|QUEUE_COUNTER_ID_LIST=SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES,SAI_QUEUE_STAT_PACKETS
+--- syslog
+Dec  8 04:57:13.408823 spine2 NOTICE #orchagent: :- createEntry: Started PFC Watchdog on port Ethernet16
+registered queues:
+COUNTERS:oid:0x15000000000197
+COUNTERS:oid:0x15000000000198
+-- COUNTERS:oid:0x15000000000197
+PFC_STAT_HISTORY	disable
+PFC_WD_ACTION	alert
+PFC_WD_DETECTION_TIME	200000
+PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED	0
+PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED	0
+PFC_WD_RESTORATION_TIME	200000
+PFC_WD_STATUS	operational
+SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES	0
+SAI_QUEUE_STAT_PACKETS	0
+-- COUNTERS:oid:0x15000000000198
+PFC_STAT_HISTORY	disable
+PFC_WD_ACTION	alert
+PFC_WD_DETECTION_TIME	200000
+PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED	0
+PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED	0
+PFC_WD_RESTORATION_TIME	200000
+PFC_WD_STATUS	operational
+SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES	0
+SAI_QUEUE_STAT_PACKETS	0
+--- STATE_DB / APPL_DB
+
+--- FLEX_COUNTER_DB PFC_WD
+-- FLEX_COUNTER_TABLE:PFC_WD:oid:0x15000000000198
+QUEUE_COUNTER_ID_LIST	SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES,SAI_QUEUE_STAT_PACKETS
+-- FLEX_COUNTER_TABLE:PFC_WD:oid:0x15000000000197
+QUEUE_COUNTER_ID_LIST	SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES,SAI_QUEUE_STAT_PACKETS
+-- FLEX_COUNTER_TABLE:PFC_WD:oid:0x10000000000f3
+PORT_COUNTER_ID_LIST	SAI_PORT_STAT_PFC_4_RX_PKTS,SAI_PORT_STAT_PFC_4_RX_PAUSE_DURATION_US,SAI_PORT_STAT_PFC_3_RX_PAUSE_DURATION_US,SAI_PORT_STAT_PFC_3_RX_PKTS
+--- port PFC counters
+SAI_PORT_STAT_PFC_3_RX_PAUSE_DURATION_US	0
+SAI_PORT_STAT_PFC_3_RX_PKTS	0
+SAI_PORT_STAT_PFC_4_RX_PAUSE_DURATION_US	0
+SAI_PORT_STAT_PFC_4_RX_PKTS	0
+--- queue index map has these queues?
+oid:0x15000000000197 idx= port=
+oid:0x15000000000198 idx= port=
+--- pfcwd show config
+      PORT    ACTION    DETECTION TIME    RESTORATION TIME    HISTORY
+----------  --------  ----------------  ------------------  ---------
+Ethernet16     alert               200                 200    disable
+--- pfcwd show stats
+  QUEUE    STATUS    STORM DETECTED/RESTORED    TX OK/DROP    RX OK/DROP    TX LAST OK/DROP    RX LAST OK/DROP
+-------  --------  -------------------------  ------------  ------------  -----------------  -----------------
+##### Tue Dec  8 04:57:18 UTC 2026 STEP4 DEBUG_STORM enabled on oid:0x15000000000197
+1
+PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED	0
+PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED	0
+PFC_WD_STATUS	operational
+DEBUG_STORM	enabled
+
+--- swss.rec
+--- sairedis.rec
+--- syslog
+1
+##### Tue Dec  8 04:57:24 UTC 2026 RESTORE
+1
+0
+1
+2
+1
+1
+1
+--- swss.rec
+2026-12-08.04:57:24.249628|PFC_WD|Ethernet16|DEL
+2026-12-08.04:57:29.273074|PORT_QOS_MAP|Ethernet16|SET|pfc_enable:3,4|pfcwd_sw_enable:3,4|NULL:NULL
+2026-12-08.04:57:29.281481|PORT_QOS_MAP|Ethernet16|SET|NULL:NULL
+2026-12-08.04:57:32.294101|PORT_QOS_MAP|Ethernet16|DEL
+2026-12-08.04:57:35.307279|BUFFER_PG_TABLE:Ethernet16:3-4|DEL
+2026-12-08.04:57:38.319763|BUFFER_PROFILE_TABLE:pg_lossless_100000_5m_profile|DEL
+--- sairedis.rec
+2026-12-08.04:57:24.249859|p|PFC_WD:oid:0x10000000000f3|
+2026-12-08.04:57:24.252370|p|PFC_WD:oid:0x15000000000197|
+2026-12-08.04:57:24.254922|p|PFC_WD:oid:0x15000000000198|
+2026-12-08.04:57:29.273251|s|SAI_OBJECT_TYPE_PORT:oid:0x10000000000f3|SAI_PORT_ATTR_PRIORITY_FLOW_CONTROL=24
+2026-12-08.04:57:29.281550|s|SAI_OBJECT_TYPE_PORT:oid:0x10000000000f3|SAI_PORT_ATTR_PRIORITY_FLOW_CONTROL=0
+2026-12-08.04:57:32.294224|s|SAI_OBJECT_TYPE_PORT:oid:0x10000000000f3|SAI_PORT_ATTR_PRIORITY_FLOW_CONTROL=0
+2026-12-08.04:57:35.307471|S|SAI_OBJECT_TYPE_INGRESS_PRIORITY_GROUP||oid:0x1a0000000004df|SAI_INGRESS_PRIORITY_GROUP_ATTR_BUFFER_PROFILE=oid:0x0||oid:0x1a0000000004e0|SAI_INGRESS_PRIORITY_GROUP_ATTR_B
+2026-12-08.04:57:38.319863|r|SAI_OBJECT_TYPE_BUFFER_PROFILE:oid:0x190000000005f5
+--- syslog
+Dec  8 04:57:23.641052 spine2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:57:24.250577 spine2 NOTICE #syncd: :- removeObject: Trying to remove nonexisting SAI_OBJECT_TYPE_PORT oid:0x10000000000f3
+Dec  8 04:57:24.253675 spine2 NOTICE #syncd: :- removeObject: Trying to remove nonexisting SAI_OBJECT_TYPE_QUEUE oid:0x15000000000197
+Dec  8 04:57:24.255574 spine2 NOTICE #syncd: :- removeObject: Trying to remove nonexisting SAI_OBJECT_TYPE_QUEUE oid:0x15000000000198
+Dec  8 04:57:24.257753 spine2 NOTICE #orchagent: :- deleteEntry: Stopped PFC Watchdog on port Ethernet16
+Dec  8 04:57:24.642059 spine2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:57:27.261610 spine2 NOTICE #buffermgrd: :- doSpeedUpdateTask: Not creating/updating PG profile for port Ethernet16. Cable length is set to 0m
+Dec  8 04:57:29.274852 spine2 NOTICE #orchagent: :- handlePortQosMapTable: Applied QoS maps to ports
+Dec  8 04:57:29.284249 spine2 NOTICE #orchagent: :- handlePortQosMapTable: Applied QoS maps to ports
+Dec  8 04:57:22.548125 spine2 INFO #supervisord: syncd sysctl: cannot stat /proc/sys/net/mpls/platform_labels: No such file or directory
+Dec  8 04:57:29.402480 spine2 INFO #supervisord: orchagent <!--XSUPERVISOR:BEGIN-->heartbeat<!--XSUPERVISOR:END-->
+Dec  8 04:57:35.307365 spine2 NOTICE #orchagent: :- processPriorityGroup: Remove buffer PG Ethernet16:3-4
+Dec  8 04:57:35.308922 spine2 NOTICE #orchagent: :- processPriorityGroupBulk: Set 2 ingress priority groups buffer profile took 0.001482 sec
+Dec  8 04:57:38.322298 spine2 NOTICE #orchagent: :- processBufferProfile: Remove buffer profile pg_lossless_100000_5m_profile with type BUFFER_PROFILE_TABLE
+##### Tue Dec  8 04:57:42 UTC 2026 VERIFY
+CONFIG_DB key set identical (319 keys)
+cable=0m
+BUFFER_PG|Ethernet16|0
+0
+port attrs:
+SAI_PORT_ATTR_PRIORITY_FLOW_CONTROL	0
+(end)
+BUFFER_PROFILE 3
+BUFFER_POOL 3
+wd queues: 0
+-- COUNTERS:oid:0x15000000000197
+PFC_STAT_HISTORY	disable
+PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED	0
+PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED	0
+SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES	0
+SAI_QUEUE_STAT_PACKETS	0
+-- COUNTERS:oid:0x15000000000198
+PFC_STAT_HISTORY	disable
+PFC_WD_QUEUE_STATS_DEADLOCK_DETECTED	0
+PFC_WD_QUEUE_STATS_DEADLOCK_RESTORED	0
+SAI_QUEUE_STAT_CURR_OCCUPANCY_BYTES	0
+SAI_QUEUE_STAT_PACKETS	0
+
+
+
+10.0.2.1        4      65101    696051    696048       27    0    0 01w1d01h            2        9 N/A
+10.0.2.3        4      65102    696044    696040       27    0    0 01w1d01h            2        9 N/A
+10.0.2.5        4      65103    696034    696032       27    0    0 01w1d01h            2        9 N/A
+10.0.2.7        4      65104    695998    695994       27    0    0 00:05:36            2        9 N/A

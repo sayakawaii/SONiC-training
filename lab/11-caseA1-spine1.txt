@@ -1,0 +1,75 @@
+04:43:14.420 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:15.503 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:16.584 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:17.664 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:18.742 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:19.819 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:20.899 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:21.976 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:23.062 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=01w1d01h 2 stale=0
+04:43:24.144 % Network not in table| nbr=00:00:01 Idle stale=0
+04:43:25.222 % Network not in table| nbr=00:00:02 Active stale=0
+04:43:26.300 % Network not in table| nbr=00:00:03 Active stale=0
+04:43:27.375 % Network not in table| nbr=00:00:04 Active stale=0
+04:43:28.467 % Network not in table| nbr=00:00:05 Active stale=0
+04:43:29.545 % Network not in table| nbr=00:00:06 Active stale=0
+04:43:30.622 % Network not in table| nbr=00:00:07 Active stale=0
+04:43:31.706 % Network not in table| nbr=00:00:08 Active stale=0
+04:43:32.780 % Network not in table| nbr=00:00:09 Active stale=0
+04:43:33.854 % Network not in table| nbr=00:00:00 0 stale=0
+04:43:34.934 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:01 2 stale=0
+04:43:36.009 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:02 2 stale=0
+04:43:37.095 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:03 2 stale=0
+04:43:38.168 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:05 2 stale=0
+04:43:39.245 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:06 2 stale=0
+04:43:40.321 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:07 2 stale=0
+04:43:41.401 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:08 2 stale=0
+04:43:42.478 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:09 2 stale=0
+04:43:43.557 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:10 2 stale=0
+04:43:44.641 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:11 2 stale=0
+04:43:45.718 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:12 2 stale=0
+04:43:46.794 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:13 2 stale=0
+04:43:47.867 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:14 2 stale=0
+04:43:48.941 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:15 2 stale=0
+04:43:50.025 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:16 2 stale=0
+04:43:51.090 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:17 2 stale=0
+04:43:52.163 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:19 2 stale=0
+04:43:53.236 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:20 2 stale=0
+04:43:54.309 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:21 2 stale=0
+04:43:55.391 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:22 2 stale=0
+04:43:56.466 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:23 2 stale=0
+04:43:57.546 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:24 2 stale=0
+04:43:58.617 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:25 2 stale=0
+04:43:59.696 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:26 2 stale=0
+04:44:00.773 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:27 2 stale=0
+04:44:01.850 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:28 2 stale=0
+04:44:02.922 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:29 2 stale=0
+04:44:03.991 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:30 2 stale=0
+04:44:05.063 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:31 2 stale=0
+04:44:06.139 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:33 2 stale=0
+04:44:07.218 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:34 2 stale=0
+04:44:08.284 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:35 2 stale=0
+04:44:09.354 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:36 2 stale=0
+04:44:10.429 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:37 2 stale=0
+04:44:11.500 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:38 2 stale=0
+04:44:12.580 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:39 2 stale=0
+04:44:13.654 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:40 2 stale=0
+04:44:14.731 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:41 2 stale=0
+04:44:15.809 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:42 2 stale=0
+04:44:16.886 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:43 2 stale=0
+04:44:17.958 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:44 2 stale=0
+04:44:19.028 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:45 2 stale=0
+04:44:20.099 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:46 2 stale=0
+04:44:21.170 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:48 2 stale=0
+04:44:22.248 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:49 2 stale=0
+04:44:23.326 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:50 2 stale=0
+04:44:24.396 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:51 2 stale=0
+04:44:25.470 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:52 2 stale=0
+04:44:26.546 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:53 2 stale=0
+04:44:27.620 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:54 2 stale=0
+04:44:28.693 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:55 2 stale=0
+04:44:29.768 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:56 2 stale=0
+04:44:30.841 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:57 2 stale=0
+04:44:31.912 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:58 2 stale=0
+04:44:32.991 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:00:59 2 stale=0
+04:44:34.071 Routing entry for 192.168.4.0/24| Known via "bgp", distance 20, metric 0, best| * 10.0.1.7, via Ethernet12, weight 1| nbr=00:01:00 2 stale=0

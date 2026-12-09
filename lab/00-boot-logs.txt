@@ -1,0 +1,135 @@
+=== boot: supervisord spawned (Nov 30)
+03:32:13.627667 spawned 'start.sh' with pid 93
+03:32:13.628435 spawned 'rsyslogd' with pid 132
+03:32:15.657057 spawned 'redis-server' with pid 137
+03:32:21.568484 spawned 'syncd' with pid 170
+03:32:23.203420 spawned 'portsyncd' with pid 176
+03:32:24.611501 spawned 'orchagent' with pid 197
+03:32:26.743073 spawned 'coppmgrd' with pid 221
+03:32:29.974133 spawned 'neighsyncd' with pid 264
+03:32:31.982922 spawned 'fdbsyncd' with pid 321
+03:32:34.499060 spawned 'teamsyncd' with pid 348
+03:32:36.687805 spawned 'fpmsyncd' with pid 351
+03:32:39.201845 spawned 'teammgrd' with pid 354
+03:32:41.609421 spawned 'vrfmgrd' with pid 357
+03:32:44.306081 spawned 'portmgrd' with pid 370
+03:32:47.502084 spawned 'intfmgrd' with pid 488
+03:32:49.978069 spawned 'vlanmgrd' with pid 507
+03:32:52.034039 spawned 'zebra' with pid 527
+03:32:54.527292 spawned 'mgmtd' with pid 533
+03:32:56.759467 spawned 'staticd' with pid 535
+03:32:58.803850 spawned 'buffermgrd' with pid 538
+03:33:00.358009 spawned 'nbrmgrd' with pid 542
+03:33:01.760660 spawned 'vxlanmgrd' with pid 545
+03:33:03.146873 spawned 'sflowmgrd' with pid 552
+03:33:04.423315 spawned 'natmgrd' with pid 555
+03:33:05.769615 spawned 'natsyncd' with pid 558
+03:33:07.079071 spawned 'tunnelmgrd' with pid 561
+03:33:08.470027 spawned 'fabricmgrd' with pid 566
+03:33:43.419238 spawned 'bgpd' with pid 605
+=== boot: first orchagent / syncd lines
+Nov 30 03:32:25.902422 leaf1 NOTICE #orchagent: :- main: --- Starting Orchestration Agent ---
+Nov 30 03:32:25.956322 leaf1 NOTICE #orchagent: :- apiInitialize: init client/server sai: SAI_STATUS_SUCCESS
+Nov 30 03:32:25.988039 leaf1 NOTICE #orchagent: :- apiInitialize: init client/server sai: SAI_STATUS_SUCCESS
+Nov 30 03:32:23.477643 leaf1 DEBUG #syncd: :> syncd_main: enter
+Nov 30 03:32:23.483082 leaf1 NOTICE #syncd: :- Syncd: command line:  EnableDiagShell=NO EnableTempView=YES DisableExitSleep=NO EnableUnittests=NO EnableConsistencyCheck=NO EnableSyncMode=YES RedisCommunicationMode=redis_async EnableSaiBulkSuport=YES StartType=cold ProfileMapFile=/usr/share/sonic/hwsku/sai.profile GlobalContext=0 ContextConfig= BreakConfig= WatchdogWarnTimeSpan=30000000 SupportingBulkCounters=null EnableAttrVersionCheck=NO
+Nov 30 03:32:23.703195 leaf1 NOTICE #syncd: :- onSyncdStart: performing hard reinit since COLD start was performed
+=== boot: config load
+=== PortInitDone
+lanes
+0
+count
+32
+=== CONFIG_DB_INITIALIZED
+WRONGTYPE Operation against a key holding the wrong kind of value
+
+=== FEATURE|swss
+state
+enabled
+=== WARM_RESTART_TABLE|orchagent
+restore_count
+0
+=== LOGGER keys sample
+LOGGER|SAI_API_ACL
+LOGGER|SAI_API_ARS
+LOGGER|SAI_API_ARS_PROFILE
+LOGGER|SAI_API_BFD
+LOGGER|SAI_API_BMTOR
+LOGGER|SAI_API_BRIDGE
+LOGGER|SAI_API_BUFFER
+LOGGER|SAI_API_COUNTER
+LOGGER|SAI_API_DASH_ACL
+LOGGER|SAI_API_DASH_APPLIANCE
+LOGGER|SAI_API_DASH_DIRECTION_LOOKUP
+LOGGER|SAI_API_DASH_ENI
+=== configdb-load.sh
+#!/usr/bin/env bash
+
+# Wait until redis starts
+until [[ $(sonic-db-cli PING | grep -c PONG) -gt 0 ]]; do
+  sleep 1;
+done
+
+# If there is a config_db.json dump file, load it.
+if [ -r /etc/sonic/config_db.json ]; then
+    if [ -r /etc/sonic/init_cfg.json ]; then
+        sonic-cfggen -j /etc/sonic/init_cfg.json -j /etc/sonic/config_db.json --write-to-db
+    else
+        sonic-cfggen -j /etc/sonic/config_db.json --write-to-db
+    fi
+fi
+
+sonic-db-cli CONFIG_DB SET "CONFIG_DB_INITIALIZED" "1"
+=== ROUTE_TABLE sample
+protocol
+bgp
+nexthop
+10.0.1.0,10.0.2.0,10.0.3.0,10.0.4.0
+ifname
+Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight
+1,1,1,1
+=== log sizes
+/var/log/frr:
+total 12
+drwxr-x--- 2 frr  frr  4096 Nov 28 14:58 .
+drwxr-xr-x 1 root root 4096 Nov 30 03:32 ..
+
+/var/log/sai_failure_dump:
+total 12
+drwxr-xr-x 2 root root 4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root 4096 Nov 30 03:32 ..
+
+/var/log/supervisor:
+total 24
+drwxr-xr-x 1 root root 4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root 4096 Nov 30 03:32 ..
+-rw------- 1 root root  113 Nov 30 03:33 imfile-state:789416:8caf94b32074c027
+-rw-r--r-- 1 root root 6371 Nov 30 03:33 supervisord.log
+    414 /var/log/swss/swss.rec
+  47536 /var/log/swss/sairedis.rec
+  47950 total
+=== syslog line count / programs
+651767 /var/log/syslog
+ 598400 WARNING
+  38884 NOTICE
+   9457 INFO
+   5025 ERR
+      1 DEBUG
+=== CONFIG_DB_INITIALIZED
+1
+=== syslog by program
+ 598400 WARNING
+  38884 NOTICE
+   9457 INFO
+   5025 ERR
+      1 DEBUG
+=== top WARNING msg
+Nov 30 03:32:13.637026 leaf1 WARNING #rsyslogd: action 'action-10-builtin:ompipe' suspended (module 'builtin:ompipe'), retry 0. There should be messages before this one giving the reason for suspensio
+Nov 30 03:32:13.637032 leaf1 WARNING #rsyslogd: action 'action-10-builtin:ompipe' suspended (module 'builtin:ompipe'), next retry is Mon Nov 30 03:32:43 2026, retry nbr 0. There should be messages bef
+Nov 30 03:32:15.987728 leaf1 INFO #supervisord: redis-server 137:M 30 Nov 2026 03:32:15.987 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low
+=== recent syslog lines
+Dec  8 04:37:28.156021 leaf1 WARNING #orchagent: :- pfcFrameCounterCheck: Could not retreive PFC frame count on queue 5 port Ethernet96
+Dec  8 04:37:28.156024 leaf1 WARNING #orchagent: :- pfcFrameCounterCheck: Could not retreive PFC frame count on queue 6 port Ethernet96
+Dec  8 04:37:28.156027 leaf1 WARNING #orchagent: :- pfcFrameCounterCheck: Could not retreive PFC frame count on queue 7 port Ethernet96
+Dec  8 04:37:28.156076 leaf1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE

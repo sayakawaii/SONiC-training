@@ -1,0 +1,181 @@
+=== CASE A2 pre
+04:45:38.310 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+STATE WARM_RESTART_ENABLE_TABLE|bgp: enable true 
+=== 04:45:38.396 enable FRR GR restarting mode + preserve-fw-state, clear bgp *
+Graceful restart configuration changed, reset all peers to take effect
+04:45:39.468 bgp_state=reconciled restore_count=1 appl_routes=6 asic_routes=15 kern_bgp=0 est=4
+04:45:40.543 bgp_state=reconciled restore_count=1 appl_routes=6 asic_routes=15 kern_bgp=0 est=4
+04:45:41.617 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:42.686 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:43.758 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:44.830 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:45.902 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:46.978 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:48.052 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:49.123 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:50.192 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:45:51.267 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+=== GR capability now
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+      Address families by peer:
+        none
+  Graceful restart information:
+Global BGP GR Mode :  Restart
+
+BGP neighbor is 10.0.1.6
+    Local GR Mode: Restart*
+    Remote GR Mode: Helper
+    R bit: False
+    N bit: True
+    Timers:
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      Configured LLGR Stale Path Time(sec): 0
+    IPv4 Unicast:
+      F bit: False
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: Yes
+L_SWSS=412 L_SAI=47504 L_SYS=652041
+=== 04:45:51.474 pkill -9 zebra; pkill -9 bgpd
+04:45:52.497 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=0
+04:45:53.569 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=0
+04:45:54.636 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=0
+=== 04:45:54.704 supervisorctl start zebra
+zebra: started
+=== 04:45:58.041 supervisorctl start bgpd
+bgpd: started
+Graceful restart configuration changed, reset all peers to take effect
+=== 04:46:00.421 bgp config + GR re-applied
+04:46:00.427 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=0 est=0
+04:46:01.499 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=0 est=4
+04:46:02.576 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=0 est=4
+04:46:03.648 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:04.723 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:05.811 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:06.885 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:07.958 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:09.030 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:10.104 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:11.172 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:12.247 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:13.319 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:14.390 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:15.464 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:16.537 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:17.607 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:18.683 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:19.756 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:20.826 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:21.898 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:22.966 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:24.034 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:25.107 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:26.187 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:27.268 bgp_state=restored restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:28.339 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:29.408 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:30.483 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:31.551 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:32.621 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:33.690 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:34.761 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:35.833 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:36.904 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:37.977 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:39.049 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:40.117 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:41.187 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:42.260 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+=== bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.4, local AS number 65104 VRF default vrf-id 0
+BGP table version 12
+RIB entries 23, using 2944 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.6        4      65100        49        49       12    0    0 00:00:42            7       12 N/A
+10.0.2.6        4      65100        49        49       12    0    0 00:00:42            7       12 N/A
+10.0.3.6        4      65100        49        49       12    0    0 00:00:42            7       12 N/A
+10.0.4.6        4      65100        49        49       12    0    0 00:00:42            7       12 N/A
+
+Total number of neighbors 4
+=== new swss.rec lines
+2026-12-08.04:45:55.055611|NEIGH_TABLE:eth0:172.31.254.1|SET|neigh:9a:af:e4:ae:55:cb|family:IPv4
+2026-12-08.04:46:13.211902|NEIGH_TABLE:Vlan104:192.168.4.10|SET|neigh:aa:c1:ab:cc:16:4f|family:IPv4
+2026-12-08.04:46:18.844428|NEIGH_TABLE:Vlan104:192.168.4.10|SET|neigh:aa:c1:ab:cc:16:4f|family:IPv4
+2026-12-08.04:46:27.036163|NEIGH_TABLE:eth0:172.31.254.1|SET|neigh:9a:af:e4:ae:55:cb|family:IPv4
+2026-12-08.04:46:37.788632|NEIGH_TABLE:Vlan104:192.168.4.10|SET|neigh:aa:c1:ab:cc:16:4f|family:IPv4
+2026-12-08.04:46:42.908621|NEIGH_TABLE:Vlan104:192.168.4.10|SET|neigh:aa:c1:ab:cc:16:4f|family:IPv4
+=== new swss.rec count
+6
+=== new sairedis.rec count by op
+=== syslog warm lines
+Dec  8 04:45:51.487834 leaf4 INFO #supervisord: fpmsyncd Connection lost, reconnecting...
+Dec  8 04:45:58.004716 leaf4 INFO #supervisord: fpmsyncd Connected!
+Dec  8 04:45:58.005650 leaf4 NOTICE #fpmsyncd: :- checkWarmStart: bgp doing warm start, restore count 2
+Dec  8 04:45:58.005712 leaf4 NOTICE #fpmsyncd: :- checkAndStart: Initializing Warm-Restart cycle for bgp application.
+Dec  8 04:45:58.005918 leaf4 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to initialized
+Dec  8 04:45:58.006439 leaf4 NOTICE #fpmsyncd: :- getWarmStartTimer: Getting warmStartTimer for docker: bgp, app: bgp, value: 30
+Dec  8 04:45:58.006448 leaf4 NOTICE #fpmsyncd: :- runRestoration: Warm-Restart: Initiating AppDB restoration process for bgp application.
+Dec  8 04:45:58.009752 leaf4 NOTICE #fpmsyncd: :- runRestoration: Warm-Restart: Received 16 records from AppDB for bgp application.
+Dec  8 04:45:58.010173 leaf4 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to restored
+Dec  8 04:45:58.010180 leaf4 NOTICE #fpmsyncd: :- runRestoration: Warm-Restart: Completed AppDB restoration process for bgp application.
+Dec  8 04:45:58.010192 leaf4 NOTICE #fpmsyncd: :- main: Warm-Restart timer started.
+Dec  8 04:45:58.010200 leaf4 NOTICE #fpmsyncd: :- main: Warm-Restart eoiuCheckTimer timer started.
+Dec  8 04:46:28.010381 leaf4 NOTICE #fpmsyncd: :- main: Warm-Restart timer expired.
+Dec  8 04:46:28.010404 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart: Initiating reconciliation process for bgp application.
+Dec  8 04:46:28.010593 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry fe80::/64
+Dec  8 04:46:28.010598 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry ::/0
+Dec  8 04:46:28.010601 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry 172.31.254.0/24
+Dec  8 04:46:28.010606 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry 3fff:172:31:254::/64
+Dec  8 04:46:28.010609 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry 0.0.0.0/0
+Dec  8 04:46:28.010923 leaf4 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to reconciled
+Dec  8 04:46:28.011069 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart: Concluded reconciliation process for bgp application.
+Dec  8 04:46:28.011089 leaf4 NOTICE #fpmsyncd: :- onWarmStartEnd: Warm-Restart reconciliation processed.
+=== 04:46:43.428 RESTORE: remove FRR GR config, clear bgp *
+Graceful restart configuration changed, reset all peers to take effect
+04:46:44.482 bgp_state=reconciled restore_count=2 appl_routes=6 asic_routes=15 kern_bgp=0 est=4
+04:46:45.560 bgp_state=reconciled restore_count=2 appl_routes=6 asic_routes=15 kern_bgp=0 est=4
+04:46:46.632 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:47.701 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:48.776 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:49.847 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:50.920 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:51.996 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:53.069 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:54.138 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:55.209 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:46:56.283 bgp_state=reconciled restore_count=2 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+=== running-config diff vs original (before A1)
+no diff
+=== GR mode after restore
+Global BGP GR Mode :  Helper
+
+BGP neighbor is 10.0.1.6
+    Local GR Mode: Helper*
+    Remote GR Mode: Helper
+    R bit: False
+    N bit: True
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+      Address families by peer:
+        none
+  Graceful restart information:
+=== bgp summary final
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.4, local AS number 65104 VRF default vrf-id 0
+BGP table version 32
+RIB entries 23, using 2944 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.6        4      65100        69        70       32    0    0 00:00:12            7       12 N/A
+10.0.2.6        4      65100        69        70       32    0    0 00:00:12            7       12 N/A
+10.0.3.6        4      65100        69        70       32    0    0 00:00:12            7       12 N/A
+10.0.4.6        4      65100        69        70       32    0    0 00:00:12            7       12 N/A
+
+Total number of neighbors 4

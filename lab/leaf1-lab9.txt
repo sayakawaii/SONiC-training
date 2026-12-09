@@ -1,0 +1,52 @@
+=== NHG table
+
+(end)
+=== swssloglevel
+/usr/bin/swssloglevel
+fdbsyncd                      NOTICE
+fpmsyncd                      NOTICE
+natsyncd                      NOTICE
+=== ROUTE 10.0.1.0/31 APPL
+protocol
+kernel
+nexthop
+0.0.0.0
+ifname
+Ethernet0
+weight
+1
+=== ROUTE count by proto
+     10 bgp
+      6 kernel
+=== port name map
+Ethernet0	oid:0x1000000000004
+Ethernet4	oid:0x1000000000002
+Ethernet8	oid:0x1000000000005
+Ethernet12	oid:0x1000000000006
+Ethernet20	oid:0x1000000000003
+Ethernet16	oid:0x1000000000007
+=== CPU port
+
+NULL
+NULL
+=== RIDTOVID
+
+oid:0x600000001
+=== port attrs Ethernet0
+NULL	NULL
+SAI_PORT_ATTR_ADMIN_STATE	true
+SAI_PORT_ATTR_AUTO_NEG_MODE	true
+SAI_PORT_ATTR_MTU	9122
+SAI_PORT_ATTR_SPEED	100000
+=== hostif Ethernet0
+ASIC_STATE:SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000142
+SAI_HOSTIF_ATTR_TYPE	SAI_HOSTIF_TYPE_NETDEV
+SAI_HOSTIF_ATTR_OBJ_ID	oid:0x1000000000004
+SAI_HOSTIF_ATTR_NAME	Ethernet0
+SAI_HOSTIF_ATTR_QUEUE	7
+SAI_HOSTIF_ATTR_OPER_STATUS	true
+=== trap sample
+SAI_HOSTIF_TRAP_ATTR_TRAP_TYPE	SAI_HOSTIF_TRAP_TYPE_ARP_RESPONSE
+SAI_HOSTIF_TRAP_ATTR_TRAP_GROUP	oid:0x110000000005d7
+SAI_HOSTIF_TRAP_ATTR_PACKET_ACTION	SAI_PACKET_ACTION_COPY
+SAI_HOSTIF_TRAP_ATTR_TRAP_PRIORITY	4

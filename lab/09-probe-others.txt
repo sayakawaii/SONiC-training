@@ -1,0 +1,12 @@
+=== leaf1 FLEX_COUNTER_TABLE
+ 
+PORT_STAT group: disable
+COUNTERS:oid keys: 1
+=== leaf2 FLEX_COUNTER_TABLE
+ 
+PORT_STAT group: disable
+COUNTERS:oid keys: 1
+=== spine2 FLEX_COUNTER_TABLE
+ 
+PORT_STAT group: disable
+COUNTERS:oid keys: 1

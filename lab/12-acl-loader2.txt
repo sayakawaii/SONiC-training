@@ -1,0 +1,14 @@
+##### acl-loader retry without transport 04:39:43
+  File "/usr/local/lib/python3.11/dist-packages/pyangbind/lib/yangtypes.py", line 1037, in __init__
+    six.reraise()
+TypeError: reraise() missing 2 required positional arguments: 'tp' and 'value'
+rc=0
+--- CONFIG_DB rules
+--- acl-loader show rule
+Table    Rule    Priority    Action    Match    Status
+-------  ------  ----------  --------  -------  --------
+--- sairedis
+--- python
+Python 3.11.2
+Name: pyangbind
+Version: 0.8.1

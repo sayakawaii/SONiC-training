@@ -1,0 +1,555 @@
+PING 192.168.4.10 (192.168.4.10) 56(84) bytes of data.
+[1796705132.645071] 64 bytes from 192.168.4.10: icmp_seq=1 ttl=61 time=2.71 ms
+[1796705132.844286] 64 bytes from 192.168.4.10: icmp_seq=2 ttl=61 time=1.82 ms
+[1796705133.045147] 64 bytes from 192.168.4.10: icmp_seq=3 ttl=61 time=1.43 ms
+[1796705133.245902] 64 bytes from 192.168.4.10: icmp_seq=4 ttl=61 time=1.27 ms
+[1796705133.446655] 64 bytes from 192.168.4.10: icmp_seq=5 ttl=61 time=1.28 ms
+[1796705133.647465] 64 bytes from 192.168.4.10: icmp_seq=6 ttl=61 time=1.36 ms
+[1796705133.848138] 64 bytes from 192.168.4.10: icmp_seq=7 ttl=61 time=1.21 ms
+[1796705134.049338] 64 bytes from 192.168.4.10: icmp_seq=8 ttl=61 time=1.59 ms
+[1796705134.249761] 64 bytes from 192.168.4.10: icmp_seq=9 ttl=61 time=0.985 ms
+[1796705134.450339] 64 bytes from 192.168.4.10: icmp_seq=10 ttl=61 time=1.26 ms
+[1796705134.651794] 64 bytes from 192.168.4.10: icmp_seq=11 ttl=61 time=1.96 ms
+[1796705134.851451] 64 bytes from 192.168.4.10: icmp_seq=12 ttl=61 time=1.17 ms
+[1796705135.052188] 64 bytes from 192.168.4.10: icmp_seq=13 ttl=61 time=1.05 ms
+[1796705135.252600] 64 bytes from 192.168.4.10: icmp_seq=14 ttl=61 time=0.962 ms
+[1796705135.452841] 64 bytes from 192.168.4.10: icmp_seq=15 ttl=61 time=0.768 ms
+[1796705135.659911] 64 bytes from 192.168.4.10: icmp_seq=16 ttl=61 time=0.827 ms
+[1796705135.860428] 64 bytes from 192.168.4.10: icmp_seq=17 ttl=61 time=0.964 ms
+[1796705136.060698] 64 bytes from 192.168.4.10: icmp_seq=18 ttl=61 time=0.867 ms
+[1796705136.267919] 64 bytes from 192.168.4.10: icmp_seq=19 ttl=61 time=0.840 ms
+[1796705136.468322] 64 bytes from 192.168.4.10: icmp_seq=20 ttl=61 time=0.889 ms
+[1796705136.676099] 64 bytes from 192.168.4.10: icmp_seq=21 ttl=61 time=1.02 ms
+[1796705136.876425] 64 bytes from 192.168.4.10: icmp_seq=22 ttl=61 time=0.857 ms
+[1796705137.084200] 64 bytes from 192.168.4.10: icmp_seq=23 ttl=61 time=1.11 ms
+[1796705137.284602] 64 bytes from 192.168.4.10: icmp_seq=24 ttl=61 time=0.983 ms
+[1796705137.485222] 64 bytes from 192.168.4.10: icmp_seq=25 ttl=61 time=1.17 ms
+[1796705137.686294] 64 bytes from 192.168.4.10: icmp_seq=26 ttl=61 time=1.66 ms
+[1796705137.887107] 64 bytes from 192.168.4.10: icmp_seq=27 ttl=61 time=1.37 ms
+[1796705138.089784] 64 bytes from 192.168.4.10: icmp_seq=28 ttl=61 time=1.93 ms
+[1796705138.290602] 64 bytes from 192.168.4.10: icmp_seq=29 ttl=61 time=2.39 ms
+[1796705138.491201] 64 bytes from 192.168.4.10: icmp_seq=30 ttl=61 time=2.01 ms
+[1796705138.891100] no answer yet for icmp_seq=31
+[1796705139.099074] no answer yet for icmp_seq=32
+[1796705139.308048] no answer yet for icmp_seq=33
+[1796705139.516070] no answer yet for icmp_seq=34
+[1796705139.723080] no answer yet for icmp_seq=35
+[1796705139.931139] no answer yet for icmp_seq=36
+[1796705140.139034] no answer yet for icmp_seq=37
+[1796705140.347076] no answer yet for icmp_seq=38
+[1796705140.556039] no answer yet for icmp_seq=39
+[1796705140.763066] no answer yet for icmp_seq=40
+[1796705140.971112] no answer yet for icmp_seq=41
+[1796705140.972919] 64 bytes from 192.168.4.10: icmp_seq=42 ttl=61 time=1.57 ms
+[1796705141.173849] 64 bytes from 192.168.4.10: icmp_seq=43 ttl=61 time=1.34 ms
+[1796705141.374703] 64 bytes from 192.168.4.10: icmp_seq=44 ttl=61 time=1.31 ms
+[1796705141.575859] 64 bytes from 192.168.4.10: icmp_seq=45 ttl=61 time=1.52 ms
+[1796705141.776697] 64 bytes from 192.168.4.10: icmp_seq=46 ttl=61 time=1.33 ms
+[1796705141.977368] 64 bytes from 192.168.4.10: icmp_seq=47 ttl=61 time=1.17 ms
+[1796705142.178094] 64 bytes from 192.168.4.10: icmp_seq=48 ttl=61 time=1.28 ms
+[1796705142.378801] 64 bytes from 192.168.4.10: icmp_seq=49 ttl=61 time=1.31 ms
+[1796705142.579279] 64 bytes from 192.168.4.10: icmp_seq=50 ttl=61 time=1.18 ms
+[1796705142.780092] 64 bytes from 192.168.4.10: icmp_seq=51 ttl=61 time=1.33 ms
+[1796705142.980642] 64 bytes from 192.168.4.10: icmp_seq=52 ttl=61 time=1.08 ms
+[1796705143.181331] 64 bytes from 192.168.4.10: icmp_seq=53 ttl=61 time=1.22 ms
+[1796705143.382036] 64 bytes from 192.168.4.10: icmp_seq=54 ttl=61 time=1.26 ms
+[1796705143.582506] 64 bytes from 192.168.4.10: icmp_seq=55 ttl=61 time=1.06 ms
+[1796705143.783117] 64 bytes from 192.168.4.10: icmp_seq=56 ttl=61 time=1.08 ms
+[1796705143.984160] 64 bytes from 192.168.4.10: icmp_seq=57 ttl=61 time=1.58 ms
+[1796705144.184925] 64 bytes from 192.168.4.10: icmp_seq=58 ttl=61 time=1.24 ms
+[1796705144.385546] 64 bytes from 192.168.4.10: icmp_seq=59 ttl=61 time=1.10 ms
+[1796705144.586295] 64 bytes from 192.168.4.10: icmp_seq=60 ttl=61 time=1.29 ms
+[1796705144.786911] 64 bytes from 192.168.4.10: icmp_seq=61 ttl=61 time=1.21 ms
+[1796705144.987290] 64 bytes from 192.168.4.10: icmp_seq=62 ttl=61 time=0.856 ms
+[1796705145.196091] 64 bytes from 192.168.4.10: icmp_seq=63 ttl=61 time=1.01 ms
+[1796705145.396497] 64 bytes from 192.168.4.10: icmp_seq=64 ttl=61 time=0.986 ms
+[1796705145.597140] 64 bytes from 192.168.4.10: icmp_seq=65 ttl=61 time=1.05 ms
+[1796705145.797810] 64 bytes from 192.168.4.10: icmp_seq=66 ttl=61 time=1.26 ms
+[1796705145.998399] 64 bytes from 192.168.4.10: icmp_seq=67 ttl=61 time=1.34 ms
+[1796705146.199348] 64 bytes from 192.168.4.10: icmp_seq=68 ttl=61 time=1.44 ms
+[1796705146.400254] 64 bytes from 192.168.4.10: icmp_seq=69 ttl=61 time=1.46 ms
+[1796705146.600786] 64 bytes from 192.168.4.10: icmp_seq=70 ttl=61 time=1.33 ms
+[1796705146.803417] 64 bytes from 192.168.4.10: icmp_seq=71 ttl=61 time=2.45 ms
+[1796705147.003146] 64 bytes from 192.168.4.10: icmp_seq=72 ttl=61 time=1.29 ms
+[1796705147.203829] 64 bytes from 192.168.4.10: icmp_seq=73 ttl=61 time=1.22 ms
+[1796705147.404619] 64 bytes from 192.168.4.10: icmp_seq=74 ttl=61 time=1.35 ms
+[1796705147.605565] 64 bytes from 192.168.4.10: icmp_seq=75 ttl=61 time=1.53 ms
+[1796705147.806220] 64 bytes from 192.168.4.10: icmp_seq=76 ttl=61 time=1.23 ms
+[1796705148.007158] 64 bytes from 192.168.4.10: icmp_seq=77 ttl=61 time=1.40 ms
+[1796705148.208052] 64 bytes from 192.168.4.10: icmp_seq=78 ttl=61 time=1.40 ms
+[1796705148.408716] 64 bytes from 192.168.4.10: icmp_seq=79 ttl=61 time=1.24 ms
+[1796705148.609712] 64 bytes from 192.168.4.10: icmp_seq=80 ttl=61 time=1.58 ms
+[1796705148.810308] 64 bytes from 192.168.4.10: icmp_seq=81 ttl=61 time=1.21 ms
+[1796705149.011134] 64 bytes from 192.168.4.10: icmp_seq=82 ttl=61 time=1.30 ms
+[1796705149.211529] 64 bytes from 192.168.4.10: icmp_seq=83 ttl=61 time=0.996 ms
+[1796705149.412140] 64 bytes from 192.168.4.10: icmp_seq=84 ttl=61 time=1.04 ms
+[1796705149.612609] 64 bytes from 192.168.4.10: icmp_seq=85 ttl=61 time=0.986 ms
+[1796705149.813176] 64 bytes from 192.168.4.10: icmp_seq=86 ttl=61 time=1.11 ms
+[1796705150.013874] 64 bytes from 192.168.4.10: icmp_seq=87 ttl=61 time=1.24 ms
+[1796705150.215075] 64 bytes from 192.168.4.10: icmp_seq=88 ttl=61 time=1.32 ms
+[1796705150.415731] 64 bytes from 192.168.4.10: icmp_seq=89 ttl=61 time=1.23 ms
+[1796705150.616621] 64 bytes from 192.168.4.10: icmp_seq=90 ttl=61 time=1.33 ms
+[1796705150.817304] 64 bytes from 192.168.4.10: icmp_seq=91 ttl=61 time=1.22 ms
+[1796705151.017897] 64 bytes from 192.168.4.10: icmp_seq=92 ttl=61 time=1.16 ms
+[1796705151.218543] 64 bytes from 192.168.4.10: icmp_seq=93 ttl=61 time=1.23 ms
+[1796705151.419504] 64 bytes from 192.168.4.10: icmp_seq=94 ttl=61 time=1.58 ms
+[1796705151.620093] 64 bytes from 192.168.4.10: icmp_seq=95 ttl=61 time=1.23 ms
+[1796705151.820744] 64 bytes from 192.168.4.10: icmp_seq=96 ttl=61 time=1.25 ms
+[1796705152.021238] 64 bytes from 192.168.4.10: icmp_seq=97 ttl=61 time=1.08 ms
+[1796705152.224375] 64 bytes from 192.168.4.10: icmp_seq=98 ttl=61 time=2.27 ms
+[1796705152.423695] 64 bytes from 192.168.4.10: icmp_seq=99 ttl=61 time=0.865 ms
+[1796705152.628065] 64 bytes from 192.168.4.10: icmp_seq=100 ttl=61 time=0.964 ms
+[1796705152.828476] 64 bytes from 192.168.4.10: icmp_seq=101 ttl=61 time=0.965 ms
+[1796705153.028834] 64 bytes from 192.168.4.10: icmp_seq=102 ttl=61 time=0.904 ms
+[1796705153.229256] 64 bytes from 192.168.4.10: icmp_seq=103 ttl=61 time=0.963 ms
+[1796705153.429789] 64 bytes from 192.168.4.10: icmp_seq=104 ttl=61 time=1.05 ms
+[1796705153.631550] 64 bytes from 192.168.4.10: icmp_seq=105 ttl=61 time=2.32 ms
+[1796705153.831040] 64 bytes from 192.168.4.10: icmp_seq=106 ttl=61 time=0.874 ms
+[1796705154.031215] 64 bytes from 192.168.4.10: icmp_seq=107 ttl=61 time=0.772 ms
+[1796705154.235781] 64 bytes from 192.168.4.10: icmp_seq=108 ttl=61 time=0.638 ms
+[1796705154.443748] 64 bytes from 192.168.4.10: icmp_seq=109 ttl=61 time=0.603 ms
+[1796705154.652019] 64 bytes from 192.168.4.10: icmp_seq=110 ttl=61 time=0.808 ms
+[1796705154.853184] 64 bytes from 192.168.4.10: icmp_seq=111 ttl=61 time=0.909 ms
+[1796705155.259078] no answer yet for icmp_seq=112
+[1796705155.467077] no answer yet for icmp_seq=113
+[1796705155.675086] no answer yet for icmp_seq=114
+[1796705155.883035] no answer yet for icmp_seq=115
+[1796705156.091094] no answer yet for icmp_seq=116
+[1796705156.299124] no answer yet for icmp_seq=117
+[1796705156.507048] no answer yet for icmp_seq=118
+[1796705156.715063] no answer yet for icmp_seq=119
+[1796705156.923064] no answer yet for icmp_seq=120
+[1796705157.131113] no answer yet for icmp_seq=121
+[1796705157.339082] no answer yet for icmp_seq=122
+[1796705157.547085] no answer yet for icmp_seq=123
+[1796705157.755040] no answer yet for icmp_seq=124
+[1796705157.963053] no answer yet for icmp_seq=125
+[1796705158.171073] no answer yet for icmp_seq=126
+[1796705158.379072] no answer yet for icmp_seq=127
+[1796705158.588045] no answer yet for icmp_seq=128
+[1796705158.795099] no answer yet for icmp_seq=129
+[1796705159.003084] no answer yet for icmp_seq=130
+[1796705159.211085] no answer yet for icmp_seq=131
+[1796705159.419090] no answer yet for icmp_seq=132
+[1796705159.627069] no answer yet for icmp_seq=133
+[1796705159.835106] no answer yet for icmp_seq=134
+[1796705160.043146] no answer yet for icmp_seq=135
+[1796705160.252082] no answer yet for icmp_seq=136
+[1796705160.459093] no answer yet for icmp_seq=137
+[1796705160.667033] no answer yet for icmp_seq=138
+[1796705160.875064] no answer yet for icmp_seq=139
+[1796705161.083238] no answer yet for icmp_seq=140
+[1796705161.291090] no answer yet for icmp_seq=141
+[1796705161.499050] no answer yet for icmp_seq=142
+[1796705161.707143] no answer yet for icmp_seq=143
+[1796705161.915092] no answer yet for icmp_seq=144
+[1796705162.123440] no answer yet for icmp_seq=145
+[1796705162.331253] no answer yet for icmp_seq=146
+[1796705162.539118] no answer yet for icmp_seq=147
+[1796705162.747077] no answer yet for icmp_seq=148
+[1796705162.748681] 64 bytes from 192.168.4.10: icmp_seq=149 ttl=61 time=1.51 ms
+[1796705162.949466] 64 bytes from 192.168.4.10: icmp_seq=150 ttl=61 time=1.33 ms
+[1796705163.150568] 64 bytes from 192.168.4.10: icmp_seq=151 ttl=61 time=1.72 ms
+[1796705163.351201] 64 bytes from 192.168.4.10: icmp_seq=152 ttl=61 time=1.16 ms
+[1796705163.551697] 64 bytes from 192.168.4.10: icmp_seq=153 ttl=61 time=1.14 ms
+[1796705163.752681] 64 bytes from 192.168.4.10: icmp_seq=154 ttl=61 time=1.44 ms
+[1796705163.953244] 64 bytes from 192.168.4.10: icmp_seq=155 ttl=61 time=1.11 ms
+[1796705164.154571] 64 bytes from 192.168.4.10: icmp_seq=156 ttl=61 time=1.63 ms
+[1796705164.355074] 64 bytes from 192.168.4.10: icmp_seq=157 ttl=61 time=0.938 ms
+[1796705164.565357] 64 bytes from 192.168.4.10: icmp_seq=158 ttl=61 time=2.26 ms
+[1796705164.766040] 64 bytes from 192.168.4.10: icmp_seq=159 ttl=61 time=2.18 ms
+[1796705164.966141] 64 bytes from 192.168.4.10: icmp_seq=160 ttl=61 time=1.63 ms
+[1796705165.167719] 64 bytes from 192.168.4.10: icmp_seq=161 ttl=61 time=1.50 ms
+[1796705165.368541] 64 bytes from 192.168.4.10: icmp_seq=162 ttl=61 time=1.29 ms
+[1796705165.569590] 64 bytes from 192.168.4.10: icmp_seq=163 ttl=61 time=1.64 ms
+[1796705165.770363] 64 bytes from 192.168.4.10: icmp_seq=164 ttl=61 time=1.26 ms
+[1796705165.971147] 64 bytes from 192.168.4.10: icmp_seq=165 ttl=61 time=1.23 ms
+[1796705166.171780] 64 bytes from 192.168.4.10: icmp_seq=166 ttl=61 time=1.21 ms
+[1796705166.372550] 64 bytes from 192.168.4.10: icmp_seq=167 ttl=61 time=1.36 ms
+[1796705166.573183] 64 bytes from 192.168.4.10: icmp_seq=168 ttl=61 time=1.24 ms
+[1796705166.773897] 64 bytes from 192.168.4.10: icmp_seq=169 ttl=61 time=1.26 ms
+[1796705166.974422] 64 bytes from 192.168.4.10: icmp_seq=170 ttl=61 time=1.13 ms
+[1796705167.175109] 64 bytes from 192.168.4.10: icmp_seq=171 ttl=61 time=1.17 ms
+[1796705167.375633] 64 bytes from 192.168.4.10: icmp_seq=172 ttl=61 time=1.10 ms
+[1796705167.576388] 64 bytes from 192.168.4.10: icmp_seq=173 ttl=61 time=1.33 ms
+[1796705167.776833] 64 bytes from 192.168.4.10: icmp_seq=174 ttl=61 time=1.04 ms
+[1796705167.977480] 64 bytes from 192.168.4.10: icmp_seq=175 ttl=61 time=1.12 ms
+[1796705168.178295] 64 bytes from 192.168.4.10: icmp_seq=176 ttl=61 time=1.35 ms
+[1796705168.380526] 64 bytes from 192.168.4.10: icmp_seq=177 ttl=61 time=2.16 ms
+[1796705168.580226] 64 bytes from 192.168.4.10: icmp_seq=178 ttl=61 time=1.16 ms
+[1796705168.781203] 64 bytes from 192.168.4.10: icmp_seq=179 ttl=61 time=1.52 ms
+[1796705168.982084] 64 bytes from 192.168.4.10: icmp_seq=180 ttl=61 time=1.42 ms
+[1796705169.182867] 64 bytes from 192.168.4.10: icmp_seq=181 ttl=61 time=1.34 ms
+[1796705169.383418] 64 bytes from 192.168.4.10: icmp_seq=182 ttl=61 time=1.13 ms
+[1796705169.584117] 64 bytes from 192.168.4.10: icmp_seq=183 ttl=61 time=1.29 ms
+[1796705169.784746] 64 bytes from 192.168.4.10: icmp_seq=184 ttl=61 time=1.17 ms
+[1796705169.985239] 64 bytes from 192.168.4.10: icmp_seq=185 ttl=61 time=1.03 ms
+[1796705170.185741] 64 bytes from 192.168.4.10: icmp_seq=186 ttl=61 time=1.09 ms
+[1796705170.386292] 64 bytes from 192.168.4.10: icmp_seq=187 ttl=61 time=1.12 ms
+[1796705170.587136] 64 bytes from 192.168.4.10: icmp_seq=188 ttl=61 time=1.06 ms
+[1796705170.787476] 64 bytes from 192.168.4.10: icmp_seq=189 ttl=61 time=0.891 ms
+[1796705170.996047] 64 bytes from 192.168.4.10: icmp_seq=190 ttl=61 time=0.821 ms
+[1796705171.196469] 64 bytes from 192.168.4.10: icmp_seq=191 ttl=61 time=1.04 ms
+[1796705171.397107] 64 bytes from 192.168.4.10: icmp_seq=192 ttl=61 time=1.21 ms
+[1796705171.600086] 64 bytes from 192.168.4.10: icmp_seq=193 ttl=61 time=1.03 ms
+[1796705171.800520] 64 bytes from 192.168.4.10: icmp_seq=194 ttl=61 time=0.939 ms
+[1796705172.001052] 64 bytes from 192.168.4.10: icmp_seq=195 ttl=61 time=1.10 ms
+[1796705172.201654] 64 bytes from 192.168.4.10: icmp_seq=196 ttl=61 time=1.17 ms
+[1796705172.402098] 64 bytes from 192.168.4.10: icmp_seq=197 ttl=61 time=1.12 ms
+[1796705172.602784] 64 bytes from 192.168.4.10: icmp_seq=198 ttl=61 time=1.26 ms
+[1796705172.803258] 64 bytes from 192.168.4.10: icmp_seq=199 ttl=61 time=0.992 ms
+[1796705173.003742] 64 bytes from 192.168.4.10: icmp_seq=200 ttl=61 time=1.05 ms
+[1796705173.204077] 64 bytes from 192.168.4.10: icmp_seq=201 ttl=61 time=0.982 ms
+[1796705173.404857] 64 bytes from 192.168.4.10: icmp_seq=202 ttl=61 time=1.41 ms
+[1796705173.605555] 64 bytes from 192.168.4.10: icmp_seq=203 ttl=61 time=1.12 ms
+[1796705173.806548] 64 bytes from 192.168.4.10: icmp_seq=204 ttl=61 time=1.24 ms
+[1796705174.007188] 64 bytes from 192.168.4.10: icmp_seq=205 ttl=61 time=1.08 ms
+[1796705174.207736] 64 bytes from 192.168.4.10: icmp_seq=206 ttl=61 time=1.08 ms
+[1796705174.408291] 64 bytes from 192.168.4.10: icmp_seq=207 ttl=61 time=1.20 ms
+[1796705174.608920] 64 bytes from 192.168.4.10: icmp_seq=208 ttl=61 time=1.09 ms
+[1796705174.809628] 64 bytes from 192.168.4.10: icmp_seq=209 ttl=61 time=1.16 ms
+[1796705175.010320] 64 bytes from 192.168.4.10: icmp_seq=210 ttl=61 time=1.25 ms
+[1796705175.210770] 64 bytes from 192.168.4.10: icmp_seq=211 ttl=61 time=1.00 ms
+[1796705175.411270] 64 bytes from 192.168.4.10: icmp_seq=212 ttl=61 time=1.02 ms
+[1796705175.612084] 64 bytes from 192.168.4.10: icmp_seq=213 ttl=61 time=1.28 ms
+[1796705175.812602] 64 bytes from 192.168.4.10: icmp_seq=214 ttl=61 time=1.01 ms
+[1796705176.013078] 64 bytes from 192.168.4.10: icmp_seq=215 ttl=61 time=0.990 ms
+[1796705176.213867] 64 bytes from 192.168.4.10: icmp_seq=216 ttl=61 time=1.27 ms
+[1796705176.414579] 64 bytes from 192.168.4.10: icmp_seq=217 ttl=61 time=1.12 ms
+[1796705176.615189] 64 bytes from 192.168.4.10: icmp_seq=218 ttl=61 time=1.11 ms
+[1796705176.815761] 64 bytes from 192.168.4.10: icmp_seq=219 ttl=61 time=1.11 ms
+[1796705177.016468] 64 bytes from 192.168.4.10: icmp_seq=220 ttl=61 time=1.25 ms
+[1796705177.217274] 64 bytes from 192.168.4.10: icmp_seq=221 ttl=61 time=1.34 ms
+[1796705177.418195] 64 bytes from 192.168.4.10: icmp_seq=222 ttl=61 time=1.42 ms
+[1796705177.618834] 64 bytes from 192.168.4.10: icmp_seq=223 ttl=61 time=1.16 ms
+[1796705177.819100] 64 bytes from 192.168.4.10: icmp_seq=224 ttl=61 time=1.02 ms
+[1796705178.019478] 64 bytes from 192.168.4.10: icmp_seq=225 ttl=61 time=0.949 ms
+[1796705178.220051] 64 bytes from 192.168.4.10: icmp_seq=226 ttl=61 time=0.978 ms
+[1796705178.420781] 64 bytes from 192.168.4.10: icmp_seq=227 ttl=61 time=1.29 ms
+[1796705178.621697] 64 bytes from 192.168.4.10: icmp_seq=228 ttl=61 time=1.27 ms
+[1796705178.822328] 64 bytes from 192.168.4.10: icmp_seq=229 ttl=61 time=1.20 ms
+[1796705179.023049] 64 bytes from 192.168.4.10: icmp_seq=230 ttl=61 time=1.26 ms
+[1796705179.223535] 64 bytes from 192.168.4.10: icmp_seq=231 ttl=61 time=1.10 ms
+[1796705179.424221] 64 bytes from 192.168.4.10: icmp_seq=232 ttl=61 time=1.30 ms
+[1796705179.625032] 64 bytes from 192.168.4.10: icmp_seq=233 ttl=61 time=1.38 ms
+[1796705179.825653] 64 bytes from 192.168.4.10: icmp_seq=234 ttl=61 time=1.28 ms
+[1796705180.026402] 64 bytes from 192.168.4.10: icmp_seq=235 ttl=61 time=1.32 ms
+[1796705180.229102] 64 bytes from 192.168.4.10: icmp_seq=236 ttl=61 time=3.31 ms
+[1796705180.428085] 64 bytes from 192.168.4.10: icmp_seq=237 ttl=61 time=1.56 ms
+[1796705180.628923] 64 bytes from 192.168.4.10: icmp_seq=238 ttl=61 time=1.40 ms
+[1796705180.829599] 64 bytes from 192.168.4.10: icmp_seq=239 ttl=61 time=1.24 ms
+[1796705181.030492] 64 bytes from 192.168.4.10: icmp_seq=240 ttl=61 time=1.40 ms
+[1796705181.231394] 64 bytes from 192.168.4.10: icmp_seq=241 ttl=61 time=1.54 ms
+[1796705181.431718] 64 bytes from 192.168.4.10: icmp_seq=242 ttl=61 time=0.986 ms
+[1796705181.632232] 64 bytes from 192.168.4.10: icmp_seq=243 ttl=61 time=1.00 ms
+[1796705181.832754] 64 bytes from 192.168.4.10: icmp_seq=244 ttl=61 time=1.15 ms
+[1796705182.033300] 64 bytes from 192.168.4.10: icmp_seq=245 ttl=61 time=1.13 ms
+[1796705182.233711] 64 bytes from 192.168.4.10: icmp_seq=246 ttl=61 time=1.07 ms
+[1796705182.434342] 64 bytes from 192.168.4.10: icmp_seq=247 ttl=61 time=1.25 ms
+[1796705182.635147] 64 bytes from 192.168.4.10: icmp_seq=248 ttl=61 time=1.39 ms
+[1796705182.835622] 64 bytes from 192.168.4.10: icmp_seq=249 ttl=61 time=1.02 ms
+[1796705183.036304] 64 bytes from 192.168.4.10: icmp_seq=250 ttl=61 time=1.21 ms
+[1796705183.236706] 64 bytes from 192.168.4.10: icmp_seq=251 ttl=61 time=1.05 ms
+[1796705183.437860] 64 bytes from 192.168.4.10: icmp_seq=252 ttl=61 time=1.77 ms
+[1796705183.638313] 64 bytes from 192.168.4.10: icmp_seq=253 ttl=61 time=1.08 ms
+[1796705183.838760] 64 bytes from 192.168.4.10: icmp_seq=254 ttl=61 time=0.982 ms
+[1796705184.039061] 64 bytes from 192.168.4.10: icmp_seq=255 ttl=61 time=0.976 ms
+[1796705184.239418] 64 bytes from 192.168.4.10: icmp_seq=256 ttl=61 time=1.16 ms
+[1796705184.440058] 64 bytes from 192.168.4.10: icmp_seq=257 ttl=61 time=1.21 ms
+[1796705184.640654] 64 bytes from 192.168.4.10: icmp_seq=258 ttl=61 time=1.28 ms
+[1796705184.841271] 64 bytes from 192.168.4.10: icmp_seq=259 ttl=61 time=1.15 ms
+[1796705185.041923] 64 bytes from 192.168.4.10: icmp_seq=260 ttl=61 time=1.19 ms
+[1796705185.242410] 64 bytes from 192.168.4.10: icmp_seq=261 ttl=61 time=1.00 ms
+[1796705185.443293] 64 bytes from 192.168.4.10: icmp_seq=262 ttl=61 time=1.39 ms
+[1796705185.644349] 64 bytes from 192.168.4.10: icmp_seq=263 ttl=61 time=1.67 ms
+[1796705185.845334] 64 bytes from 192.168.4.10: icmp_seq=264 ttl=61 time=1.47 ms
+[1796705186.046081] 64 bytes from 192.168.4.10: icmp_seq=265 ttl=61 time=1.13 ms
+[1796705186.246867] 64 bytes from 192.168.4.10: icmp_seq=266 ttl=61 time=1.39 ms
+[1796705186.447911] 64 bytes from 192.168.4.10: icmp_seq=267 ttl=61 time=1.46 ms
+[1796705186.648634] 64 bytes from 192.168.4.10: icmp_seq=268 ttl=61 time=1.19 ms
+[1796705186.849452] 64 bytes from 192.168.4.10: icmp_seq=269 ttl=61 time=1.36 ms
+[1796705187.050130] 64 bytes from 192.168.4.10: icmp_seq=270 ttl=61 time=1.20 ms
+[1796705187.250478] 64 bytes from 192.168.4.10: icmp_seq=271 ttl=61 time=0.912 ms
+[1796705187.451158] 64 bytes from 192.168.4.10: icmp_seq=272 ttl=61 time=1.07 ms
+[1796705187.652065] 64 bytes from 192.168.4.10: icmp_seq=273 ttl=61 time=1.50 ms
+[1796705187.852685] 64 bytes from 192.168.4.10: icmp_seq=274 ttl=61 time=1.16 ms
+[1796705188.053644] 64 bytes from 192.168.4.10: icmp_seq=275 ttl=61 time=1.35 ms
+[1796705188.253810] 64 bytes from 192.168.4.10: icmp_seq=276 ttl=61 time=0.771 ms
+[1796705188.460030] 64 bytes from 192.168.4.10: icmp_seq=277 ttl=61 time=0.846 ms
+[1796705188.667900] 64 bytes from 192.168.4.10: icmp_seq=278 ttl=61 time=0.781 ms
+[1796705188.876225] 64 bytes from 192.168.4.10: icmp_seq=279 ttl=61 time=0.956 ms
+[1796705189.085445] 64 bytes from 192.168.4.10: icmp_seq=280 ttl=61 time=1.21 ms
+[1796705189.285629] 64 bytes from 192.168.4.10: icmp_seq=281 ttl=61 time=0.838 ms
+[1796705189.492136] 64 bytes from 192.168.4.10: icmp_seq=282 ttl=61 time=0.847 ms
+[1796705189.699838] 64 bytes from 192.168.4.10: icmp_seq=283 ttl=61 time=0.665 ms
+[1796705189.909236] 64 bytes from 192.168.4.10: icmp_seq=284 ttl=61 time=1.13 ms
+[1796705190.109693] 64 bytes from 192.168.4.10: icmp_seq=285 ttl=61 time=1.05 ms
+[1796705190.310378] 64 bytes from 192.168.4.10: icmp_seq=286 ttl=61 time=1.29 ms
+[1796705190.510529] 64 bytes from 192.168.4.10: icmp_seq=287 ttl=61 time=0.802 ms
+[1796705190.716103] 64 bytes from 192.168.4.10: icmp_seq=288 ttl=61 time=0.980 ms
+[1796705190.916609] 64 bytes from 192.168.4.10: icmp_seq=289 ttl=61 time=0.906 ms
+[1796705191.124395] 64 bytes from 192.168.4.10: icmp_seq=290 ttl=61 time=1.28 ms
+[1796705191.325798] 64 bytes from 192.168.4.10: icmp_seq=291 ttl=61 time=1.18 ms
+[1796705191.526222] 64 bytes from 192.168.4.10: icmp_seq=292 ttl=61 time=0.985 ms
+[1796705191.726674] 64 bytes from 192.168.4.10: icmp_seq=293 ttl=61 time=1.01 ms
+[1796705191.927243] 64 bytes from 192.168.4.10: icmp_seq=294 ttl=61 time=1.10 ms
+[1796705192.127861] 64 bytes from 192.168.4.10: icmp_seq=295 ttl=61 time=1.21 ms
+[1796705192.328914] 64 bytes from 192.168.4.10: icmp_seq=296 ttl=61 time=1.47 ms
+[1796705192.529922] 64 bytes from 192.168.4.10: icmp_seq=297 ttl=61 time=1.35 ms
+[1796705192.730585] 64 bytes from 192.168.4.10: icmp_seq=298 ttl=61 time=1.12 ms
+[1796705192.931133] 64 bytes from 192.168.4.10: icmp_seq=299 ttl=61 time=1.08 ms
+[1796705193.131446] 64 bytes from 192.168.4.10: icmp_seq=300 ttl=61 time=0.901 ms
+[1796705193.339804] 64 bytes from 192.168.4.10: icmp_seq=301 ttl=61 time=0.725 ms
+[1796705193.548610] 64 bytes from 192.168.4.10: icmp_seq=302 ttl=61 time=1.18 ms
+[1796705193.749314] 64 bytes from 192.168.4.10: icmp_seq=303 ttl=61 time=1.39 ms
+[1796705193.950224] 64 bytes from 192.168.4.10: icmp_seq=304 ttl=61 time=1.46 ms
+[1796705194.150747] 64 bytes from 192.168.4.10: icmp_seq=305 ttl=61 time=1.09 ms
+[1796705194.351305] 64 bytes from 192.168.4.10: icmp_seq=306 ttl=61 time=1.21 ms
+[1796705194.551715] 64 bytes from 192.168.4.10: icmp_seq=307 ttl=61 time=0.940 ms
+[1796705194.751798] 64 bytes from 192.168.4.10: icmp_seq=308 ttl=61 time=0.736 ms
+[1796705194.956801] 64 bytes from 192.168.4.10: icmp_seq=309 ttl=61 time=0.688 ms
+[1796705195.163899] 64 bytes from 192.168.4.10: icmp_seq=310 ttl=61 time=0.805 ms
+[1796705195.372505] 64 bytes from 192.168.4.10: icmp_seq=311 ttl=61 time=1.29 ms
+[1796705195.573078] 64 bytes from 192.168.4.10: icmp_seq=312 ttl=61 time=1.15 ms
+[1796705195.773295] 64 bytes from 192.168.4.10: icmp_seq=313 ttl=61 time=0.841 ms
+[1796705195.980294] 64 bytes from 192.168.4.10: icmp_seq=314 ttl=61 time=1.22 ms
+[1796705196.180457] 64 bytes from 192.168.4.10: icmp_seq=315 ttl=61 time=0.672 ms
+[1796705196.388191] 64 bytes from 192.168.4.10: icmp_seq=316 ttl=61 time=1.00 ms
+[1796705196.588578] 64 bytes from 192.168.4.10: icmp_seq=317 ttl=61 time=0.942 ms
+[1796705196.789078] 64 bytes from 192.168.4.10: icmp_seq=318 ttl=61 time=1.07 ms
+[1796705196.989761] 64 bytes from 192.168.4.10: icmp_seq=319 ttl=61 time=1.28 ms
+[1796705197.190069] 64 bytes from 192.168.4.10: icmp_seq=320 ttl=61 time=0.889 ms
+[1796705197.395836] 64 bytes from 192.168.4.10: icmp_seq=321 ttl=61 time=0.796 ms
+[1796705197.604442] 64 bytes from 192.168.4.10: icmp_seq=322 ttl=61 time=1.32 ms
+[1796705197.804653] 64 bytes from 192.168.4.10: icmp_seq=323 ttl=61 time=0.766 ms
+[1796705198.011825] 64 bytes from 192.168.4.10: icmp_seq=324 ttl=61 time=0.694 ms
+[1796705198.221075] 64 bytes from 192.168.4.10: icmp_seq=325 ttl=61 time=0.972 ms
+[1796705198.421546] 64 bytes from 192.168.4.10: icmp_seq=326 ttl=61 time=1.12 ms
+[1796705198.621920] 64 bytes from 192.168.4.10: icmp_seq=327 ttl=61 time=0.844 ms
+[1796705198.828122] 64 bytes from 192.168.4.10: icmp_seq=328 ttl=61 time=1.01 ms
+[1796705199.028620] 64 bytes from 192.168.4.10: icmp_seq=329 ttl=61 time=1.05 ms
+[1796705199.229065] 64 bytes from 192.168.4.10: icmp_seq=330 ttl=61 time=1.00 ms
+[1796705199.429829] 64 bytes from 192.168.4.10: icmp_seq=331 ttl=61 time=1.31 ms
+[1796705199.630470] 64 bytes from 192.168.4.10: icmp_seq=332 ttl=61 time=1.41 ms
+[1796705199.831091] 64 bytes from 192.168.4.10: icmp_seq=333 ttl=61 time=1.18 ms
+[1796705200.031646] 64 bytes from 192.168.4.10: icmp_seq=334 ttl=61 time=1.14 ms
+[1796705200.232388] 64 bytes from 192.168.4.10: icmp_seq=335 ttl=61 time=1.28 ms
+[1796705200.432618] 64 bytes from 192.168.4.10: icmp_seq=336 ttl=61 time=0.779 ms
+[1796705200.636460] 64 bytes from 192.168.4.10: icmp_seq=337 ttl=61 time=1.37 ms
+[1796705200.837459] 64 bytes from 192.168.4.10: icmp_seq=338 ttl=61 time=1.52 ms
+[1796705201.037800] 64 bytes from 192.168.4.10: icmp_seq=339 ttl=61 time=0.869 ms
+[1796705201.245214] 64 bytes from 192.168.4.10: icmp_seq=340 ttl=61 time=2.14 ms
+[1796705201.444632] 64 bytes from 192.168.4.10: icmp_seq=341 ttl=61 time=0.936 ms
+[1796705201.645169] 64 bytes from 192.168.4.10: icmp_seq=342 ttl=61 time=0.985 ms
+[1796705201.845685] 64 bytes from 192.168.4.10: icmp_seq=343 ttl=61 time=1.04 ms
+[1796705202.046090] 64 bytes from 192.168.4.10: icmp_seq=344 ttl=61 time=0.953 ms
+[1796705202.246463] 64 bytes from 192.168.4.10: icmp_seq=345 ttl=61 time=0.985 ms
+[1796705202.446813] 64 bytes from 192.168.4.10: icmp_seq=346 ttl=61 time=1.06 ms
+[1796705202.647457] 64 bytes from 192.168.4.10: icmp_seq=347 ttl=61 time=1.24 ms
+[1796705202.848003] 64 bytes from 192.168.4.10: icmp_seq=348 ttl=61 time=1.02 ms
+[1796705203.048662] 64 bytes from 192.168.4.10: icmp_seq=349 ttl=61 time=1.25 ms
+[1796705203.249383] 64 bytes from 192.168.4.10: icmp_seq=350 ttl=61 time=1.29 ms
+[1796705203.450331] 64 bytes from 192.168.4.10: icmp_seq=351 ttl=61 time=1.53 ms
+[1796705203.851042] no answer yet for icmp_seq=352
+[1796705204.059067] no answer yet for icmp_seq=353
+[1796705204.267067] no answer yet for icmp_seq=354
+[1796705204.476771] no answer yet for icmp_seq=355
+[1796705204.683105] no answer yet for icmp_seq=356
+[1796705204.891076] no answer yet for icmp_seq=357
+[1796705205.099108] no answer yet for icmp_seq=358
+[1796705205.307221] no answer yet for icmp_seq=359
+[1796705205.515084] no answer yet for icmp_seq=360
+[1796705205.723102] no answer yet for icmp_seq=361
+[1796705205.931088] no answer yet for icmp_seq=362
+[1796705205.932695] 64 bytes from 192.168.4.10: icmp_seq=363 ttl=61 time=1.55 ms
+[1796705206.133378] 64 bytes from 192.168.4.10: icmp_seq=364 ttl=61 time=1.30 ms
+[1796705206.334212] 64 bytes from 192.168.4.10: icmp_seq=365 ttl=61 time=1.44 ms
+[1796705206.534797] 64 bytes from 192.168.4.10: icmp_seq=366 ttl=61 time=1.18 ms
+[1796705206.735341] 64 bytes from 192.168.4.10: icmp_seq=367 ttl=61 time=1.11 ms
+[1796705206.937047] 64 bytes from 192.168.4.10: icmp_seq=368 ttl=61 time=2.28 ms
+[1796705207.138766] 64 bytes from 192.168.4.10: icmp_seq=369 ttl=61 time=3.32 ms
+[1796705207.337253] 64 bytes from 192.168.4.10: icmp_seq=370 ttl=61 time=1.04 ms
+[1796705207.537802] 64 bytes from 192.168.4.10: icmp_seq=371 ttl=61 time=1.16 ms
+[1796705207.738044] 64 bytes from 192.168.4.10: icmp_seq=372 ttl=61 time=0.985 ms
+[1796705207.941875] 64 bytes from 192.168.4.10: icmp_seq=373 ttl=61 time=4.45 ms
+[1796705208.138480] 64 bytes from 192.168.4.10: icmp_seq=374 ttl=61 time=1.03 ms
+[1796705208.338885] 64 bytes from 192.168.4.10: icmp_seq=375 ttl=61 time=0.811 ms
+[1796705208.539330] 64 bytes from 192.168.4.10: icmp_seq=376 ttl=61 time=0.954 ms
+[1796705208.739672] 64 bytes from 192.168.4.10: icmp_seq=377 ttl=61 time=0.871 ms
+[1796705208.948227] 64 bytes from 192.168.4.10: icmp_seq=378 ttl=61 time=1.09 ms
+[1796705209.148692] 64 bytes from 192.168.4.10: icmp_seq=379 ttl=61 time=1.02 ms
+[1796705209.349037] 64 bytes from 192.168.4.10: icmp_seq=380 ttl=61 time=0.753 ms
+[1796705209.555831] 64 bytes from 192.168.4.10: icmp_seq=381 ttl=61 time=0.656 ms
+[1796705209.763618] 64 bytes from 192.168.4.10: icmp_seq=382 ttl=61 time=0.560 ms
+[1796705209.972124] 64 bytes from 192.168.4.10: icmp_seq=383 ttl=61 time=1.04 ms
+[1796705210.172299] 64 bytes from 192.168.4.10: icmp_seq=384 ttl=61 time=0.745 ms
+[1796705210.380215] 64 bytes from 192.168.4.10: icmp_seq=385 ttl=61 time=1.02 ms
+[1796705210.580648] 64 bytes from 192.168.4.10: icmp_seq=386 ttl=61 time=0.941 ms
+[1796705210.780707] 64 bytes from 192.168.4.10: icmp_seq=387 ttl=61 time=0.605 ms
+[1796705210.987831] 64 bytes from 192.168.4.10: icmp_seq=388 ttl=61 time=0.699 ms
+[1796705211.196436] 64 bytes from 192.168.4.10: icmp_seq=389 ttl=61 time=1.31 ms
+[1796705211.396725] 64 bytes from 192.168.4.10: icmp_seq=390 ttl=61 time=0.844 ms
+[1796705211.604162] 64 bytes from 192.168.4.10: icmp_seq=391 ttl=61 time=0.866 ms
+[1796705211.811699] 64 bytes from 192.168.4.10: icmp_seq=392 ttl=61 time=0.584 ms
+[1796705212.019718] 64 bytes from 192.168.4.10: icmp_seq=393 ttl=61 time=0.639 ms
+[1796705212.227848] 64 bytes from 192.168.4.10: icmp_seq=394 ttl=61 time=0.722 ms
+[1796705212.435866] 64 bytes from 192.168.4.10: icmp_seq=395 ttl=61 time=0.783 ms
+[1796705212.644104] 64 bytes from 192.168.4.10: icmp_seq=396 ttl=61 time=0.963 ms
+[1796705212.844311] 64 bytes from 192.168.4.10: icmp_seq=397 ttl=61 time=0.800 ms
+[1796705213.051678] 64 bytes from 192.168.4.10: icmp_seq=398 ttl=61 time=0.621 ms
+[1796705213.259781] 64 bytes from 192.168.4.10: icmp_seq=399 ttl=61 time=0.668 ms
+[1796705213.467873] 64 bytes from 192.168.4.10: icmp_seq=400 ttl=61 time=0.749 ms
+[1796705213.676093] 64 bytes from 192.168.4.10: icmp_seq=401 ttl=61 time=0.937 ms
+[1796705213.876488] 64 bytes from 192.168.4.10: icmp_seq=402 ttl=61 time=0.920 ms
+[1796705214.077057] 64 bytes from 192.168.4.10: icmp_seq=403 ttl=61 time=0.983 ms
+[1796705214.277460] 64 bytes from 192.168.4.10: icmp_seq=404 ttl=61 time=0.951 ms
+[1796705214.478086] 64 bytes from 192.168.4.10: icmp_seq=405 ttl=61 time=0.975 ms
+[1796705214.678441] 64 bytes from 192.168.4.10: icmp_seq=406 ttl=61 time=0.958 ms
+[1796705214.878728] 64 bytes from 192.168.4.10: icmp_seq=407 ttl=61 time=0.821 ms
+[1796705215.083852] 64 bytes from 192.168.4.10: icmp_seq=408 ttl=61 time=0.802 ms
+[1796705215.292131] 64 bytes from 192.168.4.10: icmp_seq=409 ttl=61 time=1.04 ms
+[1796705215.492330] 64 bytes from 192.168.4.10: icmp_seq=410 ttl=61 time=0.803 ms
+[1796705215.699904] 64 bytes from 192.168.4.10: icmp_seq=411 ttl=61 time=0.631 ms
+[1796705215.908211] 64 bytes from 192.168.4.10: icmp_seq=412 ttl=61 time=0.986 ms
+[1796705216.108636] 64 bytes from 192.168.4.10: icmp_seq=413 ttl=61 time=0.939 ms
+[1796705216.310440] 64 bytes from 192.168.4.10: icmp_seq=414 ttl=61 time=2.39 ms
+[1796705216.509775] 64 bytes from 192.168.4.10: icmp_seq=415 ttl=61 time=0.701 ms
+[1796705216.715776] 64 bytes from 192.168.4.10: icmp_seq=416 ttl=61 time=0.659 ms
+[1796705216.923885] 64 bytes from 192.168.4.10: icmp_seq=417 ttl=61 time=0.752 ms
+[1796705217.132247] 64 bytes from 192.168.4.10: icmp_seq=418 ttl=61 time=1.11 ms
+[1796705217.332704] 64 bytes from 192.168.4.10: icmp_seq=419 ttl=61 time=0.909 ms
+[1796705217.533336] 64 bytes from 192.168.4.10: icmp_seq=420 ttl=61 time=1.09 ms
+[1796705217.733724] 64 bytes from 192.168.4.10: icmp_seq=421 ttl=61 time=0.971 ms
+[1796705217.933858] 64 bytes from 192.168.4.10: icmp_seq=422 ttl=61 time=0.767 ms
+[1796705218.139818] 64 bytes from 192.168.4.10: icmp_seq=423 ttl=61 time=0.708 ms
+[1796705218.348077] 64 bytes from 192.168.4.10: icmp_seq=424 ttl=61 time=0.892 ms
+[1796705218.556082] 64 bytes from 192.168.4.10: icmp_seq=425 ttl=61 time=0.966 ms
+[1796705218.756318] 64 bytes from 192.168.4.10: icmp_seq=426 ttl=61 time=0.765 ms
+[1796705218.965072] 64 bytes from 192.168.4.10: icmp_seq=427 ttl=61 time=0.995 ms
+[1796705219.165555] 64 bytes from 192.168.4.10: icmp_seq=428 ttl=61 time=1.02 ms
+[1796705219.365811] 64 bytes from 192.168.4.10: icmp_seq=429 ttl=61 time=0.751 ms
+[1796705219.572244] 64 bytes from 192.168.4.10: icmp_seq=430 ttl=61 time=1.16 ms
+[1796705219.772665] 64 bytes from 192.168.4.10: icmp_seq=431 ttl=61 time=0.976 ms
+[1796705219.973075] 64 bytes from 192.168.4.10: icmp_seq=432 ttl=61 time=0.921 ms
+[1796705220.173594] 64 bytes from 192.168.4.10: icmp_seq=433 ttl=61 time=1.05 ms
+[1796705220.374052] 64 bytes from 192.168.4.10: icmp_seq=434 ttl=61 time=0.884 ms
+[1796705220.574315] 64 bytes from 192.168.4.10: icmp_seq=435 ttl=61 time=0.861 ms
+[1796705220.775464] 64 bytes from 192.168.4.10: icmp_seq=436 ttl=61 time=1.42 ms
+[1796705220.976165] 64 bytes from 192.168.4.10: icmp_seq=437 ttl=61 time=1.10 ms
+[1796705221.176751] 64 bytes from 192.168.4.10: icmp_seq=438 ttl=61 time=1.18 ms
+[1796705221.377062] 64 bytes from 192.168.4.10: icmp_seq=439 ttl=61 time=0.759 ms
+[1796705221.579609] 64 bytes from 192.168.4.10: icmp_seq=440 ttl=61 time=0.550 ms
+[1796705221.788088] 64 bytes from 192.168.4.10: icmp_seq=441 ttl=61 time=0.973 ms
+[1796705221.988401] 64 bytes from 192.168.4.10: icmp_seq=442 ttl=61 time=0.931 ms
+[1796705222.188760] 64 bytes from 192.168.4.10: icmp_seq=443 ttl=61 time=0.952 ms
+[1796705222.389559] 64 bytes from 192.168.4.10: icmp_seq=444 ttl=61 time=1.25 ms
+[1796705222.590061] 64 bytes from 192.168.4.10: icmp_seq=445 ttl=61 time=0.972 ms
+[1796705222.790335] 64 bytes from 192.168.4.10: icmp_seq=446 ttl=61 time=0.829 ms
+[1796705222.995802] 64 bytes from 192.168.4.10: icmp_seq=447 ttl=61 time=0.695 ms
+[1796705223.203620] 64 bytes from 192.168.4.10: icmp_seq=448 ttl=61 time=0.583 ms
+[1796705223.411862] 64 bytes from 192.168.4.10: icmp_seq=449 ttl=61 time=0.776 ms
+[1796705223.619690] 64 bytes from 192.168.4.10: icmp_seq=450 ttl=61 time=0.635 ms
+[1796705223.828376] 64 bytes from 192.168.4.10: icmp_seq=451 ttl=61 time=1.27 ms
+[1796705224.028586] 64 bytes from 192.168.4.10: icmp_seq=452 ttl=61 time=0.758 ms
+[1796705224.235890] 64 bytes from 192.168.4.10: icmp_seq=453 ttl=61 time=0.813 ms
+[1796705224.444229] 64 bytes from 192.168.4.10: icmp_seq=454 ttl=61 time=0.933 ms
+[1796705224.644506] 64 bytes from 192.168.4.10: icmp_seq=455 ttl=61 time=0.858 ms
+[1796705224.852139] 64 bytes from 192.168.4.10: icmp_seq=456 ttl=61 time=1.03 ms
+[1796705225.052690] 64 bytes from 192.168.4.10: icmp_seq=457 ttl=61 time=1.13 ms
+[1796705225.253306] 64 bytes from 192.168.4.10: icmp_seq=458 ttl=61 time=1.20 ms
+[1796705225.454319] 64 bytes from 192.168.4.10: icmp_seq=459 ttl=61 time=1.62 ms
+[1796705225.655846] 64 bytes from 192.168.4.10: icmp_seq=460 ttl=61 time=2.11 ms
+[1796705225.855656] 64 bytes from 192.168.4.10: icmp_seq=461 ttl=61 time=1.42 ms
+[1796705226.056366] 64 bytes from 192.168.4.10: icmp_seq=462 ttl=61 time=1.25 ms
+[1796705226.256777] 64 bytes from 192.168.4.10: icmp_seq=463 ttl=61 time=0.856 ms
+[1796705226.457075] 64 bytes from 192.168.4.10: icmp_seq=464 ttl=61 time=0.992 ms
+[1796705226.657737] 64 bytes from 192.168.4.10: icmp_seq=465 ttl=61 time=1.23 ms
+[1796705226.858390] 64 bytes from 192.168.4.10: icmp_seq=466 ttl=61 time=1.20 ms
+[1796705227.059186] 64 bytes from 192.168.4.10: icmp_seq=467 ttl=61 time=1.31 ms
+[1796705227.259804] 64 bytes from 192.168.4.10: icmp_seq=468 ttl=61 time=1.16 ms
+[1796705227.460329] 64 bytes from 192.168.4.10: icmp_seq=469 ttl=61 time=1.26 ms
+[1796705227.661195] 64 bytes from 192.168.4.10: icmp_seq=470 ttl=61 time=1.38 ms
+[1796705227.861788] 64 bytes from 192.168.4.10: icmp_seq=471 ttl=61 time=1.09 ms
+[1796705228.062389] 64 bytes from 192.168.4.10: icmp_seq=472 ttl=61 time=1.14 ms
+[1796705228.262877] 64 bytes from 192.168.4.10: icmp_seq=473 ttl=61 time=0.780 ms
+[1796705228.468753] 64 bytes from 192.168.4.10: icmp_seq=474 ttl=61 time=0.683 ms
+[1796705228.675920] 64 bytes from 192.168.4.10: icmp_seq=475 ttl=61 time=0.831 ms
+[1796705228.876478] 64 bytes from 192.168.4.10: icmp_seq=476 ttl=61 time=1.03 ms
+[1796705229.077097] 64 bytes from 192.168.4.10: icmp_seq=477 ttl=61 time=1.16 ms
+[1796705229.277620] 64 bytes from 192.168.4.10: icmp_seq=478 ttl=61 time=1.16 ms
+[1796705229.478095] 64 bytes from 192.168.4.10: icmp_seq=479 ttl=61 time=0.981 ms
+[1796705229.678625] 64 bytes from 192.168.4.10: icmp_seq=480 ttl=61 time=1.03 ms
+[1796705229.879129] 64 bytes from 192.168.4.10: icmp_seq=481 ttl=61 time=0.861 ms
+[1796705230.079675] 64 bytes from 192.168.4.10: icmp_seq=482 ttl=61 time=1.14 ms
+[1796705230.280100] 64 bytes from 192.168.4.10: icmp_seq=483 ttl=61 time=0.987 ms
+[1796705230.480307] 64 bytes from 192.168.4.10: icmp_seq=484 ttl=61 time=0.812 ms
+[1796705230.683890] 64 bytes from 192.168.4.10: icmp_seq=485 ttl=61 time=0.768 ms
+[1796705230.891905] 64 bytes from 192.168.4.10: icmp_seq=486 ttl=61 time=0.806 ms
+[1796705231.099799] 64 bytes from 192.168.4.10: icmp_seq=487 ttl=61 time=0.712 ms
+[1796705231.308616] 64 bytes from 192.168.4.10: icmp_seq=488 ttl=61 time=0.578 ms
+[1796705231.515905] 64 bytes from 192.168.4.10: icmp_seq=489 ttl=61 time=0.748 ms
+[1796705231.723858] 64 bytes from 192.168.4.10: icmp_seq=490 ttl=61 time=0.770 ms
+[1796705231.932081] 64 bytes from 192.168.4.10: icmp_seq=491 ttl=61 time=0.972 ms
+[1796705232.132705] 64 bytes from 192.168.4.10: icmp_seq=492 ttl=61 time=1.21 ms
+[1796705232.333259] 64 bytes from 192.168.4.10: icmp_seq=493 ttl=61 time=1.12 ms
+[1796705232.534064] 64 bytes from 192.168.4.10: icmp_seq=494 ttl=61 time=1.31 ms
+[1796705232.734664] 64 bytes from 192.168.4.10: icmp_seq=495 ttl=61 time=1.07 ms
+[1796705232.935463] 64 bytes from 192.168.4.10: icmp_seq=496 ttl=61 time=1.38 ms
+[1796705233.135892] 64 bytes from 192.168.4.10: icmp_seq=497 ttl=61 time=1.01 ms
+[1796705233.336314] 64 bytes from 192.168.4.10: icmp_seq=498 ttl=61 time=1.14 ms
+[1796705233.537218] 64 bytes from 192.168.4.10: icmp_seq=499 ttl=61 time=1.46 ms
+[1796705233.737800] 64 bytes from 192.168.4.10: icmp_seq=500 ttl=61 time=1.16 ms
+[1796705233.938475] 64 bytes from 192.168.4.10: icmp_seq=501 ttl=61 time=1.27 ms
+[1796705234.138893] 64 bytes from 192.168.4.10: icmp_seq=502 ttl=61 time=1.00 ms
+[1796705234.339142] 64 bytes from 192.168.4.10: icmp_seq=503 ttl=61 time=0.845 ms
+[1796705234.547854] 64 bytes from 192.168.4.10: icmp_seq=504 ttl=61 time=0.729 ms
+[1796705234.755742] 64 bytes from 192.168.4.10: icmp_seq=505 ttl=61 time=0.644 ms
+[1796705234.964635] 64 bytes from 192.168.4.10: icmp_seq=506 ttl=61 time=0.566 ms
+[1796705235.172394] 64 bytes from 192.168.4.10: icmp_seq=507 ttl=61 time=1.10 ms
+[1796705235.372717] 64 bytes from 192.168.4.10: icmp_seq=508 ttl=61 time=0.871 ms
+[1796705235.580223] 64 bytes from 192.168.4.10: icmp_seq=509 ttl=61 time=1.15 ms
+[1796705235.781006] 64 bytes from 192.168.4.10: icmp_seq=510 ttl=61 time=1.26 ms
+[1796705235.981688] 64 bytes from 192.168.4.10: icmp_seq=511 ttl=61 time=1.25 ms
+[1796705236.182299] 64 bytes from 192.168.4.10: icmp_seq=512 ttl=61 time=1.22 ms
+[1796705236.382643] 64 bytes from 192.168.4.10: icmp_seq=513 ttl=61 time=0.894 ms
+[1796705236.588239] 64 bytes from 192.168.4.10: icmp_seq=514 ttl=61 time=1.06 ms
+[1796705236.788743] 64 bytes from 192.168.4.10: icmp_seq=515 ttl=61 time=1.01 ms
+[1796705236.989852] 64 bytes from 192.168.4.10: icmp_seq=516 ttl=61 time=1.36 ms
+[1796705237.190296] 64 bytes from 192.168.4.10: icmp_seq=517 ttl=61 time=1.15 ms
+[1796705237.390810] 64 bytes from 192.168.4.10: icmp_seq=518 ttl=61 time=1.06 ms
+[1796705237.591649] 64 bytes from 192.168.4.10: icmp_seq=519 ttl=61 time=1.36 ms
+[1796705237.792584] 64 bytes from 192.168.4.10: icmp_seq=520 ttl=61 time=1.46 ms
+[1796705237.993622] 64 bytes from 192.168.4.10: icmp_seq=521 ttl=61 time=1.55 ms
+[1796705238.194207] 64 bytes from 192.168.4.10: icmp_seq=522 ttl=61 time=1.11 ms
+[1796705238.395224] 64 bytes from 192.168.4.10: icmp_seq=523 ttl=61 time=1.50 ms
+[1796705238.596233] 64 bytes from 192.168.4.10: icmp_seq=524 ttl=61 time=1.53 ms
+[1796705238.797182] 64 bytes from 192.168.4.10: icmp_seq=525 ttl=61 time=1.49 ms
+[1796705238.998063] 64 bytes from 192.168.4.10: icmp_seq=526 ttl=61 time=1.38 ms
+[1796705239.198816] 64 bytes from 192.168.4.10: icmp_seq=527 ttl=61 time=1.28 ms
+[1796705239.399371] 64 bytes from 192.168.4.10: icmp_seq=528 ttl=61 time=1.26 ms
+[1796705239.600167] 64 bytes from 192.168.4.10: icmp_seq=529 ttl=61 time=1.34 ms
+[1796705239.800800] 64 bytes from 192.168.4.10: icmp_seq=530 ttl=61 time=1.14 ms
+[1796705240.001660] 64 bytes from 192.168.4.10: icmp_seq=531 ttl=61 time=1.37 ms
+[1796705240.202402] 64 bytes from 192.168.4.10: icmp_seq=532 ttl=61 time=1.31 ms
+[1796705240.403038] 64 bytes from 192.168.4.10: icmp_seq=533 ttl=61 time=1.16 ms
+[1796705240.603697] 64 bytes from 192.168.4.10: icmp_seq=534 ttl=61 time=1.24 ms
+[1796705240.804319] 64 bytes from 192.168.4.10: icmp_seq=535 ttl=61 time=1.18 ms
+[1796705241.005405] 64 bytes from 192.168.4.10: icmp_seq=536 ttl=61 time=1.64 ms
+[1796705241.206243] 64 bytes from 192.168.4.10: icmp_seq=537 ttl=61 time=1.40 ms
+[1796705241.407095] 64 bytes from 192.168.4.10: icmp_seq=538 ttl=61 time=1.39 ms
+[1796705241.607910] 64 bytes from 192.168.4.10: icmp_seq=539 ttl=61 time=1.37 ms
+[1796705241.808650] 64 bytes from 192.168.4.10: icmp_seq=540 ttl=61 time=1.15 ms
+[1796705242.009257] 64 bytes from 192.168.4.10: icmp_seq=541 ttl=61 time=1.19 ms
+[1796705242.209871] 64 bytes from 192.168.4.10: icmp_seq=542 ttl=61 time=1.21 ms
+[1796705242.410573] 64 bytes from 192.168.4.10: icmp_seq=543 ttl=61 time=1.20 ms
+[1796705242.611045] 64 bytes from 192.168.4.10: icmp_seq=544 ttl=61 time=0.915 ms
+[1796705242.811394] 64 bytes from 192.168.4.10: icmp_seq=545 ttl=61 time=0.891 ms
+[1796705243.019869] 64 bytes from 192.168.4.10: icmp_seq=546 ttl=61 time=0.748 ms
+[1796705243.228043] 64 bytes from 192.168.4.10: icmp_seq=547 ttl=61 time=0.897 ms
+[1796705243.438059] 64 bytes from 192.168.4.10: icmp_seq=548 ttl=61 time=2.01 ms
+[1796705243.637582] 64 bytes from 192.168.4.10: icmp_seq=549 ttl=61 time=1.12 ms
+[1796705243.838046] 64 bytes from 192.168.4.10: icmp_seq=550 ttl=61 time=0.944 ms
+
+--- 192.168.4.10 ping statistics ---
+550 packets transmitted, 491 received, 10.7273% packet loss, time 111195ms
+rtt min/avg/max/mdev = 0.550/1.156/4.447/0.371 ms

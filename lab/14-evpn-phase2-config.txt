@@ -1,0 +1,58 @@
+### spine3 phase2 04:39:47
+router bgp 65100
+ bgp router-id 10.255.1.3
+ no bgp ebgp-requires-policy
+ neighbor 10.0.3.1 remote-as 65101
+ neighbor 10.0.3.1 timers 1 3
+ neighbor 10.0.3.1 timers connect 5
+ neighbor 10.0.3.3 remote-as 65102
+ neighbor 10.0.3.3 timers 1 3
+ neighbor 10.0.3.3 timers connect 5
+ neighbor 10.0.3.5 remote-as 65103
+ neighbor 10.0.3.5 timers 1 3
+ neighbor 10.0.3.5 timers connect 5
+ neighbor 10.0.3.7 remote-as 65104
+ neighbor 10.0.3.7 timers 1 3
+ neighbor 10.0.3.7 timers connect 5
+ neighbor 172.31.254.11 remote-as 65100
+ !
+ address-family ipv4 unicast
+  network 10.255.1.3/32
+  no neighbor 172.31.254.11 activate
+  maximum-paths 8
+ exit-address-family
+ !
+ address-family l2vpn evpn
+  neighbor 172.31.254.11 activate
+  advertise-all-vni
+ exit-address-family
+exit
+### spine4 phase2 04:39:48
+router bgp 65100
+ bgp router-id 10.255.1.4
+ no bgp ebgp-requires-policy
+ neighbor 10.0.4.1 remote-as 65101
+ neighbor 10.0.4.1 timers 1 3
+ neighbor 10.0.4.1 timers connect 5
+ neighbor 10.0.4.3 remote-as 65102
+ neighbor 10.0.4.3 timers 1 3
+ neighbor 10.0.4.3 timers connect 5
+ neighbor 10.0.4.5 remote-as 65103
+ neighbor 10.0.4.5 timers 1 3
+ neighbor 10.0.4.5 timers connect 5
+ neighbor 10.0.4.7 remote-as 65104
+ neighbor 10.0.4.7 timers 1 3
+ neighbor 10.0.4.7 timers connect 5
+ neighbor 172.31.254.10 remote-as 65100
+ !
+ address-family ipv4 unicast
+  network 10.255.1.4/32
+  no neighbor 172.31.254.10 activate
+  maximum-paths 8
+ exit-address-family
+ !
+ address-family l2vpn evpn
+  neighbor 172.31.254.10 activate
+  advertise-all-vni
+ exit-address-family
+exit

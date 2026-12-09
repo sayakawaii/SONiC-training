@@ -1,0 +1,209 @@
+=== date
+Tue Dec  8 04:34:42 UTC 2026
+=== hostname
+leaf1
+=== sonic_version.yml
+---
+build_version: ''
+asic_type: vs
+commit_id: '199608ef8'
+branch: '202511'
+release: 'none'
+build_date: Sat Nov 28 14:55:42 UTC 2026
+build_number: 1290417
+built_by: azureuser@91b76509c000000
+sonic_os_version: 13
+secure_boot_image: 'no'
+=== uname
+Linux leaf1 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 GNU/Linux
+=== os-release
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+=== which docker/systemctl/supervisorctl
+/usr/local/bin/supervisorctl
+=== pid1
+    PID COMMAND         COMMAND
+      1 bash            /bin/bash
+=== ps -ef
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 Nov30 pts/0    00:00:00 /bin/bash
+root          81       0  0 Nov30 ?        00:06:02 /usr/bin/python3 /usr/local/bin/supervisord
+root         132      81  0 Nov30 ?        00:01:42 /usr/sbin/rsyslogd -n
+root         137      81  0 Nov30 ?        00:29:39 /usr/bin/redis-server 127.0.0.1:6379
+root         170      81  0 Nov30 ?        00:21:34 /usr/bin/syncd -u -s -B null -l -p /usr/share/sonic/hwsku/sai.profile
+root         176      81  0 Nov30 ?        00:01:50 /usr/bin/portsyncd
+root         197      81  0 Nov30 ?        00:24:40 /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m 9a:76:f1:b8:0e:7a
+root         221      81  0 Nov30 ?        00:01:53 /usr/bin/coppmgrd
+root         264      81  0 Nov30 ?        00:00:55 /usr/bin/neighsyncd
+root         321      81  0 Nov30 ?        00:00:55 /usr/bin/fdbsyncd
+root         348      81  0 Nov30 ?        00:01:52 /usr/bin/teamsyncd
+root         351      81  0 Nov30 ?        00:00:56 /usr/bin/fpmsyncd
+root         354      81  0 Nov30 ?        00:01:52 /usr/bin/teammgrd
+root         357      81  0 Nov30 ?        00:01:53 /usr/bin/vrfmgrd
+root         370      81  0 Nov30 ?        00:01:52 /usr/bin/portmgrd
+root         488      81  0 Nov30 ?        00:01:54 /usr/bin/intfmgrd
+root         507      81  0 Nov30 ?        00:01:54 /usr/bin/vlanmgrd
+frr          527      81  0 Nov30 ?        00:02:45 /usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+frr          533      81  0 Nov30 ?        00:00:00 /usr/lib/frr/mgmtd -A 127.0.0.1
+frr          535      81  0 Nov30 ?        00:00:00 /usr/lib/frr/staticd -A 127.0.0.1
+root         538      81  0 Nov30 ?        00:01:56 /usr/bin/buffermgrd -l /usr/share/sonic/hwsku/pg_profile_lookup.ini
+root         542      81  0 Nov30 ?        00:01:54 /usr/bin/nbrmgrd
+root         545      81  0 Nov30 ?        00:01:54 /usr/bin/vxlanmgrd
+root         552      81  0 Nov30 ?        00:01:53 /usr/bin/sflowmgrd
+root         555      81  0 Nov30 ?        00:01:55 /usr/bin/natmgrd
+root         558      81  0 Nov30 ?        00:05:34 /usr/bin/natsyncd
+root         561      81  0 Nov30 ?        00:01:53 /usr/bin/tunnelmgrd
+root         566      81  0 Nov30 ?        00:01:53 /usr/bin/fabricmgrd
+frr          605      81  0 Nov30 ?        00:13:26 /usr/lib/frr/bgpd -A 127.0.0.1
+root       10686       0 16 04:34 ?        00:00:00 bash -s
+root       10699   10686  0 04:34 ?        00:00:00 ps -ef
+=== supervisorctl status
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 605, uptime 8 days, 1:00:59
+buffermgrd                       RUNNING   pid 538, uptime 8 days, 1:01:44
+coppmgrd                         RUNNING   pid 221, uptime 8 days, 1:02:16
+fabricmgrd                       RUNNING   pid 566, uptime 8 days, 1:01:34
+fdbsyncd                         RUNNING   pid 321, uptime 8 days, 1:02:11
+fpmsyncd                         RUNNING   pid 351, uptime 8 days, 1:02:06
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 488, uptime 8 days, 1:01:55
+mgmtd                            RUNNING   pid 533, uptime 8 days, 1:01:48
+natmgrd                          RUNNING   pid 555, uptime 8 days, 1:01:38
+natsyncd                         RUNNING   pid 558, uptime 8 days, 1:01:37
+nbrmgrd                          RUNNING   pid 542, uptime 8 days, 1:01:42
+neighsyncd                       RUNNING   pid 264, uptime 8 days, 1:02:13
+orchagent                        RUNNING   pid 197, uptime 8 days, 1:02:18
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 370, uptime 8 days, 1:01:58
+portsyncd                        RUNNING   pid 176, uptime 8 days, 1:02:19
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 137, uptime 8 days, 1:02:27
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 132, uptime 8 days, 1:02:29
+sflowmgrd                        RUNNING   pid 552, uptime 8 days, 1:01:39
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 535, uptime 8 days, 1:01:46
+syncd                            RUNNING   pid 170, uptime 8 days, 1:02:21
+teammgrd                         RUNNING   pid 354, uptime 8 days, 1:02:03
+teamsyncd                        RUNNING   pid 348, uptime 8 days, 1:02:08
+tunnelmgrd                       RUNNING   pid 561, uptime 8 days, 1:01:35
+vlanmgrd                         RUNNING   pid 507, uptime 8 days, 1:01:53
+vrfmgrd                          RUNNING   pid 357, uptime 8 days, 1:02:01
+vxlanmgrd                        RUNNING   pid 545, uptime 8 days, 1:01:41
+zebra                            RUNNING   pid 527, uptime 8 days, 1:01:50
+=== ls /etc/supervisor/conf.d
+supervisord.conf
+=== database_config.json
+{
+    "INSTANCES": {
+        "redis": {
+            "hostname": "127.0.0.1",
+            "port": 6379,
+            "unix_socket_path": "/var/run/redis/redis.sock"
+        }
+    },
+    "DATABASES": {
+        "APPL_DB": {
+            "id": 0,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "ASIC_DB": {
+            "id": 1,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "COUNTERS_DB": {
+            "id": 2,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "CONFIG_DB": {
+            "id": 4,
+            "separator": "|",
+            "instance": "redis"
+        },
+        "PFC_WD_DB": {
+            "id": 5,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "FLEX_COUNTER_DB": {
+            "id": 5,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "STATE_DB": {
+            "id": 6,
+            "separator": "|",
+            "instance": "redis"
+        },
+        "SNMP_OVERLAY_DB": {
+            "id": 7,
+            "separator": "|",
+            "instance": "redis"
+        },
+        "GB_ASIC_DB": {
+            "id": 9,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "GB_COUNTERS_DB": {
+            "id": 10,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "GB_FLEX_COUNTER_DB": {
+            "id": 11,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "APPL_STATE_DB": {
+            "id": 14,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "DPU_APPL_DB": {
+            "id": 15,
+            "separator": ":",
+            "instance": "redis"
+        },
+        "DPU_APPL_STATE_DB": {
+            "id": 16,
+            "separator": "|",
+            "instance": "redis"
+        },
+        "DPU_STATE_DB": {
+            "id": 17,
+            "separator": "|",
+            "instance": "redis"
+        },
+        "DPU_COUNTERS_DB": {
+            "id": 18,
+            "separator": ":",
+            "instance": "redis"
+        }
+    },
+    "VERSION": "1.0"
+}=== dbsize
+db 0: 213
+db 1: 1534
+db 2: 20
+db 3: 0
+db 4: 324
+db 5: 24
+db 6: 150
+db 7: 0
+db 14: 16
+db 15: 0
+=== info keyspace
+# Keyspace
+db0:keys=213,expires=0,avg_ttl=0
+db1:keys=1534,expires=0,avg_ttl=0
+db2:keys=20,expires=0,avg_ttl=0
+db4:keys=324,expires=0,avg_ttl=0
+db5:keys=24,expires=0,avg_ttl=0
+db6:keys=150,expires=0,avg_ttl=0
+db14:keys=16,expires=0,avg_ttl=0

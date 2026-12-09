@@ -1,0 +1,13 @@
+eth0@if61        UP             172.31.254.6/24 3fff:172:31:254::6/64 fe80::6401:abff:fecb:79ab/64 
+eth1@if46        UP             192.168.1.10/24 fe80::a8c1:abff:fe52:55c2/64 
+default via 172.31.254.1 dev eth0 
+172.31.254.0/24 dev eth0 proto kernel scope link src 172.31.254.6 
+192.168.0.0/16 via 192.168.1.1 dev eth1 
+192.168.1.0/24 dev eth1 proto kernel scope link src 192.168.1.10 
+--- 192.168.2.10 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 1.363/1.594/1.826/0.231 ms
+sh: 1: traceroute: not found
+sh: 1: tracepath: not found
+192.168.1.1 dev eth1 lladdr 9a:76:f1:b8:0e:7a DELAY 
+192.168.1.11 dev eth1 lladdr aa:c1:ab:24:53:d1 STALE 

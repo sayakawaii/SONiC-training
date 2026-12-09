@@ -1,0 +1,673 @@
+=== start.sh
+#!/bin/bash -e
+
+# Generate configuration
+
+# NOTE: 'PLATFORM' and 'HWSKU' environment variables are set
+# in the Dockerfile so that they persist for the life of the container
+
+ln -sf /usr/share/sonic/device/$PLATFORM /usr/share/sonic/platform
+ln -sf /usr/share/sonic/device/$PLATFORM/$HWSKU /usr/share/sonic/hwsku
+
+SWITCH_TYPE=switch
+PLATFORM_CONF=platform.json
+if [[ $HWSKU == "DPU-2P" ]]; then
+    SWITCH_TYPE=dpu
+    PLATFORM_CONF=platform-dpu-2p.json
+fi
+
+pushd /usr/share/sonic/hwsku
+
+# filter available front panel ports in lanemap.ini
+[ -f lanemap.ini.orig ] || cp lanemap.ini lanemap.ini.orig
+for p in $(ip link show | grep -oE "eth[0-9]+" | grep -v eth0); do
+    grep ^$p: lanemap.ini.orig
+done > lanemap.ini
+
+# filter available sonic front panel ports in port_config.ini
+[ -f port_config.ini.orig ] || cp port_config.ini port_config.ini.orig
+grep ^# port_config.ini.orig > port_config.ini
+for lanes in $(awk -F ':' '{print $2}' lanemap.ini); do
+    grep -E "\s$lanes\s" port_config.ini.orig
+done >> port_config.ini
+
+popd
+
+[ -d /etc/sonic ] || mkdir -p /etc/sonic
+
+# Note: libswsscommon requires a dabase_config file in /var/run/redis/sonic-db/
+# Prepare this file before any dependent application, such as sonic-cfggen
+mkdir -p /var/run/redis/sonic-db
+cp /etc/default/sonic-db/database_config.json /var/run/redis/sonic-db/
+
+SYSTEM_MAC_ADDRESS=$(ip link show eth0 | grep ether | awk '{print $2}')
+sonic-cfggen -t /usr/share/sonic/templates/init_cfg.json.j2 -a "{\"system_mac\": \"$SYSTEM_MAC_ADDRESS\", \"switch_type\": \"$SWITCH_TYPE\"}" > /etc/sonic/init_cfg.json
+
+if [[ -f /usr/share/sonic/virtual_chassis/default_config.json ]]; then
+    sonic-cfggen -j /etc/sonic/init_cfg.json -j /usr/share/sonic/virtual_chassis/default_config.json --print-data > /tmp/init_cfg.json
+    mv /tmp/init_cfg.json /etc/sonic/init_cfg.json
+fi
+
+if [ -f /etc/sonic/config_db.json ]; then
+    sonic-cfggen -j /etc/sonic/init_cfg.json -j /etc/sonic/config_db.json --print-data > /tmp/config_db.json
+    mv /tmp/config_db.json /etc/sonic/config_db.json
+else
+    # generate and merge buffers configuration into config file
+    if [ -f /usr/share/sonic/hwsku/buffers.json.j2 ]; then
+        sonic-cfggen -k $HWSKU -p /usr/share/sonic/device/$PLATFORM/$PLATFORM_CONF -t /usr/share/sonic/hwsku/buffers.json.j2 > /tmp/buffers.json
+        buffers_cmd="-j /tmp/buffers.json"
+    fi
+    if [ -f /usr/share/sonic/hwsku/qos.json.j2 ]; then
+        sonic-cfggen -j /etc/sonic/init_cfg.json -t /usr/share/sonic/hwsku/qos.json.j2 > /tmp/qos.json
+        qos_cmd="-j /tmp/qos.json"
+    fi
+
+    sonic-cfggen -p /usr/share/sonic/device/$PLATFORM/$PLATFORM_CONF -k $HWSKU --print-data > /tmp/ports.json
+    # change admin_status from up to down; Test cases dependent
+    sed -i "s/up/down/g" /tmp/ports.json
+    sonic-cfggen -j /etc/sonic/init_cfg.json $buffers_cmd $qos_cmd -j /tmp/ports.json --print-data > /etc/sonic/config_db.json
+fi
+
+sonic-cfggen -t /usr/share/sonic/templates/copp_cfg.j2 > /etc/sonic/copp_cfg.json
+
+if [ "$HWSKU" == "Mellanox-SN2700" ]; then
+    cp /usr/share/sonic/hwsku/sai_mlnx.profile /usr/share/sonic/hwsku/sai.profile
+elif [ "$HWSKU" == "DPU-2P" ]; then
+    cp /usr/share/sonic/hwsku/sai_dpu_2p.profile /usr/share/sonic/hwsku/sai.profile
+fi
+
+mkdir -p /etc/swss/config.d/
+
+rm -f /var/run/rsyslogd.pid
+
+supervisorctl start rsyslogd
+
+supervisord_cfg="/etc/supervisor/conf.d/supervisord.conf"
+chassisdb_cfg_file="/usr/share/sonic/virtual_chassis/default_config.json"
+chassisdb_cfg_file_default="/etc/default/sonic-db/default_chassis_cfg.json"
+host_template="/usr/share/sonic/templates/hostname.j2"
+db_cfg_file="/var/run/redis/sonic-db/database_config.json"
+db_cfg_file_tmp="/var/run/redis/sonic-db/database_config.json.tmp"
+
+if [ -r "$chassisdb_cfg_file" ]; then
+   echo $(sonic-cfggen -j $chassisdb_cfg_file -t $host_template) >> /etc/hosts
+else
+   chassisdb_cfg_file="$chassisdb_cfg_file_default"
+   echo "10.8.1.200 redis_chassis.server" >> /etc/hosts
+fi
+
+supervisorctl start redis-server
+
+start_chassis_db=`sonic-cfggen -v DEVICE_METADATA.localhost.start_chassis_db -y $chassisdb_cfg_file`
+if [[ "$HOSTNAME" == *"supervisor"* ]] || [ "$start_chassis_db" == "1" ]; then
+   supervisorctl start redis-chassis
+fi
+
+conn_chassis_db=`sonic-cfggen -v DEVICE_METADATA.localhost.connect_to_chassis_db -y $chassisdb_cfg_file`
+if [ "$start_chassis_db" != "1" ] && [ "$conn_chassis_db" != "1" ]; then
+   cp $db_cfg_file $db_cfg_file_tmp
+   update_chassisdb_config -j $db_cfg_file_tmp -d
+   cp $db_cfg_file_tmp $db_cfg_file
+fi
+
+if [ "$conn_chassis_db" == "1" ]; then
+   if [ -f /usr/share/sonic/virtual_chassis/coreportindexmap.ini ]; then
+      cp /usr/share/sonic/virtual_chassis/coreportindexmap.ini /usr/share/sonic/hwsku/
+
+      pushd /usr/share/sonic/hwsku
+
+      # filter available front panel ports in coreportindexmap.ini
+      [ -f coreportindexmap.ini.orig ] || cp coreportindexmap.ini coreportindexmap.ini.orig
+      for p in $(ip link show | grep -oE "eth[0-9]+" | grep -v eth0); do
+          grep ^$p: coreportindexmap.ini.orig
+      done > coreportindexmap.ini
+
+      popd
+   fi
+fi
+
+/usr/bin/configdb-load.sh
+
+if [ "$HWSKU" = "brcm_gearbox_vs" ]; then
+    supervisorctl start gbsyncd
+    supervisorctl start gearsyncd
+fi
+
+supervisorctl start syncd
+
+supervisorctl start portsyncd
+
+supervisorctl start orchagent
+
+supervisorctl start coppmgrd
+
+supervisorctl start neighsyncd
+
+supervisorctl start fdbsyncd
+
+supervisorctl start teamsyncd
+
+supervisorctl start fpmsyncd
+
+supervisorctl start teammgrd
+
+supervisorctl start vrfmgrd
+
+supervisorctl start portmgrd
+
+supervisorctl start intfmgrd
+
+supervisorctl start vlanmgrd
+
+supervisorctl start zebra
+
+supervisorctl start mgmtd
+
+supervisorctl start staticd
+
+supervisorctl start buffermgrd
+
+supervisorctl start nbrmgrd
+
+supervisorctl start vxlanmgrd
+
+supervisorctl start sflowmgrd
+
+supervisorctl start natmgrd
+
+supervisorctl start natsyncd
+
+supervisorctl start tunnelmgrd
+
+supervisorctl start fabricmgrd
+
+supervisorctl start rebootbackend
+
+# Start arp_update when VLAN exists
+VLAN=`sonic-cfggen -d -v 'VLAN.keys() | join(" ") if VLAN'`
+if [ "$VLAN" != "" ]; then
+    supervisorctl start arp_update
+fi
+=== orchagent.sh
+#!/usr/bin/env bash
+
+#This is required since we have platform based checks in orchagent
+
+if [ "$HWSKU" == "Mellanox-SN2700" ]; then
+    export platform="mellanox"
+else
+    export platform=vs
+fi
+
+# Force orchagent to run with the given ASIC.
+if [ "$ASIC_TYPE" == "broadcom-dnx" ]; then
+    export platform="broadcom"
+    export sub_platform="broadcom-dnx"
+fi
+
+# Allow test to override PfcDlrInitEnable for VS switch so that
+# we can test PfcWdAclHandler, instead of PfcWdDlrHandler.
+if [ "$PFC_DLR_INIT_ENABLE" == "1" ]; then
+    export pfcDlrInitEnable="1"
+elif [ "$PFC_DLR_INIT_ENABLE" == "0" ]; then
+    export pfcDlrInitEnable="0"
+fi
+
+SWSS_VARS_FILE=/usr/share/sonic/templates/swss_vars.j2
+
+# Retrieve SWSS vars from sonic-cfggen
+SWSS_VARS=$(sonic-cfggen -d -y /etc/sonic/sonic_version.yml -t $SWSS_VARS_FILE) || exit 1
+
+MAC_ADDRESS=$(echo $SWSS_VARS | jq -r '.mac')
+if [ "$MAC_ADDRESS" == "None" ] || [ -z "$MAC_ADDRESS" ]; then
+    MAC_ADDRESS=$(ip link show eth0 | grep ether | awk '{print $2}')
+    logger "Mac address not found in Device Metadata, Falling back to eth0"
+fi
+
+# Create a folder for SwSS record files
+mkdir -p /var/log/swss
+ORCHAGENT_ARGS="-d /var/log/swss "
+
+SWITCH_TYPE=$(echo $SWSS_VARS | jq -r '.switch_type')
+
+if [ "$SWITCH_TYPE" == "dpu" ]; then
+    ORCHAGENT_ARGS+="-b 65536 "
+else
+    # Set orchagent pop batch size to 8192
+    ORCHAGENT_ARGS+="-b 8192 "
+fi
+
+# Set zmq mode by default for DPU vs
+# Otherwise, set synchronous mode if it is enabled in CONFIG_DB
+SYNC_MODE=$(echo $SWSS_VARS | jq -r '.synchronous_mode')
+
+if [ "$SWITCH_TYPE" == "dpu" ]; then
+    ORCHAGENT_ARGS+="-z zmq_sync -k 65536 "
+elif [ "$SYNC_MODE" == "enable" ]; then
+    ORCHAGENT_ARGS+="-s "
+fi
+
+# Enable ring buffer
+ORCHDAEMON_RING_ENABLED=`sonic-db-cli CONFIG_DB hget "DEVICE_METADATA|localhost" "ring_thread_enabled"`
+if [[ x"${ORCHDAEMON_RING_ENABLED}" == x"true" ]]; then
+    ORCHAGENT_ARGS+="-R "
+fi
+
+# Set mac address
+ORCHAGENT_ARGS+="-m $MAC_ADDRESS"
+
+exec /usr/bin/orchagent ${ORCHAGENT_ARGS}
+=== trace INTERFACE Ethernet0 10.0.1.1/31
+--- CONFIG_DB(4)
+INTERFACE|Ethernet0|10.0.1.1/31
+INTERFACE|Ethernet0
+NULL
+NULL
+--- APPL_DB(0)
+INTF_TABLE:Ethernet0
+INTF_TABLE:Ethernet0:10.0.1.1/31
+scope
+global
+family
+IPv4
+--- STATE_DB(6)
+INTERFACE_TABLE|Ethernet0
+INTERFACE_TABLE|Ethernet0|10.0.1.1/31
+state
+ok
+--- ASIC_DB(1) route entries 10.0.1
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.0.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.0.1.0/31","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.0.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION
+SAI_PACKET_ACTION_FORWARD
+SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID
+oid:0x1000000000001
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.0.1.0/31","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID
+oid:0x60000000005e9
+--- RIF
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005e9
+SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID	oid:0x3000000000008
+SAI_ROUTER_INTERFACE_ATTR_SRC_MAC_ADDRESS	9A:76:F1:B8:0E:7A
+SAI_ROUTER_INTERFACE_ATTR_TYPE	SAI_ROUTER_INTERFACE_TYPE_PORT
+SAI_ROUTER_INTERFACE_ATTR_PORT_ID	oid:0x1000000000004
+SAI_ROUTER_INTERFACE_ATTR_MTU	9100
+SAI_ROUTER_INTERFACE_ATTR_NAT_ZONE_ID	0
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x6000000000137
+SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID	oid:0x3000000000008
+SAI_ROUTER_INTERFACE_ATTR_TYPE	SAI_ROUTER_INTERFACE_TYPE_LOOPBACK
+SAI_ROUTER_INTERFACE_ATTR_MTU	9100
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005ea
+SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID	oid:0x3000000000008
+SAI_ROUTER_INTERFACE_ATTR_SRC_MAC_ADDRESS	9A:76:F1:B8:0E:7A
+SAI_ROUTER_INTERFACE_ATTR_TYPE	SAI_ROUTER_INTERFACE_TYPE_PORT
+SAI_ROUTER_INTERFACE_ATTR_PORT_ID	oid:0x1000000000002
+SAI_ROUTER_INTERFACE_ATTR_MTU	9100
+SAI_ROUTER_INTERFACE_ATTR_NAT_ZONE_ID	0
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005eb
+SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID	oid:0x3000000000008
+SAI_ROUTER_INTERFACE_ATTR_SRC_MAC_ADDRESS	9A:76:F1:B8:0E:7A
+SAI_ROUTER_INTERFACE_ATTR_TYPE	SAI_ROUTER_INTERFACE_TYPE_PORT
+SAI_ROUTER_INTERFACE_ATTR_PORT_ID	oid:0x1000000000005
+SAI_ROUTER_INTERFACE_ATTR_MTU	9100
+SAI_ROUTER_INTERFACE_ATTR_NAT_ZONE_ID	0
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005f2
+SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID	oid:0x3000000000008
+SAI_ROUTER_INTERFACE_ATTR_SRC_MAC_ADDRESS	9A:76:F1:B8:0E:7A
+SAI_ROUTER_INTERFACE_ATTR_TYPE	SAI_ROUTER_INTERFACE_TYPE_VLAN
+SAI_ROUTER_INTERFACE_ATTR_VLAN_ID	oid:0x260000000005ed
+SAI_ROUTER_INTERFACE_ATTR_MTU	9100
+SAI_ROUTER_INTERFACE_ATTR_NAT_ZONE_ID	0
+## ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005ec
+SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID	oid:0x3000000000008
+SAI_ROUTER_INTERFACE_ATTR_SRC_MAC_ADDRESS	9A:76:F1:B8:0E:7A
+SAI_ROUTER_INTERFACE_ATTR_TYPE	SAI_ROUTER_INTERFACE_TYPE_PORT
+SAI_ROUTER_INTERFACE_ATTR_PORT_ID	oid:0x1000000000006
+SAI_ROUTER_INTERFACE_ATTR_MTU	9100
+SAI_ROUTER_INTERFACE_ATTR_NAT_ZONE_ID	0
+--- swss.rec INTF_TABLE Ethernet0
+2026-11-30.03:34:28.469656|INTF_TABLE:Ethernet0|SET|NULL:NULL|mac_addr:00:00:00:00:00:00
+2026-11-30.03:34:28.478825|INTF_TABLE:Ethernet0:10.0.1.1/31|SET|scope:global|family:IPv4
+--- sairedis.rec ROUTE 10.0.1.1/32
+2026-11-30.03:34:28.479267|c|SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.0.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_FORWARD|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x1000000000001
+=== key samples
+--- db0
+COPP_TABLE:default
+COPP_TABLE:queue1_group1
+COPP_TABLE:queue1_group2
+COPP_TABLE:queue1_group3
+COPP_TABLE:queue4_group1
+COPP_TABLE:queue4_group2
+COPP_TABLE:queue4_group3
+INTF_TABLE:Ethernet0
+INTF_TABLE:Ethernet0:10.0.1.1/31
+INTF_TABLE:Ethernet12
+INTF_TABLE:Ethernet12:10.0.4.1/31
+INTF_TABLE:Ethernet4
+INTF_TABLE:Ethernet4:10.0.2.1/31
+INTF_TABLE:Ethernet8
+INTF_TABLE:Ethernet8:10.0.3.1/31
+INTF_TABLE:Loopback0
+INTF_TABLE:Loopback0:10.255.2.1/32
+INTF_TABLE:Vlan101
+INTF_TABLE:Vlan101:192.168.1.1/24
+NEIGH_RESOLVE_TABLE:Vlan101:192.168.1.50
+--- db1
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.0.3.0/31","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"::/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.255.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+VIDTORID
+1495
+--- db2
+COUNTERS_BUFFER_POOL_NAME_MAP
+COUNTERS_GLOBAL_NAT:Values
+COUNTERS_LAG_NAME_MAP
+COUNTERS_PORT_NAME_MAP
+COUNTERS_PORT_SERDES_ID_TO_PORT_ID_MAP
+COUNTERS_QUEUE_INDEX_MAP
+COUNTERS_QUEUE_NAME_MAP
+COUNTERS_QUEUE_PORT_MAP
+COUNTERS_QUEUE_TYPE_MAP
+CRM:ACL_STATS:EGRESS:LAG
+CRM:ACL_STATS:EGRESS:PORT
+CRM:ACL_STATS:EGRESS:RIF
+CRM:ACL_STATS:EGRESS:SWITCH
+CRM:ACL_STATS:EGRESS:VLAN
+CRM:ACL_STATS:INGRESS:LAG
+CRM:ACL_STATS:INGRESS:PORT
+CRM:ACL_STATS:INGRESS:RIF
+CRM:ACL_STATS:INGRESS:SWITCH
+CRM:ACL_STATS:INGRESS:VLAN
+CRM:STATS
+32
+--- db5
+FLEX_COUNTER_GROUP_TABLE:ACL_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:BUFFER_POOL_WATERMARK_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_FLOW
+FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_SA
+FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_SA_ATTR
+FLEX_COUNTER_GROUP_TABLE:DEBUG_COUNTER
+FLEX_COUNTER_GROUP_TABLE:DEBUG_MONITOR_COUNTER
+FLEX_COUNTER_GROUP_TABLE:HOSTIF_TRAP_FLOW_COUNTER
+--- db6
+ACL_STAGE_CAPABILITY_TABLE|EGRESS
+ACL_STAGE_CAPABILITY_TABLE|INGRESS
+ASIC_TEMPERATURE_INFO
+DEBUG_COUNTER_CAPABILITIES|PORT_EGRESS_DROPS
+DEBUG_COUNTER_CAPABILITIES|PORT_INGRESS_DROPS
+DEBUG_COUNTER_CAPABILITIES|SWITCH_EGRESS_DROPS
+DEBUG_COUNTER_CAPABILITIES|SWITCH_INGRESS_DROPS
+FDB_TABLE|Vlan101:aa:c1:ab:24:53:d1
+FDB_TABLE|Vlan101:aa:c1:ab:52:55:c2
+FIPS_MACSEC_POST_TABLE|sai
+FLOW_COUNTER_CAPABILITY_TABLE|route
+INTERFACE_TABLE|Ethernet0
+INTERFACE_TABLE|Ethernet0|10.0.1.1/31
+INTERFACE_TABLE|Ethernet12
+INTERFACE_TABLE|Ethernet12|10.0.4.1/31
+INTERFACE_TABLE|Ethernet4
+INTERFACE_TABLE|Ethernet4|10.0.2.1/31
+INTERFACE_TABLE|Ethernet8
+INTERFACE_TABLE|Ethernet8|10.0.3.1/31
+INTERFACE_TABLE|Loopback0
+INTERFACE_TABLE|Loopback0|10.255.2.1/32
+INTERFACE_TABLE|Vlan101
+INTERFACE_TABLE|Vlan101|192.168.1.1/24
+PBH_CAPABILITIES|hash
+PBH_CAPABILITIES|hash-field
+PBH_CAPABILITIES|rule
+PBH_CAPABILITIES|table
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_GREEN_DROP_COUNTER
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_RED_DROP_COUNTER
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_TOTAL_DROP_COUNTER
+--- db14
+ROUTE_TABLE:10.0.1.0/31
+ROUTE_TABLE:10.0.2.0/31
+ROUTE_TABLE:10.0.3.0/31
+ROUTE_TABLE:10.0.4.0/31
+ROUTE_TABLE:10.255.1.1
+protocol
+bgp
+--- STATE WARM_RESTART_TABLE
+WARM_RESTART_TABLE|bgp
+WARM_RESTART_TABLE|coppmgrd
+WARM_RESTART_TABLE|fdbsyncd
+WARM_RESTART_TABLE|intfmgrd
+WARM_RESTART_TABLE|natsyncd
+WARM_RESTART_TABLE|nbrmgrd
+WARM_RESTART_TABLE|neighsyncd
+WARM_RESTART_TABLE|orchagent
+WARM_RESTART_TABLE|portsyncd
+WARM_RESTART_TABLE|syncd
+WARM_RESTART_TABLE|teammgrd
+WARM_RESTART_TABLE|teamsyncd
+WARM_RESTART_TABLE|tunnelmgrd
+WARM_RESTART_TABLE|vlanmgrd
+WARM_RESTART_TABLE|vrfmgrd
+WARM_RESTART_TABLE|vxlanmgrd
+=== redis clients by name
+   1119 name=
+=== redis client count
+1119
+=== redis-server version
+Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=ae4d7c971a948f0
+=== vtysh show version
+FRRouting 10.4.1 (leaf1) on Linux(6.8.0-147-generic).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+configured with:
+=== frr config
+daemons
+support_bundle_commands.conf
+vtysh.conf
+zebra.conf
+Building configuration...
+
+Current configuration:
+!
+frr version 10.4.1
+frr defaults traditional
+hostname leaf1
+zebra nexthop-group keep 1
+fpm address 127.0.0.1
+no fpm use-next-hop-groups
+service integrated-vtysh-config
+!
+router bgp 65101
+ bgp router-id 10.255.2.1
+ no bgp ebgp-requires-policy
+ neighbor 10.0.1.0 remote-as 65100
+ neighbor 10.0.1.0 timers 1 3
+ neighbor 10.0.1.0 timers connect 5
+ neighbor 10.0.2.0 remote-as 65100
+ neighbor 10.0.2.0 timers 1 3
+ neighbor 10.0.2.0 timers connect 5
+ neighbor 10.0.3.0 remote-as 65100
+ neighbor 10.0.3.0 timers 1 3
+ neighbor 10.0.3.0 timers connect 5
+ neighbor 10.0.4.0 remote-as 65100
+ neighbor 10.0.4.0 timers 1 3
+ neighbor 10.0.4.0 timers connect 5
+ !
+ address-family ipv4 unicast
+  network 10.255.2.1/32
+  network 192.168.1.0/24
+  maximum-paths 8
+ exit-address-family
+exit
+!
+ip nht resolve-via-default
+!
+ipv6 nht resolve-via-default
+!
+end
+=== ip link count
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0@if36        UP             9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet0        UNKNOWN        9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet4        UNKNOWN        9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet8        UNKNOWN        9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet12       UNKNOWN        9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet20       UNKNOWN        9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet16       UNKNOWN        9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST,UP,LOWER_UP> 
+Ethernet24       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet28       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet36       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet32       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+eth2@if14        UP             aa:c1:ab:c3:da:35 <BROADCAST,MULTICAST,NOARP,PROMISC,UP,LOWER_UP> 
+Ethernet40       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+eth6@if16        UP             aa:c1:ab:05:15:de <BROADCAST,MULTICAST,NOARP,PROMISC,UP,LOWER_UP> 
+Ethernet44       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet52       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet48       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet56       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+Ethernet60       DOWN           9a:76:f1:b8:0e:7a <BROADCAST,MULTICAST> 
+=== show runningconfiguration
+/bin/sh: 1: sudo: not found
+{
+    "BREAKOUT_CFG": {
+        "Ethernet0": {
+            "brkout_mode": "1x100G[40G]"
+=== config --help
+Usage: config [OPTIONS] COMMAND [ARGS]...
+
+  SONiC command line - 'config' command
+
+Options:
+  -h, -?, --help  Show this message and exit.
+
+Commands:
+  aaa                       AAA command line
+  acl                       ACL-related configuration tasks
+  apply-patch               Apply given patch of updates to Config.
+  asic-sdk-health-event     Configuring asic-sdk-health-event
+  auto-techsupport          AUTO_TECHSUPPORT part of config_db.json
+  auto-techsupport-feature  AUTO_TECHSUPPORT_FEATURE part of config_db.json
+  banner                    Configuring system banner messages
+  bgp                       BGP-related configuration tasks
+  bmp                       BMP-related configuration
+  buffer                    Configure buffer_profile
+  cbf                       CBF-related configuration tasks
+  chassis                   Configure chassis commands group
+  checkpoint                Take a checkpoint of the whole current config...
+  clock                     Configuring system clock
+  console                   Console-related configuration tasks
+  delete-checkpoint         Delete a checkpoint with the specified...
+  dns                       Static DNS configuration
+  dropcounters              Drop counter related configuration tasks
+  ecn                       ECN-related configuration tasks
+  fabric                    FABRIC-related configuration tasks
+  feature                   Configure features
+  fg-nhg                    FG_NHG part of config_db.json
+  fg-nhg-member             FG_NHG_MEMBER part of config_db.json
+  fg-nhg-prefix             FG_NHG_PREFIX part of config_db.json
+  flowcnt-route             Route flow counter related configuration tasks
+  hft                       Manage high frequency telemetry
+  hostname                  Change device hostname without impacting the...
+  interface                 Interface-related configuration tasks
+  interface_naming_mode     Modify interface naming mode for interacting...
+  ipv6                      IPv6 configuration
+  kdump                     Configure the KDUMP mechanism
+  kubernetes                kubernetes command line
+  ldap
+  ldap-server
+  list-checkpoints          List the config checkpoints available.
+  load                      Import a previous saved config DB dump file.
+  load_mgmt_config          Reconfigure hostname and mgmt interface based...
+  load_minigraph            Reconfigure based on minigraph.
+  loopback                  Loopback-related configuration tasks
+  mclag
+  member
+  mirror_session
+  mmu                       mmuconfig configuration tasks
+  muxcable                  Show muxcable information
+  nat                       NAT-related configuration tasks
+  ntp                       NTP server configuration tasks
+  nvgre-tunnel              NVGRE_TUNNEL part of config_db.json
+  nvgre-tunnel-map          NVGRE_TUNNEL_MAP part of config_db.json
+  override-config-table     Override current configDB with input config.
+  passw-hardening           PASSWORD HARDENING part of config_db.json
+  pbh                       Configure PBH (Policy based hashing) feature
+  pfcwd                     Configure pfc watchdog
+=== show --help
+/bin/sh: 1: sudo: not found
+Usage: show [OPTIONS] COMMAND [ARGS]...
+
+  SONiC command line - 'show' command
+
+Options:
+  -h, -?, --help  Show this message and exit.
+
+Commands:
+  aaa                       Show AAA configuration
+  acl                       Show ACL related information
+  arp                       Show IP ARP table
+  asic-sdk-health-event
+  auto-techsupport          AUTO_TECHSUPPORT part of config_db.json
+  auto-techsupport-feature  [Callable command group]
+  banner                    Show banner messages
+  bfd                       Show details of the bfd sessions
+  bgp                       Show BGP configuration
+  bmp                       Show details of the bmp dataset
+  boot                      Show boot configuration
+  buffer                    Show buffer information
+  buffer_pool               Show details of the buffer pools
+  chassis                   Chassis commands group
+  clock                     Show date and time
+  copp                      Show copp configuration
+  dns                       Show details of the static DNS configuration
+  dropcounters              Show drop counter related information
+  ecn                       Show ECN configuration
+  environment               Show environmentals (voltages, fans, temps)
+  event-counters            Show events counter
+  fabric                    Show fabric information
+  feature                   Show feature status
+  fg-nhg                    [Callable command group]
+  fg-nhg-member             [Callable command group]
+  fg-nhg-prefix             [Callable command group]
+  fgnhg                     Show FGNHG information
+  flowcnt-route             Show route flow counter related information
+  flowcnt-trap              Show trap flow counter related information
+  headroom-pool             Show details of headroom pool
+  hft                       Show high frequency telemetry configuration.
+  history
+  icmp                      Show icmp-offload information
+  interfaces                Show details of the network interfaces
+  ip                        Show IP (IPv4) commands
+  ipv6                      Show IPv6 commands
+  kdump                     Show kdump configuration, dump files and...
+  kubernetes
+  ldap
+  ldap-server               [Callable command group]
+  line                      Show all console lines and their info include...
+  lldp                      Show LLDP information
+  logging                   Show system log
+  mac                       Show MAC (FDB) entries
+  management_interface      Show management interface parameters
+  mgmt-vrf                  Show management VRF attributes
+  mirror_session            Show existing everflow sessions
+  mmu                       Show mmu configuration
+  muxcable                  SONiC command line - 'show muxcable' command
+  nat                       Show details of the nat
+  ndp                       Show IPv6 Neighbour table
+  ntp                       Show NTP information
+  nvgre-tunnel              [Callable command group]
+  nvgre-tunnel-map          [Callable command group]
+  p4-table                  Display all P4RT tables
+  passw-hardening           PASSWORD HARDENING part of config_db.json
+  pbh                       Show PBH (Policy based hashing) feature...
+  pfc                       Show details of the priority-flow-control (pfc)
+  pfcwd                     Show details of the pfc watchdog
+  platform                  Show platform-specific hardware info
+  policer                   Show existing policers
+  priority-group            Show details of the PGs
+  processes                 Show process information
+  queue                     Show details of the queues
+  radius                    Show RADIUS configuration
+  reboot-cause              Show cause of most recent reboot
+  route-map                 show route-map
+  runningconfiguration      Show current running configuration information
+  serial_console            Show serial_console configuration
+  services                  Show all daemon services
+  sflow                     Show sFlow related information
+

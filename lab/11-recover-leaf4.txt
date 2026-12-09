@@ -1,0 +1,96 @@
+=== RECOVER pre
+04:51:26.366 appl_routes=16 asic_routes=25 asic_keys=3059 neigh=7 portinit=1 est=4 oa=EXITED syncd=RUNNING
+CONFIG_DB keys: 325
+=== 1. warm_restart flags back to original (absent)
+2
+1
+=== 2. 04:51:26.935 stop swss/syncd/frr-routing daemons (keep redis, rsyslog, mgmtd, staticd)
+fabricmgrd: stopped
+tunnelmgrd: stopped
+natsyncd: stopped
+natmgrd: stopped
+sflowmgrd: stopped
+vxlanmgrd: stopped
+nbrmgrd: stopped
+buffermgrd: stopped
+bgpd: stopped
+zebra: stopped
+vlanmgrd: stopped
+intfmgrd: stopped
+portmgrd: stopped
+vrfmgrd: stopped
+teammgrd: stopped
+fpmsyncd: stopped
+teamsyncd: stopped
+fdbsyncd: stopped
+neighsyncd: stopped
+coppmgrd: stopped
+orchagent: ERROR (not running)
+portsyncd: stopped
+syncd: stopped
+=== 3. 04:51:31.116 flush DBs like swss.sh cold start
+APPL_DB True
+ASIC_DB True
+COUNTERS_DB True
+FLEX_COUNTER_DB True
+GB_ASIC_DB True
+GB_COUNTERS_DB True
+RESTAPI_DB Invalid database name input : 'RESTAPI_DB'
+Failed to find RESTAPI_DB database in : key
+APPL_STATE_DB True
+70
+=== 4. 04:51:31.223 start in start.sh order
+syncd: started
+portsyncd: started
+orchagent: started
+coppmgrd: started
+neighsyncd: started
+fdbsyncd: started
+teamsyncd: started
+fpmsyncd: started
+teammgrd: started
+vrfmgrd: started
+portmgrd: started
+intfmgrd: started
+vlanmgrd: started
+zebra: started
+bgpd: started
+buffermgrd: started
+nbrmgrd: started
+vxlanmgrd: started
+sflowmgrd: started
+natmgrd: started
+natsyncd: started
+tunnelmgrd: started
+fabricmgrd: started
+=== 04:52:05.553 bgp config re-applied
+04:52:05.559 appl_routes=6 asic_routes=15 asic_keys=1517 neigh=5 portinit=1 est=0 oa=RUNNING syncd=RUNNING
+04:52:08.108 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:10.726 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:13.447 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:16.021 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:18.598 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:21.167 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:23.779 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:26.356 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:28.957 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:31.555 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:34.148 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:36.860 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:39.478 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:42.067 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:44.641 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:47.196 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:49.798 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:52.368 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:54.926 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:52:57.524 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:00.092 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:02.652 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:05.219 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:07.774 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:10.332 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:12.892 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:15.451 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:18.037 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING
+04:53:20.622 appl_routes=16 asic_routes=25 asic_keys=1532 neigh=5 portinit=1 est=4 oa=RUNNING syncd=RUNNING

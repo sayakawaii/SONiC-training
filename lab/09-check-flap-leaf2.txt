@@ -1,0 +1,31 @@
+=== leaf2 Tue Dec  8 04:41:55 UTC 2026
+Dec  8 04:40:41.969180 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:69699
+Dec  8 04:40:41.970293 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 MTU to 1500
+Dec  8 04:40:41.982464 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:41.983238 leaf2 NOTICE #orchagent: :- setRouterIntfsMtu: Set router interface Ethernet0 MTU to 1500
+Dec  8 04:40:41.983257 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 MTU to 1500
+Dec  8 04:40:45.741559 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:69699
+Dec  8 04:40:45.742569 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 MTU to 9100
+Dec  8 04:40:45.750287 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:45.753073 leaf2 NOTICE #orchagent: :- setRouterIntfsMtu: Set router interface Ethernet0 MTU to 9100
+Dec  8 04:40:45.753082 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 MTU to 9100
+Dec  8 04:40:50.343152 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:4098
+Dec  8 04:40:47.851921 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:50.347086 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to down
+Dec  8 04:40:50.355179 leaf2 NOTICE #syncd: :- setPort: if admin DOWN success on eth1
+Dec  8 04:40:50.359564 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 admin status to down
+Dec  8 04:40:50.364532 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port Ethernet0 oper state set from up to down
+Dec  8 04:40:50.369739 leaf2 NOTICE #orchagent: :- updatePortErrorStatus: Port Ethernet0 error state set from 0x0-> 0x1
+Dec  8 04:40:50.369830 leaf2 NOTICE #orchagent: :- updatePortErrorStatus: Port Ethernet0 oper error event: mac_local_fault occurred
+Dec  8 04:40:50.526281 leaf2 WARNING #orchagent: :- removeNextHopGroup: NHFLAGS_IFDOWN set for next hop group member 10.0.1.2@Ethernet0 with next_hop_id 2d0000000005f8
+Dec  8 04:40:54.890499 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet0 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:3 master:0 type:tun flags:69699
+Dec  8 04:40:54.892461 leaf2 NOTICE #portmgrd: :- doTask: Configure Ethernet0 admin status to up
+Dec  8 04:40:54.894203 leaf2 NOTICE #syncd: :- setPort: if admin UP success on eth1
+Dec  8 04:40:54.894694 leaf2 NOTICE #orchagent: :- doPortTask: Set port Ethernet0 admin status to up
+Dec  8 04:40:54.897643 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port Ethernet0 oper state set from down to up
+Dec  8 04:40:54.902352 leaf2 NOTICE #orchagent: :- handleNotification: Ethernet0 oper speed is 10000
+Dec  8 04:41:46.343892 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:41:46.346200 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:41:46.347459 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:46.348656 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:46.351180 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098

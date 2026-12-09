@@ -1,0 +1,148 @@
+### spine3 observe 04:40:16
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+172.31.254.11   4      65100         4         5        1    0    0 00:00:27            1        1 FRRouting/10.4.1
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF                           
+10100      L2   vtep-100              0        0        1               default                              
+VNI: 10100
+ Type: L2
+ Vlan: 100
+ Bridge: Bridge
+ Tenant VRF: default
+ VxLAN interface: vtep-100
+ VxLAN ifIndex: 40
+ SVI interface: Vlan100
+ SVI ifIndex: 39
+ Local VTEP IP: 10.255.1.3
+ Mcast group: 0.0.0.0
+ Remote VTEPs for this VNI:
+  10.255.1.4 flood: HER
+ Number of MACs (local and remote) known for this VNI: 0
+ Number of ARPs (IPv4 and IPv6, local and remote) known for this VNI: 0
+ Advertise-gw-macip: No
+ Advertise-svi-macip: No
+BGP table version is 1, local router ID is 10.255.1.3
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal
+Origin codes: i - IGP, e - EGP, ? - incomplete
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]
+   Network          Next Hop            Metric LocPrf Weight Path
+                    Extended Community
+Route Distinguisher: 10.255.1.3:2
+ *>  [3]:[0]:[32]:[10.255.1.3]
+                    10.255.1.3                         32768 i
+                    ET:8 RT:65100:10100
+Route Distinguisher: 10.255.1.4:2
+ *>i [3]:[0]:[32]:[10.255.1.4]
+                    10.255.1.4                    100      0 i
+                    RT:65100:10100 ET:8
+Displayed 2 prefixes (2 paths)
+== kernel fdb
+00:00:00:00:00:00 dst 10.255.1.4 self permanent
+== APPL
+VXLAN_REMOTE_VNI_TABLE:Vlan100:10.255.1.4
+vni	10100
+== STATE
+VXLAN_TUNNEL_TABLE|EVPN_10.255.1.4
+VXLAN_TUNNEL_TABLE|EVPN_10.255.1.4
+src_ip	10.255.1.3
+dst_ip	10.255.1.4
+tnl_src	EVPN
+operstatus	down
+== ASIC new types
+      1 SAI_OBJECT_TYPE_BRIDGE_PORT
+      4 SAI_OBJECT_TYPE_NEXT_HOP
+      2 SAI_OBJECT_TYPE_TUNNEL
+      4 SAI_OBJECT_TYPE_TUNNEL_MAP
+      1 SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY
+      1 SAI_OBJECT_TYPE_TUNNEL_TERM_TABLE_ENTRY
+      1 SAI_OBJECT_TYPE_VLAN_MEMBER
+== syslog
+Dec  8 04:39:19.363846 spine3 NOTICE #vxlanmgrd: :- doVxlanTunnelCreateTask: Create vxlan tunnel vtep
+Dec  8 04:39:19.365207 spine3 NOTICE #orchagent: :- addOperation: Vxlan tunnel 'vtep' was added
+Dec  8 04:39:20.097761 spine3 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[0]=0x290000000005ef
+Dec  8 04:39:20.097829 spine3 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[1]=0x290000000005f1
+Dec  8 04:39:20.112245 spine3 NOTICE #orchagent: :- addOperation: Vxlan tunnel map entry 'map_10100_Vlan100' for tunnel 'vtep' was created
+Dec  8 04:39:50.589165 spine3 WARNING #orchagent: :- createTunnelHw: creation src = 1
+Dec  8 04:39:50.589176 spine3 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[0]=0x290000000005ef
+Dec  8 04:39:50.589180 spine3 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[1]=0x290000000005f1
+Dec  8 04:39:50.591733 spine3 NOTICE #orchagent: :- createDynamicDIPTunnel: Created P2P Tunnel remote IP 10.255.1.4 
+Dec  8 04:39:50.591831 spine3 NOTICE #orchagent: :- addTunnelUser: diprefcnt for remote 10.255.1.4 = 1
+Dec  8 04:39:50.594056 spine3 NOTICE #orchagent: :- addBridgePort: Add bridge port Port_EVPN_10.255.1.4 to default 1Q bridge
+Dec  8 04:39:50.596082 spine3 NOTICE #orchagent: :- addVlanMember: Add member Port_EVPN_10.255.1.4 to VLAN Vlan100 vid:100 pid0
+### spine4 observe 04:40:18
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+172.31.254.10   4      65100         4         4        1    0    0 00:00:28            1        1 FRRouting/10.4.1
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF                           
+10100      L2   vtep-100              0        0        1               default                              
+VNI: 10100
+ Type: L2
+ Vlan: 100
+ Bridge: Bridge
+ Tenant VRF: default
+ VxLAN interface: vtep-100
+ VxLAN ifIndex: 40
+ SVI interface: Vlan100
+ SVI ifIndex: 39
+ Local VTEP IP: 10.255.1.4
+ Mcast group: 0.0.0.0
+ Remote VTEPs for this VNI:
+  10.255.1.3 flood: HER
+ Number of MACs (local and remote) known for this VNI: 0
+ Number of ARPs (IPv4 and IPv6, local and remote) known for this VNI: 0
+ Advertise-gw-macip: No
+ Advertise-svi-macip: No
+BGP table version is 1, local router ID is 10.255.1.4
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal
+Origin codes: i - IGP, e - EGP, ? - incomplete
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]
+   Network          Next Hop            Metric LocPrf Weight Path
+                    Extended Community
+Route Distinguisher: 10.255.1.3:2
+ *>i [3]:[0]:[32]:[10.255.1.3]
+                    10.255.1.3                    100      0 i
+                    RT:65100:10100 ET:8
+Route Distinguisher: 10.255.1.4:2
+ *>  [3]:[0]:[32]:[10.255.1.4]
+                    10.255.1.4                         32768 i
+                    ET:8 RT:65100:10100
+Displayed 2 prefixes (2 paths)
+== kernel fdb
+00:00:00:00:00:00 dst 10.255.1.3 self permanent
+== APPL
+VXLAN_REMOTE_VNI_TABLE:Vlan100:10.255.1.3
+vni	10100
+== STATE
+VXLAN_TUNNEL_TABLE|EVPN_10.255.1.3
+VXLAN_TUNNEL_TABLE|EVPN_10.255.1.3
+src_ip	10.255.1.4
+dst_ip	10.255.1.3
+tnl_src	EVPN
+operstatus	down
+== ASIC new types
+      2 SAI_OBJECT_TYPE_BRIDGE_PORT
+      4 SAI_OBJECT_TYPE_NEXT_HOP
+      2 SAI_OBJECT_TYPE_TUNNEL
+      4 SAI_OBJECT_TYPE_TUNNEL_MAP
+      1 SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY
+      1 SAI_OBJECT_TYPE_TUNNEL_TERM_TABLE_ENTRY
+      2 SAI_OBJECT_TYPE_VLAN_MEMBER
+== syslog
+Dec  8 04:39:27.648066 spine4 NOTICE #vxlanmgrd: :- doVxlanTunnelCreateTask: Create vxlan tunnel vtep
+Dec  8 04:39:27.649233 spine4 NOTICE #orchagent: :- addOperation: Vxlan tunnel 'vtep' was added
+Dec  8 04:39:28.386901 spine4 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[0]=0x290000000005f1
+Dec  8 04:39:28.387090 spine4 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[1]=0x290000000005f3
+Dec  8 04:39:28.397265 spine4 NOTICE #orchagent: :- addOperation: Vxlan tunnel map entry 'map_10100_Vlan100' for tunnel 'vtep' was created
+Dec  8 04:39:50.638785 spine4 WARNING #orchagent: :- createTunnelHw: creation src = 1
+Dec  8 04:39:50.638855 spine4 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[0]=0x290000000005f1
+Dec  8 04:39:50.638860 spine4 NOTICE #orchagent: :- create_tunnel: create_tunnel:encapmaplist[1]=0x290000000005f3
+Dec  8 04:39:50.641377 spine4 NOTICE #orchagent: :- createDynamicDIPTunnel: Created P2P Tunnel remote IP 10.255.1.3 
+Dec  8 04:39:50.641434 spine4 NOTICE #orchagent: :- addTunnelUser: diprefcnt for remote 10.255.1.3 = 1
+Dec  8 04:39:50.644756 spine4 NOTICE #orchagent: :- addBridgePort: Add bridge port Port_EVPN_10.255.1.3 to default 1Q bridge
+Dec  8 04:39:50.647196 spine4 NOTICE #orchagent: :- addVlanMember: Add member Port_EVPN_10.255.1.3 to VLAN Vlan100 vid:100 pid0

@@ -1,0 +1,15 @@
+### leaf1 04:53:50 read-only
+== CONFIG_DB MUX/PEER/TUNNEL
+
+
+
+== DEVICE_METADATA subtype: []
+== APPL/STATE MUX
+
+
+== daemons
+/usr/bin/orchagent
+/usr/bin/tunnelmgrd
+(no linkmgrd / ycabled binaries)
+== MuxOrch ctor log
+Nov 30 03:32:48.340184 leaf1 INFO #rsyslogd: imuxsock[pid: 197] from <leaf1:orchagent>: begin to drop messages due to rate-limiting

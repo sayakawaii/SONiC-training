@@ -1,0 +1,1 @@
+for i in $(seq 1 100); do echo "$(date -u +%H:%M:%S.%N|cut -c1-12) $(vtysh -c 'show ip route 192.168.4.0/24' | grep -E 'Routing entry|Known via|via Eth|not in table' | tr -s ' ' | tr '\n' '|') nbr=$(vtysh -c 'show ip bgp summary' | awk '$1=="10.0.1.7"{print $9,$10}') stale=$(vtysh -c 'show ip bgp 192.168.4.0/24' 2>/dev/null | grep -c -i stale)"; sleep 1; done

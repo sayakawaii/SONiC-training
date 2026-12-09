@@ -1,0 +1,176 @@
+### spine3 restore 04:42:19
+++ hostname
++ '[' spine3 = spine3 ']'
++ config vrf del_vrf_vni_map Vrf-evpn
++ sleep 1
++ config vrf del Vrf-evpn
+VRF Vrf-evpn deleted and all associated IP addresses removed.
++ sleep 1
++ config vxlan map del vtep 999 10999
++ sleep 1
++ config vlan del 999
++ config vxlan map del vtep 200 10200
++ sleep 1
++ config vlan del 200
+++ hostname
++ '[' spine3 = spine4 ']'
++ vtysh -c 'conf t' -c 'router bgp 65100' -c 'no neighbor 172.31.254.11' -c 'address-family l2vpn evpn' -c 'no advertise-all-vni' -c exit-address-family
++ sleep 2
++ config vxlan map del vtep 100 10100
++ sleep 2
++ config vxlan evpn_nvo del nvo
++ sleep 1
++ config vxlan del vtep
++ sleep 1
++ config vlan del 100
+Traceback (most recent call last):
+  File "/usr/local/bin/config", line 6, in <module>
+    sys.exit(config())
+             ^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/decorators.py", line 92, in new_func
+    return ctx.invoke(f, obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/config/vlan.py", line 206, in del_vlan
+    _, rc = clicommon.run_command(
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/utilities_common/cli.py", line 773, in run_command
+    proc = subprocess.Popen(command, shell=shell, text=True, stdout=subprocess.PIPE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.11/subprocess.py", line 1901, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'docker'
++ set +x
+== swss.rec teardown
+2026-12-08.04:42:20.218624|VXLAN_VRF_TABLE:vtep:evpn_map_10999_Vrf-evpn|DEL
+2026-12-08.04:42:20.224784|VRF_TABLE:Vrf-evpn|SET|NULL:NULL|vni:0
+2026-12-08.04:42:21.650506|VRF_TABLE:Vrf-evpn|DEL
+2026-12-08.04:42:23.064098|VXLAN_TUNNEL_MAP_TABLE:vtep:map_10999_Vlan999|DEL
+2026-12-08.04:42:24.854662|VXLAN_TUNNEL_MAP_TABLE:vtep:map_10200_Vlan200|DEL
+2026-12-08.04:42:26.297244|VXLAN_FDB_TABLE:Vlan100:00:aa:bb:cc:dd:01|DEL
+2026-12-08.04:42:26.299691|VXLAN_REMOTE_VNI_TABLE:Vlan100:10.255.1.4|DEL
+2026-12-08.04:42:28.600605|VXLAN_TUNNEL_MAP_TABLE:vtep:map_10100_Vlan100|DEL
+2026-12-08.04:42:31.000342|VXLAN_EVPN_NVO_TABLE:nvo|DEL
+2026-12-08.04:42:32.374028|VXLAN_TUNNEL_TABLE:vtep|DEL
+== sairedis teardown
+2026-12-08.04:42:20.219678|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005fd
+2026-12-08.04:42:20.221237|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005fe
+2026-12-08.04:42:20.222698|c|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005ff|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP_TYPE=SAI_TUNNEL_MAP_
+2026-12-08.04:42:21.650591|r|SAI_OBJECT_TYPE_VIRTUAL_ROUTER:oid:0x30000000005fc
+2026-12-08.04:42:23.064212|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005ff
+2026-12-08.04:42:24.496327|r|SAI_OBJECT_TYPE_VLAN:oid:0x260000000005fa
+2026-12-08.04:42:24.854763|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005f9
+2026-12-08.04:42:26.248300|r|SAI_OBJECT_TYPE_VLAN:oid:0x260000000005f8
+2026-12-08.04:42:26.297395|r|SAI_OBJECT_TYPE_FDB_ENTRY:{"bvid":"oid:0x260000000005ed","mac":"00:AA:BB:CC:DD:01","switch_id":"oid:0x210000000
+2026-12-08.04:42:26.299770|r|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x270000000005f7
+2026-12-08.04:42:26.307546|s|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a0000000005f6|SAI_BRIDGE_PORT_ATTR_ADMIN_STATE=false
+2026-12-08.04:42:26.310702|r|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a0000000005f6
+2026-12-08.04:42:26.312614|r|SAI_OBJECT_TYPE_TUNNEL:oid:0x2a0000000005f5
+2026-12-08.04:42:28.600734|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005f4
+2026-12-08.04:42:28.604201|r|SAI_OBJECT_TYPE_TUNNEL_TERM_TABLE_ENTRY:oid:0x2b0000000005f3
+2026-12-08.04:42:28.605893|r|SAI_OBJECT_TYPE_TUNNEL:oid:0x2a0000000005f2
+2026-12-08.04:42:28.607435|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005ee
+2026-12-08.04:42:28.609445|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005ef
+2026-12-08.04:42:28.611661|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005f0
+2026-12-08.04:42:28.613334|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005f1
+2026-12-08.04:42:33.760250|r|SAI_OBJECT_TYPE_VLAN:oid:0x260000000005ed
+### spine4 restore 04:42:37
+++ hostname
++ '[' spine4 = spine3 ']'
+++ hostname
++ '[' spine4 = spine4 ']'
++ echo '[ { "FDB_TABLE:Vlan100:00:aa:bb:cc:dd:01": {}, "OP": "DEL" } ]'
++ swssconfig /tmp/fdb14d.json
++ sleep 2
++ config vlan member del 100 Ethernet16
++ rm -f /tmp/fdb14.json /tmp/fdb14d.json
++ vtysh -c 'conf t' -c 'router bgp 65100' -c 'no neighbor 172.31.254.10' -c 'address-family l2vpn evpn' -c 'no advertise-all-vni' -c exit-address-family
++ sleep 2
++ config vxlan map del vtep 100 10100
++ sleep 2
++ config vxlan evpn_nvo del nvo
++ sleep 1
++ config vxlan del vtep
++ sleep 1
++ config vlan del 100
+Traceback (most recent call last):
+  File "/usr/local/bin/config", line 6, in <module>
+    sys.exit(config())
+             ^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/decorators.py", line 92, in new_func
+    return ctx.invoke(f, obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/config/vlan.py", line 206, in del_vlan
+    _, rc = clicommon.run_command(
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/utilities_common/cli.py", line 773, in run_command
+    proc = subprocess.Popen(command, shell=shell, text=True, stdout=subprocess.PIPE)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.11/subprocess.py", line 1901, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'docker'
++ set +x
+== swss.rec teardown
+2026-12-08.04:42:38.018640|FDB_TABLE:Vlan100:00:aa:bb:cc:dd:01|DEL
+2026-12-08.04:42:42.799120|VXLAN_TUNNEL_MAP_TABLE:vtep:map_10100_Vlan100|DEL
+2026-12-08.04:42:45.202495|VXLAN_EVPN_NVO_TABLE:nvo|DEL
+2026-12-08.04:42:46.574717|VXLAN_TUNNEL_TABLE:vtep|DEL
+== sairedis teardown
+2026-12-08.04:42:38.018745|r|SAI_OBJECT_TYPE_FDB_ENTRY:{"bvid":"oid:0x260000000005ed","mac":"00:AA:BB:CC:DD:01","switch_id":"oid:0x210000000
+2026-12-08.04:42:40.406887|r|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x270000000005ef
+2026-12-08.04:42:40.407908|s|SAI_OBJECT_TYPE_PORT:oid:0x10000000000f3|SAI_PORT_ATTR_PORT_VLAN_ID=1
+2026-12-08.04:42:40.410775|s|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a0000000005ee|SAI_BRIDGE_PORT_ATTR_ADMIN_STATE=false
+2026-12-08.04:42:40.412504|r|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a0000000005ee
+2026-12-08.04:42:42.799254|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005f6
+2026-12-08.04:42:42.801790|r|SAI_OBJECT_TYPE_TUNNEL_TERM_TABLE_ENTRY:oid:0x2b0000000005f5
+2026-12-08.04:42:42.803827|r|SAI_OBJECT_TYPE_TUNNEL:oid:0x2a0000000005f4
+2026-12-08.04:42:42.805780|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005f0
+2026-12-08.04:42:42.809568|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005f1
+2026-12-08.04:42:42.815676|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005f2
+2026-12-08.04:42:42.818078|r|SAI_OBJECT_TYPE_TUNNEL_MAP:oid:0x290000000005f3
+2026-12-08.04:42:47.954414|r|SAI_OBJECT_TYPE_VLAN:oid:0x260000000005ed

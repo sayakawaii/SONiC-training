@@ -1,0 +1,281 @@
+=== SNAPSHOT BEFORE 04:43:09
+cfgdb keys: 324
+cfgdb md5: b96239a2328310e14285c38b4537ce45
+appl PORT/VLAN*/LAG*/INTF: 34/3/0/12
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 2/2/2/0/0/6
+kernel: 1 vlan/pc netdevs; Ethernet0 mtu 9100; Ethernet24 mtu 9100 DOWN
+bgp:
+10.0.1.2        4      65100    695169    695170       34    0    0 00:02:21            7       12 N/A
+10.0.2.2        4      65100    695165    695169       34    0    0 01w1d01h            7       12 N/A
+10.0.3.2        4      65100    695165    695168       34    0    0 01w1d01h            7       12 N/A
+10.0.4.2        4      65100    695165    695168       34    0    0 01w1d01h            7       12 N/A
+=== ORIGINAL LOGGER|intfmgrd
+LOGLEVEL	NOTICE LOGOUTPUT	SYSLOG 
+=== ORIGINAL Ethernet28: CONFIG alias	fortyGigE0/28 index	7 lanes	5,6,7,8 speed	100000 subport	0  | APPL mtu 9100 | STATE mtu 9100 | kernel 9100
+/usr/bin/swssloglevel
+
+########## STEP1: write VLAN_INTERFACE before VLAN exists (same keys 'config interface ip add' writes)
+=== MARK 04:43:17.683
+1
+1
+CONFIG: VLAN_INTERFACE|Vlan300 VLAN_INTERFACE|Vlan300|10.99.0.1/24 
+APPL INTF: [ ]  STATE VLAN: [ ]  STATE INTF: [ ]
+Device "Vlan300" does not exist.
+--- intfmgrd debug lines (count by message)
+      1 716402 leaf2 DEBUG #intfmgrd: :> select: enter
+      1 716397 leaf2 DEBUG #intfmgrd: :< doTask: exit
+      1 716386 leaf2 DEBUG #intfmgrd: :< doIntfAddrTask: exit
+      1 716305 leaf2 DEBUG #intfmgrd: :- doIntfAddrTask: Interface is not ready, skipping Vlan300
+      1 715800 leaf2 DEBUG #intfmgrd: :> doIntfAddrTask: enter
+      1 715786 leaf2 DEBUG #intfmgrd: :< doIntfGeneralTask: exit
+      1 715703 leaf2 DEBUG #intfmgrd: :- doIntfGeneralTask: Interface is not ready, skipping Vlan300
+      1 715467 leaf2 DEBUG #intfmgrd: :> doIntfGeneralTask: enter
+      1 715441 leaf2 DEBUG #intfmgrd: :> doTask: enter
+      1 715355 leaf2 DEBUG #intfmgrd: :< select: exit
+--- first 6 intfmgrd lines
+Dec  8 04:43:17.693550 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:17.693606 leaf2 DEBUG #intfmgrd: :> execute: enter
+Dec  8 04:43:17.694783 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:17.694793 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:17.694820 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+Dec  8 04:43:17.694823 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+
+########## STEP2: config vlan add 300 (VLAN appears; intfmgrd retry should now succeed)
+=== MARK 04:43:22.901
+STATE VLAN_TABLE|Vlan300: state	ok 
+STATE INTERFACE_TABLE: INTERFACE_TABLE|Vlan300=vrf	  ; INTERFACE_TABLE|Vlan300|10.99.0.1/24=state	ok  ; 
+APPL INTF: INTF_TABLE:Vlan300:10.99.0.1/24=scope	global family	IPv4  ; INTF_TABLE:Vlan300=NULL	NULL mac_addr	00:00:00:00:00:00  ; 
+kernel:
+43: Vlan300@Bridge: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9100 qdisc noqueue state UP group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff
+    inet 10.99.0.1/24 brd 10.99.0.255 scope global Vlan300
+       valid_lft forever preferred_lft forever
+ASIC RIF for Vlan300:
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x60000000005f2 oid:0x260000000005ed
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x6000000000612 oid:0x26000000000611
+--- swss.rec delta
+2026-12-08.04:43:23.311704|VLAN_TABLE:Vlan300|SET|admin_status:up|mtu:9100|mac:6e:24:9b:4f:a5:5d|host_ifname:
+2026-12-08.04:43:23.318596|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:43:23.318624|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:43:23.423129|ROUTE_TABLE:192.168.4.0/24|DEL
+2026-12-08.04:43:23.423172|ROUTE_TABLE:10.255.2.4|DEL
+2026-12-08.04:43:23.725215|INTF_TABLE:Vlan300|SET|NULL:NULL|mac_addr:00:00:00:00:00:00
+2026-12-08.04:43:23.731740|INTF_TABLE:Vlan300:10.99.0.1/24|SET|scope:global|family:IPv4
+2026-12-08.04:43:23.742139|ROUTE_TABLE:10.99.0.0/24|SET|protocol:kernel|nexthop:0.0.0.0|ifname:Vlan300|weight:1
+2026-12-08.04:43:24.967696|ROUTE_TABLE:fe80::/64|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:43:23.312045|c|SAI_OBJECT_TYPE_VLAN:oid:0x26000000000611|SAI_VLAN_ATTR_VLAN_ID=300
+2026-12-08.04:43:23.318746|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:43:23.423221|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.2.4/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}||{"dest":"192.168.4.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.04:43:23.725800|c|SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x6000000000612|SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID=oid:0x3000000000008|SAI_ROUTER_INTERFACE_ATTR_SRC_MAC_ADDRESS=6E:24:9B:4F:A5:5D|SAI_ROUTER_INTERFACE_ATTR_TYPE=SAI
+2026-12-08.04:43:23.732173|c|SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.99.0.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_FORWARD|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid
+2026-12-08.04:43:23.734015|c|SAI_OBJECT_TYPE_NEIGHBOR_ENTRY:{"ip":"10.99.0.255","rif":"oid:0x6000000000612","switch_id":"oid:0x21000000000000"}|SAI_NEIGHBOR_ENTRY_ATTR_DST_MAC_ADDRESS=FF:FF:FF:FF:FF:FF
+2026-12-08.04:43:23.742265|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.99.0.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x6000000000612
+--- syslog delta (swss daemons)
+Dec  8 04:43:22.674176 leaf2 NOTICE #syncd: message repeated 50 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:43:23.298742 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Bridge, ifflags: 0x11043, ifindex: 37
+Dec  8 04:43:23.304383 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Bridge, ifflags: 0x11043, ifindex: 37
+Dec  8 04:43:23.304491 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vlan300, ifflags: 0x11043, ifindex: 43
+Dec  8 04:43:23.311378 leaf2 ERR #orchagent: message repeated 60 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:43:23.313550 leaf2 NOTICE #orchagent: :- addVlan: Create an empty VLAN Vlan300 vid:300 vlan_oid:26000000000611
+Dec  8 04:43:23.318217 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:43:23.624121 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:23.624139 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:23.624144 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:23.305352 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vlan300, ifflags: 0x11043, ifindex: 43
+Dec  8 04:43:23.675122 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:43:23.717115 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:23.717140 leaf2 DEBUG #intfmgrd: :> doTask: enter
+Dec  8 04:43:23.717163 leaf2 DEBUG #intfmgrd: :> doIntfGeneralTask: enter
+Dec  8 04:43:23.717385 leaf2 DEBUG #intfmgrd: :- isIntfStateOk: Vlan Vlan300 is ready
+Dec  8 04:43:23.723166 leaf2 DEBUG #intfmgrd: :- exec: sysctl -w net.mpls.conf.Vlan300.input=0 :  : Exited with rc=1
+Dec  8 04:43:23.724583 leaf2 DEBUG #intfmgrd: :< doIntfGeneralTask: exit
+Dec  8 04:43:23.724785 leaf2 DEBUG #intfmgrd: :> doIntfAddrTask: enter
+Dec  8 04:43:23.725272 leaf2 DEBUG #intfmgrd: :- isIntfStateOk: Vlan Vlan300 is ready
+Dec  8 04:43:23.725726 leaf2 DEBUG #intfmgrd: :- isIntfCreated: Intf Vlan300 is ready
+Dec  8 04:43:23.724548 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:43:23.728590 leaf2 NOTICE #orchagent: :- addRouterIntfs: Create router interface Vlan300 MTU 9100
+Dec  8 04:43:23.731064 leaf2 DEBUG #intfmgrd: :- exec: /sbin/ip address "add" "10.99.0.1/24" broadcast "10.99.0.255" dev "Vlan300" :  : Exited with rc=0
+Dec  8 04:43:23.731370 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:43:23.731704 leaf2 DEBUG #intfmgrd: :< doIntfAddrTask: exit
+Dec  8 04:43:23.731714 leaf2 DEBUG #intfmgrd: :< doTask: exit
+Dec  8 04:43:23.731718 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:23.733754 leaf2 NOTICE #orchagent: :- addIp2MeRoute: Create IP2me route ip:10.99.0.1
+Dec  8 04:43:23.735358 leaf2 NOTICE #orchagent: :- addDirectedBroadcast: Add broadcast route for ip:10.99.0.255
+Dec  8 04:43:23.741690 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:43:24.624404 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:24.624428 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:24.624431 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:24.732919 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:24.733127 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:25.625581 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:25.625590 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:25.625593 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:25.734358 leaf2 DEBUG #intfmgrd: :< select: exit
+--- intfmgrd lines
+Dec  8 04:43:23.624121 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:23.624139 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:23.624144 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:23.717115 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:23.717140 leaf2 DEBUG #intfmgrd: :> doTask: enter
+Dec  8 04:43:23.717163 leaf2 DEBUG #intfmgrd: :> doIntfGeneralTask: enter
+Dec  8 04:43:23.717385 leaf2 DEBUG #intfmgrd: :- isIntfStateOk: Vlan Vlan300 is ready
+Dec  8 04:43:23.723166 leaf2 DEBUG #intfmgrd: :- exec: sysctl -w net.mpls.conf.Vlan300.input=0 :  : Exited with rc=1
+Dec  8 04:43:23.724583 leaf2 DEBUG #intfmgrd: :< doIntfGeneralTask: exit
+Dec  8 04:43:23.724785 leaf2 DEBUG #intfmgrd: :> doIntfAddrTask: enter
+Dec  8 04:43:23.725272 leaf2 DEBUG #intfmgrd: :- isIntfStateOk: Vlan Vlan300 is ready
+Dec  8 04:43:23.725726 leaf2 DEBUG #intfmgrd: :- isIntfCreated: Intf Vlan300 is ready
+Dec  8 04:43:23.731064 leaf2 DEBUG #intfmgrd: :- exec: /sbin/ip address "add" "10.99.0.1/24" broadcast "10.99.0.255" dev "Vlan300" :  : Exited with rc=0
+Dec  8 04:43:23.731704 leaf2 DEBUG #intfmgrd: :< doIntfAddrTask: exit
+Dec  8 04:43:23.731714 leaf2 DEBUG #intfmgrd: :< doTask: exit
+--- vlanmgrd lines
+
+########## STEP3: config vlan member add -u 300 Ethernet24 (vlanmgrd kernel commands)
+=== MARK 04:43:27.732
+kernel:
+Ethernet24       DOWN           6e:24:9b:4f:a5:5d <BROADCAST,MULTICAST> 
+port              vlan-id  
+Ethernet24        300 PVID Egress Untagged
+master Bridge
+STATE VLAN_MEMBER_TABLE: VLAN_MEMBER_TABLE|Vlan300|Ethernet24 
+APPL VLAN_MEMBER_TABLE: VLAN_MEMBER_TABLE:Vlan300:Ethernet24 
+Vlan300 oper: Vlan300@Bridge   UP             6e:24:9b:4f:a5:5d <BROADCAST,MULTICAST,UP,LOWER_UP> 
+--- swss.rec delta
+2026-12-08.04:43:28.118330|VLAN_MEMBER_TABLE:Vlan300:Ethernet24|SET|tagging_mode:untagged
+2026-12-08.04:43:28.126013|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:43:28.126046|ROUTE_TABLE:0.0.0.0/0|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:43:28.118592|c|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a000000000613|SAI_BRIDGE_PORT_ATTR_TYPE=SAI_BRIDGE_PORT_TYPE_PORT|SAI_BRIDGE_PORT_ATTR_PORT_ID=oid:0x1000000000148|SAI_BRIDGE_PORT_ATTR_ADMIN_STATE=true|SAI_BRIDGE_PORT_ATTR_FD
+2026-12-08.04:43:28.121559|c|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x27000000000614|SAI_VLAN_MEMBER_ATTR_VLAN_ID=oid:0x26000000000611|SAI_VLAN_MEMBER_ATTR_BRIDGE_PORT_ID=oid:0x3a000000000613|SAI_VLAN_MEMBER_ATTR_VLAN_TAGGING_MODE=SAI_VLAN_TAGGING
+2026-12-08.04:43:28.123634|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000148|SAI_PORT_ATTR_PORT_VLAN_ID=300
+2026-12-08.04:43:28.126118|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+--- syslog delta (swss daemons)
+Dec  8 04:43:27.736209 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:27.736223 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:27.679102 leaf2 NOTICE #syncd: message repeated 4 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:43:28.108602 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:43:28.108837 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:43:28.110345 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:43:28.110429 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:43:28.110756 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:28.110886 leaf2 DEBUG #intfmgrd: :> execute: enter
+Dec  8 04:43:28.111253 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:28.111260 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:28.111294 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+Dec  8 04:43:28.111298 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+Dec  8 04:43:28.111302 leaf2 DEBUG #intfmgrd: :> doTask: enter
+Dec  8 04:43:28.111308 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 Admin down
+Dec  8 04:43:28.111312 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 MTU 9100
+Dec  8 04:43:28.111318 leaf2 DEBUG #intfmgrd: :< doTask: exit
+Dec  8 04:43:28.111322 leaf2 DEBUG #intfmgrd: :< execute: exit
+Dec  8 04:43:28.111326 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:28.111877 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+--- ip route Vlan300 (kernel) / vtysh
+10.99.0.0/24 proto kernel scope link src 10.99.0.1 
+Routing entry for 10.99.0.0/24
+  Known via "connected", distance 0, metric 0, best
+  Last update 00:00:09 ago
+  * directly connected, Vlan300, weight 1
+
+
+########## STEP4 (drift): ip link set Ethernet28 mtu 1500 directly in kernel
+=== MARK 04:43:32.324
+CONFIG mtu=[] APPL mtu=9100 STATE mtu=1500 kernel=1500 ASIC=9122
+-----------  -------  -------  -----  -----  -------------  ------  ------  -------  ------  ----------
+ Ethernet28  5,6,7,8     100G   9100    N/A  fortyGigE0/28  routed    down     down     N/A         N/A
+--- swss.rec delta
+2026-12-08.04:43:32.342221|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:43:32.342260|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:43:34.523271|ROUTE_TABLE:192.168.4.0/24|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:43:34.523402|ROUTE_TABLE:10.255.2.4|SET|protocol:bgp|nexthop:10.0.1.2,10.0.2.2,10.0.3.2,10.0.4.2|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:43:32.342369|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:43:34.523602|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.2.4/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x5000000000607||{"dest":"192.168.4.0/24","switch_id":"oid
+--- syslog delta (swss daemons)
+Dec  8 04:43:32.330266 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet28 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:10 master:0 type:tun flags:4098
+Dec  8 04:43:31.683269 leaf2 NOTICE #syncd: message repeated 3 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:43:32.331172 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet28, ifflags: 0x1002, ifindex: 10
+Dec  8 04:43:32.331812 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet28(ok:down) to state db
+Dec  8 04:43:32.331926 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:32.332093 leaf2 DEBUG #intfmgrd: :> execute: enter
+Dec  8 04:43:32.332344 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:32.332432 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:32.332484 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+Dec  8 04:43:32.332625 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+--- restore drift
+APPL mtu=9100 STATE mtu=9100 kernel=9100
+
+########## RESTORE
+=== MARK 04:43:38.121
+Usage: config interface ip remove [OPTIONS] <interface_name> <ip_addr>
+Try 'config interface ip remove -h' for help.
+
+Error: Unable to get summary from bgp []
+CONFIG after ip remove: VLAN_MEMBER|Vlan300|Ethernet24 VLAN_INTERFACE|Vlan300 VLAN|Vlan300 VLAN_INTERFACE|Vlan300|10.99.0.1/24 
+deleting leftover VLAN_INTERFACE|Vlan300
+1
+Usage: config vlan del [OPTIONS] <vid>
+Try 'config vlan del -h' for help.
+
+Error: Vlan300 can not be removed. First remove IP addresses assigned to this VLAN
+CONFIG: [VLAN|Vlan300 VLAN_INTERFACE|Vlan300|10.99.0.1/24 ] APPL: [INTF_TABLE:Vlan300:10.99.0.1/24 VLAN_TABLE:Vlan300 INTF_TABLE:Vlan300 ] STATE: [INTERFACE_TABLE|Vlan300 INTERFACE_TABLE|Vlan300|10.99.0.1/24 VLAN_TABLE|Vlan300 ]
+LOGGER|intfmgrd: LOGLEVEL	NOTICE LOGOUTPUT	SYSLOG 
+43: Vlan300@Bridge: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9100 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+port              vlan-id  
+Ethernet24       DOWN           6e:24:9b:4f:a5:5d <BROADCAST,MULTICAST> 
+--- swss.rec delta
+2026-12-08.04:43:43.928264|VLAN_MEMBER_TABLE:Vlan300:Ethernet24|DEL
+2026-12-08.04:43:43.938387|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:43:43.938423|ROUTE_TABLE:0.0.0.0/0|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:43:43.928359|r|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x27000000000614
+2026-12-08.04:43:43.929878|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000148|SAI_PORT_ATTR_PORT_VLAN_ID=1
+2026-12-08.04:43:43.930812|f|SAI_OBJECT_TYPE_FDB_FLUSH:oid:0x21000000000000|SAI_FDB_FLUSH_ATTR_BRIDGE_PORT_ID=oid:0x3a000000000613|SAI_FDB_FLUSH_ATTR_BV_ID=oid:0x26000000000611|SAI_FDB_FLUSH_ATTR_ENTRY_TYPE=SAI_FDB_FLUSH_ENTRY_TYPE_DYNAMIC
+2026-12-08.04:43:43.932214|F|SAI_STATUS_SUCCESS
+2026-12-08.04:43:43.933131|s|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a000000000613|SAI_BRIDGE_PORT_ATTR_ADMIN_STATE=false
+2026-12-08.04:43:43.935140|f|SAI_OBJECT_TYPE_FDB_FLUSH:oid:0x21000000000000|SAI_FDB_FLUSH_ATTR_BRIDGE_PORT_ID=oid:0x3a000000000613|SAI_FDB_FLUSH_ATTR_ENTRY_TYPE=SAI_FDB_FLUSH_ENTRY_TYPE_DYNAMIC
+2026-12-08.04:43:43.936619|F|SAI_STATUS_SUCCESS
+2026-12-08.04:43:43.937029|r|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a000000000613
+2026-12-08.04:43:43.938490|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+--- syslog delta (swss daemons)
+Dec  8 04:43:38.638754 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:38.638764 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:38.638768 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:39.058259 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:39.058275 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:39.639065 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:39.639075 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:39.639078 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:40.059096 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:40.059110 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:40.640227 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:40.640237 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:43:40.640241 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:41.059302 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:41.059327 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:41.548653 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:41.548666 leaf2 DEBUG #intfmgrd: :> execute: enter
+Dec  8 04:43:41.548677 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:41.548681 leaf2 DEBUG #intfmgrd: :> addToSync: enter
+Dec  8 04:43:41.548704 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+Dec  8 04:43:41.548707 leaf2 DEBUG #intfmgrd: :< addToSync: exit
+Dec  8 04:43:41.548712 leaf2 DEBUG #intfmgrd: :> doTask: enter
+Dec  8 04:43:41.548725 leaf2 DEBUG #intfmgrd: :> doIntfGeneralTask: enter
+Dec  8 04:43:41.559888 leaf2 DEBUG #intfmgrd: :- exec: /sbin/ip address show Vlan300 $(/sbin/ip link show Vlan300 | grep -o 'master [^\s]*') | grep inet | grep -v 'inet6 fe80:' | wc -l : 1#012 : Exited with rc=0
+Dec  8 04:43:41.560448 leaf2 DEBUG #intfmgrd: :< doIntfGeneralTask: exit
+Dec  8 04:43:41.560527 leaf2 DEBUG #intfmgrd: :< doTask: exit
+Dec  8 04:43:41.560534 leaf2 DEBUG #intfmgrd: :< execute: exit
+Dec  8 04:43:41.560538 leaf2 DEBUG #intfmgrd: :> select: enter
+Dec  8 04:43:41.641101 leaf2 DEBUG #intfmgrd: :< select: exit
+Dec  8 04:43:41.641113 leaf2 DEBUG #intfmgrd: :- settingThread: void swss::Logger::settingThread() select timeout
+=== SNAPSHOT AFTER 04:43:53
+cfgdb keys: 326
+cfgdb md5: 3afaa1ce5bab84ae8ff5387a4328da16
+appl PORT/VLAN*/LAG*/INTF: 34/4/0/14
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 3/2/2/0/0/7
+kernel: 2 vlan/pc netdevs; Ethernet0 mtu 9100; Ethernet24 mtu 9100 DOWN
+bgp:
+10.0.1.2        4      65100    695215    695216       38    0    0 00:03:04            7       12 N/A
+10.0.2.2        4      65100    695210    695214       38    0    0 01w1d01h            7       12 N/A
+10.0.3.2        4      65100    695211    695213       38    0    0 01w1d01h            7       12 N/A
+10.0.4.2        4      65100    695210    695213       38    0    0 01w1d01h            7       12 N/A

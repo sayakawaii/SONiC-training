@@ -1,0 +1,721 @@
+=== supervisord.conf
+[supervisord]
+logfile_maxbytes=1MB
+logfile_backups=2
+nodaemon=true
+
+[program:start.sh]
+command=/usr/bin/start.sh
+priority=1
+autostart=true
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:rsyslogd]
+command=/usr/sbin/rsyslogd -n
+priority=2
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:redis-server]
+command=/usr/bin/redis-server /etc/redis/redis.conf
+priority=3
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:redis-chassis]
+command=/bin/bash -c "{ [[ -s /var/lib/redis_chassis/dump.rdb ]] || rm -f /var/lib/redis_chassis/dump.rdb; } && mkdir -p /var/lib/redis_chassis && exec /usr/bin/redis-server /etc/redis/redis.conf --bind redis_chassis.server --port 6380 --protected-mode no --unixsocket /var/run/redis/redis_chassis.sock --pidfile /var/run/redis/redis_chassis.pid --dir /var/lib/redis_chassis"
+priority=3
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:syncd]
+command=/usr/bin/syncd_start.sh
+priority=4
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:gbsyncd]
+command=/usr/bin/syncd -s -p /usr/share/sonic/hwsku/pai.profile -x /usr/share/sonic/hwsku/context_config.json -g 1
+priority=4
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:gearsyncd]
+command=/usr/bin/gearsyncd -p /usr/share/sonic/hwsku/gearbox_config.json
+startsecs=0
+priority=5
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:portsyncd]
+command=/usr/bin/portsyncd
+priority=5
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:orchagent]
+command=/usr/bin/orchagent.sh
+priority=6
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:coppmgrd]
+command=/usr/bin/coppmgrd
+priority=7
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:neighsyncd]
+command=/usr/bin/neighsyncd
+priority=8
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:teamsyncd]
+command=/usr/bin/teamsyncd
+priority=9
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:vlanmgrd]
+command=/usr/bin/vlanmgrd
+priority=10
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:intfmgrd]
+command=/usr/bin/intfmgrd
+priority=11
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:portmgrd]
+command=/usr/bin/portmgrd
+priority=12
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:teammgrd]
+command=/usr/bin/teammgrd
+priority=12
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:mgmtd]
+command=/usr/lib/frr/mgmtd -A 127.0.0.1
+priority=13
+autostart=false
+autorestart=false
+stdout_logfile=syslog
+stderr_logfile=syslog
+
+[program:zebra]
+command=/usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+priority=13
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:bgpd]
+command=/usr/lib/frr/bgpd -A 127.0.0.1
+priority=14
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:staticd]
+command=/usr/lib/frr/staticd -A 127.0.0.1
+priority=14
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:fpmsyncd]
+command=/usr/bin/fpmsyncd
+priority=15
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:pathd]
+command=/usr/lib/frr/pathd -A 127.0.0.1
+priority=14
+autostart=false
+autorestart=false
+stdout_logfile=syslog
+stderr_logfile=syslog
+
+[program:arp_update]
+command=/usr/bin/arp_update
+priority=16
+autostart=false
+autorestart=unexpected
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:buffermgrd]
+command=/usr/bin/buffermgrd.sh
+priority=17
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:vrfmgrd]
+command=/usr/bin/vrfmgrd
+priority=18
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:restore_neighbors]
+command=/usr/bin/restore_neighbors.py
+priority=19
+autostart=false
+autorestart=false
+startsecs=0
+startretries=0
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:nbrmgrd]
+command=/usr/bin/nbrmgrd
+priority=20
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:vxlanmgrd]
+command=/usr/bin/vxlanmgrd
+priority=21
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:sflowmgrd]
+command=/usr/bin/sflowmgrd
+priority=22
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:natmgrd]
+command=/usr/bin/natmgrd
+priority=23
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:natsyncd]
+command=/usr/bin/natsyncd
+priority=24
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:fdbsyncd]
+command=/usr/bin/fdbsyncd
+priority=25
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:tunnelmgrd]
+command=/usr/bin/tunnelmgrd
+priority=26
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:fabricmgrd]
+command=/usr/bin/fabricmgrd
+priority=27
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+=== ls /usr/bin/start.sh
+-rwxr-xr-x 1 root root 6138 Nov 28 08:12 /usr/bin/start.sh
+=== keys by table prefix per db
+--- db 0
+     96 BUFFER_QUEUE_TABLE
+     34 PORT_TABLE
+     32 BUFFER_PG_TABLE
+     16 ROUTE_TABLE
+     12 INTF_TABLE
+      7 COPP_TABLE
+      6 NEIGH_TABLE
+      3 BUFFER_PROFILE_TABLE
+      3 BUFFER_POOL_TABLE
+      2 VLAN_MEMBER_TABLE
+      1 VLAN_TABLE
+      1 NEIGH_RESOLVE_TABLE
+--- db 1
+   1528 ASIC_STATE
+      1 VIDTORID
+      1 VIDCOUNTER
+      1 RIDTOVID
+      1 LANES
+      1 HIDDEN
+      1 COLDVIDS
+--- db 2
+     11 CRM
+      1 COUNTERS_QUEUE_TYPE_MAP
+      1 COUNTERS_QUEUE_PORT_MAP
+      1 COUNTERS_QUEUE_NAME_MAP
+      1 COUNTERS_QUEUE_INDEX_MAP
+      1 COUNTERS_PORT_SERDES_ID_TO_PORT_ID_MAP
+      1 COUNTERS_PORT_NAME_MAP
+      1 COUNTERS_LAG_NAME_MAP
+      1 COUNTERS_GLOBAL_NAT
+      1 COUNTERS_BUFFER_POOL_NAME_MAP
+--- db 4
+     96 BUFFER_QUEUE
+     92 LOGGER
+     32 PORT
+     32 BUFFER_PG
+     32 BREAKOUT_CFG
+      8 INTERFACE
+      8 FEATURE
+      3 BUFFER_PROFILE
+      3 BUFFER_POOL
+      2 VLAN_MEMBER
+      2 VLAN_INTERFACE
+      2 SCHEDULER
+      2 LOOPBACK_INTERFACE
+      1 WRED_PROFILE
+      1 VLAN
+      1 TC_TO_QUEUE_MAP
+      1 TC_TO_PRIORITY_GROUP_MAP
+      1 PORT_QOS_MAP
+      1 MAP_PFC_PRIORITY_TO_QUEUE
+      1 DSCP_TO_TC_MAP
+      1 DEVICE_METADATA
+      1 CONFIG_DB_INITIALIZED
+      1 CABLE_LENGTH
+--- db 5
+     24 FLEX_COUNTER_GROUP_TABLE
+--- db 6
+     32 PORT_TABLE
+     32 BUFFER_MAX_PARAM_TABLE
+     20 COPP_TRAP_TABLE
+     16 WARM_RESTART_TABLE
+     12 INTERFACE_TABLE
+      7 COPP_GROUP_TABLE
+      4 QUEUE_COUNTER_CAPABILITIES
+      4 PORT_COUNTER_CAPABILITIES
+      4 PBH_CAPABILITIES
+      4 DEBUG_COUNTER_CAPABILITIES
+      2 VLAN_MEMBER_TABLE
+      2 ROUTE_TABLE
+      2 FDB_TABLE
+      2 ACL_STAGE_CAPABILITY_TABLE
+      1 VLAN_TABLE
+      1 SWITCH_CAPABILITY
+      1 PORT_OPERR_TABLE
+      1 FLOW_COUNTER_CAPABILITY_TABLE
+      1 FIPS_MACSEC_POST_TABLE
+      1 COPP_TRAP_CAPABILITY_TABLE
+      1 ASIC_TEMPERATURE_INFO
+--- db 14
+     16 ROUTE_TABLE
+=== ASIC_DB object types
+    672 SAI_OBJECT_TYPE_QUEUE
+    416 SAI_OBJECT_TYPE_SCHEDULER_GROUP
+    256 SAI_OBJECT_TYPE_INGRESS_PRIORITY_GROUP
+     33 SAI_OBJECT_TYPE_PORT
+     32 SAI_OBJECT_TYPE_PORT_SERDES
+     25 SAI_OBJECT_TYPE_ROUTE_ENTRY
+     16 SAI_OBJECT_TYPE_HOSTIF_TRAP
+      7 SAI_OBJECT_TYPE_POLICER
+      7 SAI_OBJECT_TYPE_HOSTIF_TRAP_GROUP
+      7 SAI_OBJECT_TYPE_HOSTIF
+      6 SAI_OBJECT_TYPE_ROUTER_INTERFACE
+      6 SAI_OBJECT_TYPE_NEIGHBOR_ENTRY
+      5 SAI_OBJECT_TYPE_NEXT_HOP
+      4 SAI_OBJECT_TYPE_QOS_MAP
+      4 SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER
+      3 SAI_OBJECT_TYPE_BUFFER_PROFILE
+      3 SAI_OBJECT_TYPE_BUFFER_POOL
+      2 SAI_OBJECT_TYPE_VLAN_MEMBER
+      2 SAI_OBJECT_TYPE_VLAN
+      2 SAI_OBJECT_TYPE_SCHEDULER
+      2 SAI_OBJECT_TYPE_HOSTIF_TABLE_ENTRY
+      2 SAI_OBJECT_TYPE_HASH
+      2 SAI_OBJECT_TYPE_FDB_ENTRY
+      2 SAI_OBJECT_TYPE_BRIDGE_PORT
+      1 SAI_OBJECT_TYPE_WRED
+      1 SAI_OBJECT_TYPE_VIRTUAL_ROUTER
+      1 SAI_OBJECT_TYPE_TAM_TRANSPORT
+      1 SAI_OBJECT_TYPE_TAM_COLLECTOR
+      1 SAI_OBJECT_TYPE_TAM
+      1 SAI_OBJECT_TYPE_SWITCH
+      1 SAI_OBJECT_TYPE_STP
+      1 SAI_OBJECT_TYPE_NEXT_HOP_GROUP
+      1 SAI_OBJECT_TYPE_HOSTIF_USER_DEFINED_TRAP
+      1 SAI_OBJECT_TYPE_DTEL
+      1 SAI_OBJECT_TYPE_BRIDGE
+      1 SAI_OBJECT_TYPE_ACL_TABLE
+=== FEATURE table
+FEATURE|bgp state=enabled
+FEATURE|database state=enabled
+FEATURE|dhcp_relay state=enabled
+FEATURE|lldp state=enabled
+FEATURE|macsec state=enabled
+FEATURE|nat state=enabled
+FEATURE|swss state=enabled
+FEATURE|teamd state=enabled
+=== DEVICE_METADATA
+buffer_model
+traditional
+hwsku
+Force10-S6000
+mac
+9a:76:f1:b8:0e:7a
+switch_type
+switch
+=== CONFIG_DB PORT|Ethernet0
+alias
+fortyGigE0/0
+index
+0
+lanes
+25,26,27,28
+speed
+100000
+subport
+0
+admin_status
+up
+=== APPL_DB PORT_TABLE:Ethernet0
+alias
+fortyGigE0/0
+index
+0
+lanes
+25,26,27,28
+speed
+100000
+subport
+0
+oper_status
+up
+flap_count
+5
+mtu
+9100
+admin_status
+up
+last_up_time
+Tue Dec 08 03:26:57 2026
+last_down_time
+Tue Dec 08 03:26:49 2026
+=== STATE_DB PORT_TABLE|Ethernet0
+state
+ok
+netdev_oper_status
+up
+admin_status
+up
+mtu
+9100
+supported_speeds
+
+host_tx_ready
+false
+speed
+10000
+fec
+N/A
+=== COUNTERS_PORT_NAME_MAP Ethernet0
+oid:0x1000000000004
+=== ASIC port attrs
+NULL
+NULL
+SAI_PORT_ATTR_ADMIN_STATE
+true
+SAI_PORT_ATTR_AUTO_NEG_MODE
+true
+SAI_PORT_ATTR_MTU
+9122
+SAI_PORT_ATTR_SPEED
+100000
+=== INTERFACE keys
+INTERFACE|Ethernet0
+INTERFACE|Ethernet0|10.0.1.1/31
+INTERFACE|Ethernet12
+INTERFACE|Ethernet12|10.0.4.1/31
+INTERFACE|Ethernet4
+INTERFACE|Ethernet4|10.0.2.1/31
+INTERFACE|Ethernet8
+INTERFACE|Ethernet8|10.0.3.1/31
+=== BGP_NEIGHBOR keys
+
+=== config_db.json head
+total 52
+-rw-r--r-- 1 root root   225 Nov 28 08:12 asic_table.json
+-rw-r--r-- 1 root root 25644 Nov 30 03:32 config_db.json
+-rw-r--r-- 1 root root  3068 Nov 30 03:32 copp_cfg.json
+-rw-r--r-- 1 root root   693 Nov 30 03:32 init_cfg.json
+-rw-r--r-- 1 root root  1537 Nov 28 08:12 port_breakout_config_db.json
+-rw-r--r-- 1 root root   236 Nov 28 14:55 sonic_version.yml
+-rw-r--r-- 1 root root  1380 Nov 28 08:12 zero_profiles.json
+['BREAKOUT_CFG', 'BUFFER_PG', 'BUFFER_POOL', 'BUFFER_PROFILE', 'BUFFER_QUEUE', 'CABLE_LENGTH', 'DEVICE_METADATA', 'DSCP_TO_TC_MAP', 'FEATURE', 'MAP_PFC_PRIORITY_TO_QUEUE', 'PORT', 'PORT_QOS_MAP', 'QUEUE', 'SCHEDULER', 'TC_TO_PRIORITY_GROUP_MAP', 'TC_TO_QUEUE_MAP', 'WRED_PROFILE']
+{
+  "localhost": {
+    "mac": "9a:76:f1:b8:0e:7a",
+    "switch_type": "switch",
+    "buffer_model": "traditional",
+    "hwsku": "Force10-S6000"
+  }
+}
+{
+  "PORT": {
+    "Ethernet0": {
+      "alias": "fortyGigE0/0",
+      "lanes": "25,26,27,28",
+      "speed": "100000",
+      "index": "0",
+      "subport": "0"
+    }
+  }
+}
+{}
+=== LOGGER
+LOGLEVEL
+NOTICE
+LOGOUTPUT
+SYSLOG
+=== log dir
+/var/log:
+total 86112
+drwxr-xr-x 1 root  root     4096 Nov 30 03:32 .
+drwxr-xr-x 1 root  root     4096 Nov 28 14:58 ..
+-rw-r--r-- 1 root  root    14151 Nov 28 14:58 alternatives.log
+drwxr-xr-x 1 root  root     4096 Nov 28 14:58 apt
+-rw-rw---- 1 root  utmp        0 Nov  4 21:23 btmp
+-rw-r--r-- 1 root  root   292555 Nov 28 14:58 dpkg.log
+-rw-r--r-- 1 root  root        0 Nov  4 21:23 faillog
+drwxr-x--- 2 frr   frr      4096 Nov 28 14:58 frr
+-rw-rw-r-- 1 root  utmp        0 Nov  4 21:23 lastlog
+drwxr-s--- 2 redis adm      4096 Nov 28 08:35 redis
+drwxr-xr-x 3 root  root     4096 Nov 28 14:58 runit
+drwxr-xr-x 2 root  root     4096 Nov 30 03:32 sai_failure_dump
+drwxr-xr-x 1 root  root     4096 Nov 30 03:32 supervisor
+drwxr-xr-x 2 root  root     4096 Nov 30 03:32 swss
+-rw-r----- 1 root  root 87814890 Dec  8 04:33 syslog
+-rw-rw-r-- 1 root  utmp        0 Nov  4 21:23 wtmp
+
+/var/log/swss:
+total 5356
+drwxr-xr-x 2 root root    4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root    4096 Nov 30 03:32 ..
+-rw-r--r-- 1 root root 5423816 Dec  8 04:33 sairedis.rec
+-rw-r--r-- 1 root root   39986 Dec  8 03:28 swss.rec
+=== syslog tail sample
+Nov 30 03:32:21.568484 leaf1 INFO #supervisord 2026-11-30 03:32:21,551 INFO spawned: 'syncd' with pid 170
+Nov 30 03:32:22.580360 leaf1 INFO #supervisord 2026-11-30 03:32:22,578 INFO success: syncd entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+Nov 30 03:32:22.801687 leaf1 INFO #supervisord: start.sh syncd: started
+Nov 30 03:32:23.203420 leaf1 INFO #supervisord 2026-11-30 03:32:23,200 INFO spawned: 'portsyncd' with pid 176
+Nov 30 03:32:23.239142 leaf1 INFO #supervisord: portsyncd Listen to link messages...
+=== show version
+/bin/sh: 1: sudo: not found
+
+SONiC Software Version: SONiC.
+SONiC OS Version: 13
+Traceback (most recent call last):
+  File "/usr/local/bin/show", line 6, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1161, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1082, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1697, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 1443, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/click/core.py", line 788, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/show/main.py", line 1704, in version
+    click.echo("Distribution: Debian {}".format(version_info['debian_version']))
+                                                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'debian_version'
+=== show interfaces status
+/bin/sh: 1: sudo: not found
+  Interface            Lanes    Speed    MTU    FEC           Alias    Vlan    Oper    Admin    Type    Asym PFC
+-----------  ---------------  -------  -----  -----  --------------  ------  ------  -------  ------  ----------
+  Ethernet0      25,26,27,28      10G   9100    N/A    fortyGigE0/0  routed      up       up     N/A         N/A
+  Ethernet4      29,30,31,32      10G   9100    N/A    fortyGigE0/4  routed      up       up     N/A         N/A
+  Ethernet8      33,34,35,36      10G   9100    N/A    fortyGigE0/8  routed      up       up     N/A         N/A
+ Ethernet12      37,38,39,40      10G   9100    N/A   fortyGigE0/12  routed      up       up     N/A         N/A
+ Ethernet16      45,46,47,48      10G   9100    N/A   fortyGigE0/16   trunk      up       up     N/A         N/A
+ Ethernet20      41,42,43,44      10G   9100    N/A   fortyGigE0/20   trunk      up       up     N/A         N/A
+ Ethernet24          1,2,3,4     100G   9100    N/A   fortyGigE0/24  routed    down     down     N/A         N/A
+ Ethernet28          5,6,7,8     100G   9100    N/A   fortyGigE0/28  routed    down     down     N/A         N/A
+ Ethernet32      13,14,15,16     100G   9100    N/A   fortyGigE0/32  routed    down     down     N/A         N/A
+=== show ip bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.1, local AS number 65101 VRF default vrf-id 0
+BGP table version 26
+RIB entries 23, using 2944 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.0        4      65100    694679    694681       26    0    0 01:08:09            7       12 N/A
+10.0.2.0        4      65100    694682    694685       26    0    0 01w1d01h            7       12 N/A
+10.0.3.0        4      65100    694681    694684       26    0    0 01w1d01h            7       12 N/A
+10.0.4.0        4      65100    694681    694684       26    0    0 01w1d01h            7       12 N/A
+
+Total number of neighbors 4
+=== sonic-cfggen
+
+{
+    "Ethernet0": {
+        "admin_status": "up",
+        "alias": "fortyGigE0/0",
+        "index": "0",
+        "lanes": "25,26,27,28",
+        "speed": "100000",
+        "subport": "0"
+    },
+    "Ethernet100": {
+        "alias": "fortyGigE0/100",
+        "index": "25",
+=== redis-cli monitor-free sample: swss.rec tail
+2026-12-08.03:27:05.436302|NEIGH_TABLE:eth0:172.31.254.1|SET|neigh:9a:af:e4:ae:55:cb|family:IPv4
+2026-12-08.03:27:38.897759|CRM|Config|SET|polling_interval:10|ipv4_route_threshold_type:used|ipv4_route_high_threshold:20|ipv4_route_low_threshold:10
+2026-12-08.03:28:04.175382|CRM|Config|SET|polling_interval:10|ipv4_route_threshold_type:percentage|ipv4_route_high_threshold:85|ipv4_route_low_threshold:70
+2026-12-08.03:28:19.189089|CRM|Config|SET|polling_interval:300|ipv4_route_threshold_type:percentage|ipv4_route_high_threshold:85|ipv4_route_low_threshold:70
+2026-12-08.03:28:21.199425|CRM|Config|DEL
+=== sairedis.rec tail
+2026-12-08.04:33:19.231489|Q|object_type_get_availability|SAI_STATUS_SUCCESS|COUNT=1000
+2026-12-08.04:33:19.231515|q|object_type_get_availability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|
+2026-12-08.04:33:19.232891|Q|object_type_get_availability|SAI_STATUS_SUCCESS|COUNT=0
+2026-12-08.04:33:19.232926|q|object_type_get_availability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|
+2026-12-08.04:33:19.234418|Q|object_type_get_availability|SAI_STATUS_SUCCESS|COUNT=512
+=== which cmds
+/usr/local/bin/show
+/usr/local/bin/config
+/usr/local/bin/sonic-cfggen
+/usr/bin/sonic-db-cli
+/usr/bin/vtysh
+/usr/bin/swssloglevel
+/usr/bin/redis-cli
+=== sonic-db-cli
+Force10-S6000

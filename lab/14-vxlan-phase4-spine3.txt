@@ -1,0 +1,49 @@
+### spine3 phase4 ordering 04:41:49
+2
+-- after map only (no Vlan200):
+VXLAN_TUNNEL_MAP_TABLE:vtep:map_10100_Vlan100
+Device "vtep-200" does not exist.
+-- after config vlan add 200:
+VXLAN_TUNNEL_MAP_TABLE:vtep:map_10100_Vlan100
+VXLAN_TUNNEL_MAP_TABLE:vtep:map_10200_Vlan200
+vtep-200         UNKNOWN        62:e7:63:d3:52:8e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+2026-12-08.04:41:52.588419|VLAN_TABLE:Vlan200|SET|admin_status:up|mtu:9100|mac:62:e7:63:d3:52:8e|host_ifname:
+2026-12-08.04:41:53.220778|VXLAN_TUNNEL_MAP_TABLE:vtep:map_10200_Vlan200|SET|vlan:Vlan200|vni:10200
+### phase4 L3VNI 04:41:55
+rc=0
+NULL	NULL
+vni	10999
+VXLAN_VRF_TABLE:vtep:evpn_map_10999_Vrf-evpn
+vni	10999
+vrf	Vrf-evpn
+VRF_TABLE:Vrf-evpn
+NULL	NULL
+vni	10999
+2026-12-08.04:41:56.443118|VXLAN_TUNNEL_MAP_TABLE:vtep:map_10999_Vlan999|SET|vlan:Vlan999|vni:10999
+2026-12-08.04:41:56.863290|VRF_TABLE:Vrf-evpn|SET|NULL:NULL
+2026-12-08.04:41:57.259462|VXLAN_VRF_TABLE:vtep:evpn_map_10999_Vrf-evpn|SET|vni:10999|vrf:Vrf-evpn
+2026-12-08.04:41:57.265232|VRF_TABLE:Vrf-evpn|SET|NULL:NULL|vni:10999
+2026-12-08.04:41:56.443348|c|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005fb|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP_TYPE=SAI_TUNNEL_MAP_TYPE_VNI_TO_VLAN_ID|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP=oid:0x290000000005ee|SAI_TUNNEL_MAP_ENTRY_ATTR_VLAN_ID_VALUE=999|SAI_TUNNEL_MAP_ENTRY_ATTR_VNI_ID_KEY=10999
+2026-12-08.04:41:56.863680|c|SAI_OBJECT_TYPE_VIRTUAL_ROUTER:oid:0x30000000005fc|NULL=NULL
+2026-12-08.04:41:57.259660|r|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005fb
+2026-12-08.04:41:57.261632|c|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005fd|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP_TYPE=SAI_TUNNEL_MAP_TYPE_VIRTUAL_ROUTER_ID_TO_VNI|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP=oid:0x290000000005f1|SAI_TUNNEL_MAP_ENTRY_ATTR_VIRTUAL_ROUTER_ID_KEY=oid:0x30000000005fc|SAI_TUNNEL_MAP_ENTRY_ATTR_VNI_ID_V
+2026-12-08.04:41:57.263121|c|SAI_OBJECT_TYPE_TUNNEL_MAP_ENTRY:oid:0x3b0000000005fe|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP_TYPE=SAI_TUNNEL_MAP_TYPE_VNI_TO_VIRTUAL_ROUTER_ID|SAI_TUNNEL_MAP_ENTRY_ATTR_TUNNEL_MAP=oid:0x290000000005f0|SAI_TUNNEL_MAP_ENTRY_ATTR_VIRTUAL_ROUTER_ID_VALUE=oid:0x30000000005fc|SAI_TUNNEL_MAP_ENTRY_ATTR_VNI_ID
+VNI        Type VxLAN IF              # MACs   # ARPs   # Remote VTEPs  Tenant VRF                           
+10999      L2   vtep-999              0        0        0               default                              
+10200      L2   vtep-200              0        0        0               default                              
+10100      L2   vtep-100              1        0        1               default                              
+| VRF      |   VNI |
++==========+=======+
+| Vrf-evpn | 10999 |
++----------+-------+
+Total count : 1
+
+Dec  8 04:41:53.223484 spine3 NOTICE #orchagent: :- addOperation: Vxlan tunnel map entry 'map_10200_Vlan200' for tunnel 'vtep' was created
+Dec  8 04:41:56.445630 spine3 NOTICE #orchagent: :- addOperation: Vxlan tunnel map entry 'map_10999_Vlan999' for tunnel 'vtep' was created
+Dec  8 04:41:56.856094 spine3 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vrf-evpn, ifflags: 0x480, ifindex: 46
+Dec  8 04:41:56.860235 spine3 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vrf-evpn, ifflags: 0x104c1, ifindex: 46
+Dec  8 04:41:56.861430 spine3 NOTICE #vrfmgrd: :- doTask: Created vrf netdev Vrf-evpn
+Dec  8 04:41:56.865777 spine3 NOTICE #orchagent: :- addOperation: VRF 'Vrf-evpn' was added
+Dec  8 04:41:57.259562 spine3 NOTICE #orchagent: :- addOperation: VRF VNI mapping 'vtep:evpn_map_10999_Vrf-evpn' update vrf Vrf-evpn, vni 10999
+Dec  8 04:41:57.264495 spine3 NOTICE #orchagent: :- addOperation: Vxlan vrf map entry 'evpn_map_10999_Vrf-evpn' for tunnel 'vtep' was created
+Dec  8 04:41:57.265585 spine3 NOTICE #orchagent: :- addOperation: VRF 'Vrf-evpn' was updated

@@ -1,0 +1,68 @@
+=== last orchagent lines in syslog ===
+Dec  8 04:58:29.326268 spine1 DEBUG #orchagent: :- settingThread: void swss::Logger::settingThread() select timeout
+Dec  8 04:58:29.326272 spine1 DEBUG #orchagent: :> select: enter
+Dec  8 04:58:29.356115 spine1 DEBUG #orchagent: :< select: exit
+Dec  8 04:58:29.356820 spine1 DEBUG #orchagent: :- swssPrioNotify: Changing logger minPrio to NOTICE
+Dec  8 04:58:29.424385 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+=== lines between 04:57:59 and 04:58:30 mentioning orchagent ===
+362
+Dec  8 04:58:00.424443 spine1 ERR #orchagent: message repeated 22 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:58:00.424502 spine1 INFO #orchagent: :- set: setting attribute 0x10000004 status: SAI_STATUS_SUCCESS
+Dec  8 04:58:01.424359 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:58:01.510318 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:58:01.510344 spine1 INFO #orchagent: :- set: setting attribute 0x10000004 status: SAI_STATUS_SUCCESS
+=== total lines in that window ===
+362
+    311 spine1 DEBUG
+     34 spine1 ERR
+     17 spine1 INFO
+=== rsyslog filters ===
+45-frr.conf
+50-default.conf
+supervisor.conf
+$ModLoad imuxsock # provides support for local system logging
+$SystemLogRateLimitInterval 300
+$SystemLogRateLimitBurst 20000
+template (name="ForwardFormatInContainer" type="string" string="<%PRI%>%TIMESTAMP:::date-rfc3339% %HOSTNAME% #%syslogtag%%msg:::sp-if-no-1st-sp%%msg%")
+*.* action(type="omfwd" target="127.0.0.1" port="514" protocol="udp" Template="ForwardFormatInContainer")
+$template SONiCFileFormat,"%TIMESTAMP%.%timestamp:::date-subseconds% %HOSTNAME% %syslogseverity-text:::uppercase% #%syslogtag%%msg:::sp-if-no-1st-sp%%msg:::drop-last-lf%\n"
+$ActionFileDefaultTemplate SONiCFileFormat
+$FileOwner root
+$FileGroup adm
+$FileCreateMode 0640
+$DirCreateMode 0755
+$Umask 0022
+$WorkDirectory /var/spool/rsyslog
+$IncludeConfig /etc/rsyslog.d/*.conf
+$RepeatedMsgReduction on
+if  $programname == 'babeld' or
+    $programname == 'bgpd' or
+    $programname == 'bfdd' or
+    $programname == 'eigrpd' or
+    $programname == 'frr' or
+    $programname == 'isisd' or
+    $programname == 'fabricd' or
+    $programname == 'ldpd' or
+    $programname == 'mgmtd' or
+    $programname == 'nhrpd' or
+    $programname == 'ospf6d' or
+    $programname == 'ospfd' or
+    $programname == 'pimd' or
+    $programname == 'pim6d' or
+    $programname == 'pathd' or
+    $programname == 'pbrd' or
+    $programname == 'ripd' or
+    $programname == 'ripngd' or
+    $programname == 'vrrpd' or
+    $programname == 'watchfrr' or
+    $programname == 'zebra'
+    then stop
+auth,authpriv.*			/var/log/auth.log
+*.*;auth,authpriv.none		-/var/log/syslog
+kern.*				-/var/log/kern.log
+mail.*				-/var/log/mail.log
+mail.err			/var/log/mail.err
+news.crit			/var/log/news/news.crit
+news.err			/var/log/news/news.err
+news.notice			-/var/log/news/news.notice
+=== last orchagent DEBUG/INFO ever ===

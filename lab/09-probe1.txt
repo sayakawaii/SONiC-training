@@ -1,0 +1,297 @@
+=== date
+Tue Dec  8 04:35:27 UTC 2026
+=== hostname
+spine1
+=== FLEX_COUNTER_TABLE CONFIG_DB
+=== counterpoll show
+Type    Interval (in ms)    Status
+------  ------------------  --------
+=== FLEX_COUNTER_DB keys (db 5) group
+FLEX_COUNTER_GROUP_TABLE:ACL_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:BUFFER_POOL_WATERMARK_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_FLOW
+FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_SA
+FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_SA_ATTR
+FLEX_COUNTER_GROUP_TABLE:DEBUG_COUNTER
+FLEX_COUNTER_GROUP_TABLE:DEBUG_MONITOR_COUNTER
+FLEX_COUNTER_GROUP_TABLE:HOSTIF_TRAP_FLOW_COUNTER
+FLEX_COUNTER_GROUP_TABLE:PFC_WD
+FLEX_COUNTER_GROUP_TABLE:PG_DROP_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:PG_WATERMARK_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:PORT_BUFFER_DROP_STAT
+FLEX_COUNTER_GROUP_TABLE:PORT_PHY_ATTR
+FLEX_COUNTER_GROUP_TABLE:PORT_PHY_SERDES_ATTR
+FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:QUEUE_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:QUEUE_WATERMARK_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:RIF_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:ROUTE_FLOW_COUNTER
+FLEX_COUNTER_GROUP_TABLE:SRV6_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:SWITCH_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:TUNNEL_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:WRED_ECN_PORT_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:WRED_ECN_QUEUE_STAT_COUNTER
+-- FLEX_COUNTER_GROUP_TABLE:ACL_STAT_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:BUFFER_POOL_WATERMARK_STAT_COUNTER
+POLL_INTERVAL	60000
+BUFFER_POOL_PLUGIN_LIST	78f7658e05f9659b8ecaf00eb0214957a509e246
+-- FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_FLOW
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	enable
+-- FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_SA
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	enable
+-- FLEX_COUNTER_GROUP_TABLE:COUNTERS_MACSEC_SA_ATTR
+POLL_INTERVAL	1000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	enable
+-- FLEX_COUNTER_GROUP_TABLE:DEBUG_COUNTER
+POLL_INTERVAL	1000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	enable
+-- FLEX_COUNTER_GROUP_TABLE:DEBUG_MONITOR_COUNTER
+POLL_INTERVAL	60000
+STATS_MODE	STATS_MODE_READ
+PORT_PLUGIN_LIST	a231314a35f419bcb5f24da711a96fa578aac9c5
+-- FLEX_COUNTER_GROUP_TABLE:HOSTIF_TRAP_FLOW_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:PFC_WD
+FLEX_COUNTER_STATUS	enable
+POLL_INTERVAL	100
+QUEUE_PLUGIN_LIST	f7a41fc49322ff6ddb0955f4e3b0724c0123c735,81da146fb0bdfad1a834e5b4448fdb9de034fc5b
+STATS_MODE	STATS_MODE_READ
+-- FLEX_COUNTER_GROUP_TABLE:PG_DROP_STAT_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:PG_WATERMARK_STAT_COUNTER
+POLL_INTERVAL	60000
+STATS_MODE	STATS_MODE_READ_AND_CLEAR
+FLEX_COUNTER_STATUS	disable
+PG_PLUGIN_LIST	bcf34ae9158bb04b86095f829f890234e38613ff
+-- FLEX_COUNTER_GROUP_TABLE:PORT_BUFFER_DROP_STAT
+POLL_INTERVAL	60000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:PORT_PHY_ATTR
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:PORT_PHY_SERDES_ATTR
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER
+FLEX_COUNTER_STATUS	disable
+POLL_INTERVAL	1000
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+STATS_MODE	STATS_MODE_READ
+-- FLEX_COUNTER_GROUP_TABLE:QUEUE_STAT_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:QUEUE_WATERMARK_STAT_COUNTER
+POLL_INTERVAL	60000
+STATS_MODE	STATS_MODE_READ_AND_CLEAR
+FLEX_COUNTER_STATUS	disable
+QUEUE_PLUGIN_LIST	3a6159b8386c08e7285e34a85f4d2c68ad0f1168
+-- FLEX_COUNTER_GROUP_TABLE:RIF_STAT_COUNTER
+POLL_INTERVAL	1000
+STATS_MODE	STATS_MODE_READ
+RIF_PLUGIN_LIST	03380075809fb1143905cc18158a8bf46fa54920
+-- FLEX_COUNTER_GROUP_TABLE:ROUTE_FLOW_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:SRV6_STAT_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:SWITCH_STAT_COUNTER
+POLL_INTERVAL	60000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:TUNNEL_STAT_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+TUNNEL_PLUGIN_LIST	5f7d853dc44d586514ba71cc8439ef1dcf4eda53
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:WRED_ECN_PORT_STAT_COUNTER
+POLL_INTERVAL	1000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+-- FLEX_COUNTER_GROUP_TABLE:WRED_ECN_QUEUE_STAT_COUNTER
+POLL_INTERVAL	10000
+STATS_MODE	STATS_MODE_READ
+FLEX_COUNTER_STATUS	disable
+=== FLEX_COUNTER_DB key count by prefix
+     24 FLEX_COUNTER_GROUP_TABLE
+=== sample FLEX_COUNTER_TABLE PORT_STAT_COUNTER
+
+
+=== COUNTERS_DB key count by prefix
+      1 COUNTERS_BUFFER_POOL_NAME_MAP
+      1 COUNTERS_GLOBAL_NAT
+      1 COUNTERS_LAG_NAME_MAP
+      1 COUNTERS_PORT_NAME_MAP
+      1 COUNTERS_PORT_SERDES_ID_TO_PORT_ID_MAP
+      1 COUNTERS_QUEUE_INDEX_MAP
+      1 COUNTERS_QUEUE_NAME_MAP
+      1 COUNTERS_QUEUE_PORT_MAP
+      1 COUNTERS_QUEUE_TYPE_MAP
+     11 CRM
+=== COUNTERS_PORT_NAME_MAP
+Ethernet0	oid:0x1000000000003
+Ethernet100	oid:0x1000000000106
+Ethernet104	oid:0x10000000000fc
+Ethernet108	oid:0x10000000000fd
+Ethernet112	oid:0x10000000000ff
+Ethernet116	oid:0x10000000000fe
+Ethernet12	oid:0x1000000000002
+Ethernet120	oid:0x1000000000101
+Ethernet124	oid:0x1000000000100
+Ethernet16	oid:0x10000000000f3
+Ethernet20	oid:0x10000000000f2
+Ethernet24	oid:0x10000000000ec
+Ethernet28	oid:0x10000000000ed
+Ethernet32	oid:0x10000000000ef
+Ethernet36	oid:0x10000000000ee
+Ethernet4	oid:0x1000000000005
+Ethernet40	oid:0x10000000000f0
+Ethernet44	oid:0x10000000000f1
+Ethernet48	oid:0x10000000000f5
+Ethernet52	oid:0x10000000000f4
+Ethernet56	oid:0x10000000000f6
+Ethernet60	oid:0x10000000000f7
+Ethernet64	oid:0x10000000000f9
+Ethernet68	oid:0x10000000000f8
+Ethernet72	oid:0x10000000000fa
+Ethernet76	oid:0x10000000000fb
+Ethernet8	oid:0x1000000000004
+Ethernet80	oid:0x1000000000103
+Ethernet84	oid:0x1000000000102
+Ethernet88	oid:0x1000000000104
+Ethernet92	oid:0x1000000000105
+Ethernet96	oid:0x1000000000107
+=== other name maps
+COUNTERS_BUFFER_POOL_NAME_MAP
+COUNTERS_LAG_NAME_MAP
+COUNTERS_PORT_NAME_MAP
+COUNTERS_PORT_SERDES_ID_TO_PORT_ID_MAP
+COUNTERS_QUEUE_INDEX_MAP
+COUNTERS_QUEUE_NAME_MAP
+COUNTERS_QUEUE_PORT_MAP
+COUNTERS_QUEUE_TYPE_MAP
+-- COUNTERS_QUEUE_NAME_MAP hlen=32
+Ethernet0:7	oid:0x15000000000024
+Ethernet4:7	oid:0x1500000000004c
+Ethernet8:7	oid:0x15000000000038
+-- COUNTERS_PG_NAME_MAP hlen=0
+	
+-- COUNTERS_RIF_NAME_MAP hlen=0
+	
+-- COUNTERS_BUFFER_POOL_NAME_MAP hlen=3
+egress_lossless_pool	oid:0x180000000005bc
+egress_lossy_pool	oid:0x180000000005bd
+ingress_lossless_pool	oid:0x180000000005be
+-- COUNTERS_DEBUG_NAME_PORT_STAT_MAP hlen=0
+	
+-- COUNTERS_DEBUG_NAME_SWITCH_STAT_MAP hlen=0
+	
+=== Ethernet0 oid
+oid:0x1000000000003
+=== COUNTERS:oid:0x1000000000003
+	
+=== RATES:oid:0x1000000000003
+	
+=== RATES:oid:0x1000000000003:PORT
+	
+=== RATES keys sample
+
+=== PORT_PHY / other
+1
+=== show interfaces counters
+/bin/sh: 1: sudo: not found
+      IFACE    STATE    RX_OK    RX_BPS    RX_UTIL    RX_ERR    RX_DRP    RX_OVR    TX_OK    TX_BPS    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+-----------  -------  -------  --------  ---------  --------  --------  --------  -------  --------  ---------  --------  --------  --------
+  Ethernet0        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+  Ethernet4        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+  Ethernet8        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet12        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet16        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet20        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet24        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet28        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet32        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet36        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet40        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet44        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet48        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet52        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet56        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet60        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet64        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+=== portstat -a
+      IFACE    STATE    RX_OK    RX_BPS    RX_UTIL    RX_ERR    RX_DRP    RX_OVR    TX_OK    TX_BPS    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+-----------  -------  -------  --------  ---------  --------  --------  --------  -------  --------  ---------  --------  --------  --------
+  Ethernet0        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+  Ethernet4        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+  Ethernet8        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet12        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet16        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet20        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet24        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet28        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet32        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+ Ethernet36        X      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+=== lua scripts
+device
+hwsku
+platform
+scripts
+templates
+buffer_check_headroom_barefoot.lua
+buffer_check_headroom_mellanox.lua
+buffer_check_headroom_vs.lua
+buffer_headroom_barefoot.lua
+buffer_headroom_mellanox.lua
+buffer_headroom_vs.lua
+buffer_pool_barefoot.lua
+buffer_pool_mellanox.lua
+buffer_pool_vs.lua
+consumer_state_table_pops.lua
+consumer_table_pops.lua
+drop_monitor.lua
+eliminate_events.lua
+fdb_flush.lua
+fdb_flush.v2.lua
+lagids.lua
+nvda_port_trim_drop.lua
+pfc_detect_barefoot.lua
+pfc_detect_broadcom.lua
+pfc_detect_cisco-8000.lua
+pfc_detect_marvell-prestera.lua
+pfc_detect_marvell-teralynx.lua
+pfc_detect_mellanox.lua
+pfc_detect_nephos.lua
+pfc_detect_vs.lua
+pfc_restore.lua
+pfc_restore_cisco-8000.lua
+port_flr.lua
+port_rates.lua
+portcounter.lua
+producer_state_table_apply_view.lua
+rif_rates.lua
+table_dump.lua
+trap_rates.lua
+tunnel_rates.lua
+watermark_bufferpool.lua
+watermark_pg.lua
+watermark_queue.lua

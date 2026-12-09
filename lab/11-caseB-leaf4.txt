@@ -1,0 +1,346 @@
+=== CASE B pre
+L_SWSS=443 L_SAI=47530 L_SYS=652364
+04:48:44.487 orchagent=/0 portsyncd= neighsyncd= syncd= asic_keys=1536 asic_routes=25 appl_routes=16 est=4 oa=RUNNING
+=== config warm_restart enable swss
+rc=0
+STATE WARM_RESTART_ENABLE_TABLE|swss: enable true 
+=== 04:48:45.237 orchagent_restart_check -w 2000 -r 5
+RESTARTCHECK succeeded
+rc=0
+=== syslog around restart check
+Dec  8 04:48:45.248755 leaf4 NOTICE #orchagent_restart_check: :- main: Wait time for response from orchagent set to 2000 milliseconds
+Dec  8 04:48:45.248823 leaf4 NOTICE #orchagent_restart_check: :- main: Number of retries for the request to orchagent is set to 5
+Dec  8 04:48:45.250225 leaf4 INFO #orchagent_restart_check: :- subscribe: subscribed to RESTARTCHECKREPLY
+Dec  8 04:48:45.250312 leaf4 NOTICE #orchagent_restart_check: :- main: requested orchagent to do warm restart state check, retry count: 0
+Dec  8 04:48:45.251435 leaf4 NOTICE #orchagent: :- doTask: RESTARTCHECK notification for orchagent 
+Dec  8 04:48:45.251444 leaf4 NOTICE #orchagent: :- doTask: orchagent|NoFreeze:false|SkipPendingTaskCheck:false
+Dec  8 04:48:45.251502 leaf4 NOTICE #orchagent: :- warmRestartCheck: Restart check result: READY
+Dec  8 04:48:45.252454 leaf4 NOTICE #orchagent_restart_check: :- main: RESTARTCHECK success, orchagent is frozen and ready for warm restart
+Dec  8 04:48:45.260542 leaf4 WARNING #orchagent: :- start: Orchagent is frozen for warm restart!
+=== 04:48:45.298 pkill -9 orchagent portsyncd neighsyncd  (swss.sh stop on warm = docker kill)
+orchagent                        EXITED    Dec 08 04:48 AM
+portsyncd                        EXITED    Dec 08 04:48 AM
+neighsyncd                       EXITED    Dec 08 04:48 AM
+syncd                            RUNNING   pid 166, uptime 8 days, 1:16:31
+04:48:46.596 orchagent=/0 portsyncd= neighsyncd= syncd= asic_keys=1536 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+=== 04:48:46.949 start restore_neighbors portsyncd orchagent neighsyncd (start.sh order)
+restore_neighbors: started
+NEIGH_RESTORE_TABLE|Flags:  
+portsyncd: started
+orchagent: started
+neighsyncd: started
+04:48:52.964 orchagent=initialized/1 portsyncd= neighsyncd=restored syncd= asic_keys=2963 asic_routes=25 appl_routes=16 est=4 oa=RUNNING
+04:48:54.340 orchagent=restored/1 portsyncd= neighsyncd=restored syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:48:55.703 orchagent=restored/1 portsyncd= neighsyncd=restored syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:48:57.083 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:48:58.449 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:48:59.824 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:01.170 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:02.518 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:03.874 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:05.219 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:06.568 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:07.963 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:09.331 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:10.667 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:12.005 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:13.360 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:14.706 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:16.069 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:17.437 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:18.810 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:20.172 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:21.530 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:22.873 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:24.239 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:25.583 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:26.924 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:28.292 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:29.655 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:31.097 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:32.471 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:33.877 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:35.248 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:36.627 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:37.983 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+04:49:39.332 orchagent=restored/1 portsyncd= neighsyncd=reconciled syncd= asic_keys=3059 asic_routes=25 appl_routes=16 est=4 oa=EXITED
+=== supervisorctl status
+bgpd                             RUNNING   pid 11610, uptime 0:03:42
+buffermgrd                       RUNNING   pid 534, uptime 8 days, 1:16:46
+coppmgrd                         RUNNING   pid 206, uptime 8 days, 1:17:18
+fabricmgrd                       RUNNING   pid 562, uptime 8 days, 1:16:35
+fdbsyncd                         RUNNING   pid 263, uptime 8 days, 1:17:14
+fpmsyncd                         RUNNING   pid 347, uptime 8 days, 1:17:10
+intfmgrd                         RUNNING   pid 497, uptime 8 days, 1:17:00
+mgmtd                            RUNNING   pid 529, uptime 8 days, 1:16:52
+natmgrd                          RUNNING   pid 551, uptime 8 days, 1:16:39
+natsyncd                         RUNNING   pid 554, uptime 8 days, 1:16:38
+nbrmgrd                          RUNNING   pid 538, uptime 8 days, 1:16:44
+neighsyncd                       RUNNING   pid 12760, uptime 0:00:49
+portmgrd                         RUNNING   pid 366, uptime 8 days, 1:17:03
+portsyncd                        RUNNING   pid 12733, uptime 0:00:52
+redis-server                     RUNNING   pid 133, uptime 8 days, 1:17:30
+rsyslogd                         RUNNING   pid 128, uptime 8 days, 1:17:32
+sflowmgrd                        RUNNING   pid 548, uptime 8 days, 1:16:41
+staticd                          RUNNING   pid 531, uptime 8 days, 1:16:49
+syncd                            RUNNING   pid 166, uptime 8 days, 1:17:25
+teammgrd                         RUNNING   pid 350, uptime 8 days, 1:17:07
+teamsyncd                        RUNNING   pid 329, uptime 8 days, 1:17:12
+tunnelmgrd                       RUNNING   pid 557, uptime 8 days, 1:16:37
+vlanmgrd                         RUNNING   pid 503, uptime 8 days, 1:16:57
+vrfmgrd                          RUNNING   pid 353, uptime 8 days, 1:17:05
+vxlanmgrd                        RUNNING   pid 541, uptime 8 days, 1:16:43
+zebra                            RUNNING   pid 11599, uptime 0:03:46
+=== WARM_RESTART_TABLE
+WARM_RESTART_TABLE|bgp: restore_count 2 state reconciled 
+WARM_RESTART_TABLE|coppmgrd: restore_count 0 
+WARM_RESTART_TABLE|fdbsyncd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|intfmgrd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|natsyncd: restore_count 0 
+WARM_RESTART_TABLE|nbrmgrd: restore_count 0 
+WARM_RESTART_TABLE|neighsyncd: restore_count 1 state reconciled 
+WARM_RESTART_TABLE|orchagent: restore_count 1 state restored 
+WARM_RESTART_TABLE|portsyncd: restore_count 1 
+WARM_RESTART_TABLE|syncd: restore_count 0 
+WARM_RESTART_TABLE|teammgrd: restore_count 0 
+WARM_RESTART_TABLE|teamsyncd: restore_count 0 
+WARM_RESTART_TABLE|tunnelmgrd: restore_count 0 
+WARM_RESTART_TABLE|vlanmgrd: restore_count 0 
+WARM_RESTART_TABLE|vrfmgrd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|vxlanmgrd: restore_count 0 
+=== ASIC object types diff before/after
+no diff
+=== bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.4, local AS number 65104 VRF default vrf-id 0
+BGP table version 32
+RIB entries 23, using 2944 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.6        4      65100       234       235       32    0    0 00:02:57            7       12 N/A
+10.0.2.6        4      65100       234       235       32    0    0 00:02:57            7       12 N/A
+10.0.3.6        4      65100       234       235       32    0    0 00:02:57            7       12 N/A
+10.0.4.6        4      65100       234       235       32    0    0 00:02:57            7       12 N/A
+
+Total number of neighbors 4
+=== syslog orchagent/syncd warm lines
+Dec  8 04:48:45.250225 leaf4 INFO #orchagent_restart_check: :- subscribe: subscribed to RESTARTCHECKREPLY
+Dec  8 04:48:45.250312 leaf4 NOTICE #orchagent_restart_check: :- main: requested orchagent to do warm restart state check, retry count: 0
+Dec  8 04:48:45.251435 leaf4 NOTICE #orchagent: :- doTask: RESTARTCHECK notification for orchagent 
+Dec  8 04:48:45.251444 leaf4 NOTICE #orchagent: :- doTask: orchagent|NoFreeze:false|SkipPendingTaskCheck:false
+Dec  8 04:48:45.251502 leaf4 NOTICE #orchagent: :- warmRestartCheck: Restart check result: READY
+Dec  8 04:48:45.252454 leaf4 NOTICE #orchagent_restart_check: :- main: RESTARTCHECK success, orchagent is frozen and ready for warm restart
+Dec  8 04:48:45.260542 leaf4 WARNING #orchagent: :- start: Orchagent is frozen for warm restart!
+Dec  8 04:48:48.492468 leaf4 NOTICE #portsyncd: :- checkWarmStart: portsyncd doing warm start, restore count 1
+Dec  8 04:48:51.194118 leaf4 NOTICE #orchagent: :- checkWarmStart: orchagent doing warm start, restore count 1
+Dec  8 04:48:51.211735 leaf4 NOTICE #orchagent: :- notifySyncd: sending syncd: INIT_VIEW
+Dec  8 04:48:51.213688 leaf4 WARNING #syncd: :- processNotifySyncd: syncd switched to INIT VIEW mode, all op will be saved to TEMP view
+Dec  8 04:48:51.214728 leaf4 NOTICE #orchagent: :- sai_redis_notify_syncd: switched ASIC to INIT VIEW
+Dec  8 04:48:51.214799 leaf4 NOTICE #orchagent: :- sai_redis_notify_syncd: clearing current local state since init view is called on initialized switch
+Dec  8 04:48:51.214832 leaf4 NOTICE #orchagent: :- initSaiRedis: Notify syncd INIT_VIEW
+Dec  8 04:48:51.822719 leaf4 NOTICE #orchagent: :- setWarmStartState: orchagent warm start state changed to initialized
+Dec  8 04:48:51.822757 leaf4 NOTICE #orchagent: :- bake: Add warm input: ASIC_SENSORS, 0
+Dec  8 04:48:51.822778 leaf4 NOTICE #orchagent: :- bake: Add warm input: SUPPRESS_ASIC_SDK_HEALTH_EVENT, 0
+Dec  8 04:48:51.822797 leaf4 NOTICE #orchagent: :- bake: Add warm input: SWITCH_HASH, 0
+Dec  8 04:48:51.823456 leaf4 NOTICE #orchagent: :- bake: Add warm input: SWITCH_TABLE, 0
+Dec  8 04:48:51.823465 leaf4 NOTICE #orchagent: :- bake: Add warm input: SWITCH_TRIMMING, 0
+Dec  8 04:48:51.823470 leaf4 NOTICE #orchagent: :- bake: Add warm input: CRM, 0
+Dec  8 04:48:51.823705 leaf4 NOTICE #orchagent: :- bake: foundPortConfigDone = 1
+Dec  8 04:48:51.824019 leaf4 NOTICE #orchagent: :- bake: foundPortInitDone = 1
+Dec  8 04:48:51.824322 leaf4 NOTICE #orchagent: :- bake: m_portTable->getKeys 34
+Dec  8 04:48:51.824332 leaf4 NOTICE #orchagent: :- bake: portCount = 32, m_portCount = 32
+Dec  8 04:48:51.842333 leaf4 NOTICE #orchagent: :- bake: Add warm input: BUFFER_PG_TABLE, 32
+Dec  8 04:48:51.843626 leaf4 NOTICE #orchagent: :- bake: Add warm input: BUFFER_POOL_TABLE, 3
+Dec  8 04:48:51.844081 leaf4 NOTICE #orchagent: :- bake: Add warm input: BUFFER_PORT_EGRESS_PROFILE_LIST_TABLE, 0
+Dec  8 04:48:51.844592 leaf4 NOTICE #orchagent: :- bake: Add warm input: BUFFER_PORT_INGRESS_PROFILE_LIST_TABLE, 0
+Dec  8 04:48:51.845764 leaf4 NOTICE #orchagent: :- bake: Add warm input: BUFFER_PROFILE_TABLE, 3
+Dec  8 04:48:51.865818 leaf4 NOTICE #orchagent: :- bake: Add warm input: BUFFER_QUEUE_TABLE, 96
+Dec  8 04:48:51.865831 leaf4 NOTICE #orchagent: :- bake: Add warm input: FLOW_COUNTER_ROUTE_PATTERN, 0
+Dec  8 04:48:51.868936 leaf4 NOTICE #orchagent: :- bake: Add warm input: INTF_TABLE, 12
+Dec  8 04:48:51.871115 leaf4 NOTICE #orchagent: :- bake: Add warm input: NEIGH_TABLE, 7
+Dec  8 04:48:51.872060 leaf4 NOTICE #orchagent: :- bake: Add warm input: FC_TO_NHG_INDEX_MAP_TABLE, 0
+Dec  8 04:48:51.872642 leaf4 NOTICE #orchagent: :- bake: Add warm input: NEXTHOP_GROUP_TABLE, 0
+Dec  8 04:48:51.873230 leaf4 NOTICE #orchagent: :- bake: Add warm input: CLASS_BASED_NEXT_HOP_GROUP_TABLE, 0
+Dec  8 04:48:51.873531 leaf4 NOTICE #orchagent: :- bake: Warm reboot: recovering entry 0 from state
+Dec  8 04:48:51.873541 leaf4 NOTICE #orchagent: :- bake: Add warm input: FG_NHG, 0
+Dec  8 04:48:51.873545 leaf4 NOTICE #orchagent: :- bake: Add warm input: FG_NHG_MEMBER, 0
+Dec  8 04:48:51.873550 leaf4 NOTICE #orchagent: :- bake: Add warm input: FG_NHG_PREFIX, 0
+Dec  8 04:48:51.874364 leaf4 NOTICE #orchagent: :- bake: Add warm input: LABEL_ROUTE_TABLE, 0
+Dec  8 04:48:51.878653 leaf4 NOTICE #orchagent: :- bake: Add warm input: ROUTE_TABLE, 16
+Dec  8 04:48:51.880761 leaf4 NOTICE #orchagent: :- bake: Add warm input: COPP_TABLE, 7
+Dec  8 04:48:51.882762 leaf4 NOTICE #orchagent: :- bake: Add warm input: DOT1P_TO_TC_MAP, 0
+Dec  8 04:48:51.882770 leaf4 NOTICE #orchagent: :- bake: Add warm input: DSCP_TO_FC_MAP, 0
+Dec  8 04:48:51.882823 leaf4 NOTICE #orchagent: :- bake: Add warm input: DSCP_TO_TC_MAP, 1
+Dec  8 04:48:51.882828 leaf4 NOTICE #orchagent: :- bake: Add warm input: EXP_TO_FC_MAP, 0
+Dec  8 04:48:51.882857 leaf4 NOTICE #orchagent: :- bake: Add warm input: MAP_PFC_PRIORITY_TO_QUEUE, 1
+Dec  8 04:48:51.882861 leaf4 NOTICE #orchagent: :- bake: Add warm input: MPLS_TC_TO_TC_MAP, 0
+Dec  8 04:48:51.882864 leaf4 NOTICE #orchagent: :- bake: Add warm input: PFC_PRIORITY_TO_PRIORITY_GROUP_MAP, 0
+Dec  8 04:48:51.882880 leaf4 NOTICE #orchagent: :- bake: Add warm input: PORT_QOS_MAP, 1
+Dec  8 04:48:51.882885 leaf4 NOTICE #orchagent: :- bake: Add warm input: QUEUE, 0
+Dec  8 04:48:51.882908 leaf4 NOTICE #orchagent: :- bake: Add warm input: SCHEDULER, 2
+Dec  8 04:48:51.882913 leaf4 NOTICE #orchagent: :- bake: Add warm input: TC_TO_DOT1P_MAP, 0
+Dec  8 04:48:51.883132 leaf4 NOTICE #orchagent: :- bake: Add warm input: TC_TO_DSCP_MAP, 0
+Dec  8 04:48:51.883186 leaf4 NOTICE #orchagent: :- bake: Add warm input: TC_TO_PRIORITY_GROUP_MAP, 1
+Dec  8 04:48:51.883207 leaf4 NOTICE #orchagent: :- bake: Add warm input: TC_TO_QUEUE_MAP, 1
+Dec  8 04:48:51.883226 leaf4 NOTICE #orchagent: :- bake: Add warm input: WRED_PROFILE, 1
+Dec  8 04:48:51.883231 leaf4 NOTICE #orchagent: :- bake: Add warm input: FLEX_COUNTER_TABLE, 0
+Dec  8 04:48:51.883236 leaf4 NOTICE #orchagent: :- bake: Add warm input: WATERMARK_TABLE, 0
+Dec  8 04:48:51.883240 leaf4 NOTICE #orchagent: :- bake: Add warm input: POLICER, 0
+Dec  8 04:48:51.883244 leaf4 NOTICE #orchagent: :- bake: Add warm input: PORT_STORM_CONTROL, 0
+Dec  8 04:48:51.883248 leaf4 NOTICE #orchagent: :- bake: Add warm input: SUBNET_DECAP, 0
+Dec  8 04:48:51.884069 leaf4 NOTICE #orchagent: :- bake: Add warm input: TUNNEL_DECAP_TABLE, 0
+Dec  8 04:48:51.884558 leaf4 NOTICE #orchagent: :- bake: Add warm input: TUNNEL_DECAP_TERM_TABLE, 0
+Dec  8 04:48:51.885320 leaf4 NOTICE #orchagent: :- bake: Add warm input: SFLOW_SAMPLE_RATE_TABLE, 0
+Dec  8 04:48:51.885854 leaf4 NOTICE #orchagent: :- bake: Add warm input: SFLOW_SESSION_TABLE, 0
+Dec  8 04:48:51.887168 leaf4 NOTICE #orchagent: :- bake: Add warm input: SFLOW_TABLE, 0
+Dec  8 04:48:51.887226 leaf4 NOTICE #orchagent: :- bake: Add warm input: DEBUG_COUNTER, 0
+Dec  8 04:48:51.887232 leaf4 NOTICE #orchagent: :- bake: Add warm input: DEBUG_COUNTER_DROP_REASON, 0
+Dec  8 04:48:51.887236 leaf4 NOTICE #orchagent: :- bake: Add warm input: DEBUG_DROP_MONITOR, 0
+Dec  8 04:48:51.887614 leaf4 NOTICE #orchagent: :- bake: Add warm input: MACSEC_EGRESS_SA_TABLE, 0
+Dec  8 04:48:51.888053 leaf4 NOTICE #orchagent: :- bake: Add warm input: MACSEC_EGRESS_SC_TABLE, 0
+Dec  8 04:48:51.888378 leaf4 NOTICE #orchagent: :- bake: Add warm input: MACSEC_INGRESS_SA_TABLE, 0
+Dec  8 04:48:51.888711 leaf4 NOTICE #orchagent: :- bake: Add warm input: MACSEC_INGRESS_SC_TABLE, 0
+Dec  8 04:48:51.889141 leaf4 NOTICE #orchagent: :- bake: Add warm input: MACSEC_PORT_TABLE, 0
+Dec  8 04:48:51.889199 leaf4 NOTICE #orchagent: :- bake: Add warm input: BGP_DEVICE_GLOBAL, 0
+Dec  8 04:48:51.889415 leaf4 NOTICE #orchagent: :- bake: Add warm input: BFD_SESSION_TABLE, 0
+Dec  8 04:48:51.889664 leaf4 NOTICE #orchagent: :- bake: Add warm input: ICMP_ECHO_SESSION_TABLE, 0
+Dec  8 04:48:51.890057 leaf4 NOTICE #orchagent: :- bake: Add warm input: PIC_CONTEXT_TABLE, 0
+Dec  8 04:48:51.890114 leaf4 NOTICE #orchagent: :- bake: Add warm input: SRV6_MY_SIDS, 0
+Dec  8 04:48:51.890299 leaf4 NOTICE #orchagent: :- bake: Add warm input: SRV6_MY_SID_TABLE, 0
+Dec  8 04:48:51.890577 leaf4 NOTICE #orchagent: :- bake: Add warm input: SRV6_SID_LIST_TABLE, 0
+Dec  8 04:48:51.890635 leaf4 NOTICE #orchagent: :- bake: Add warm input: MUX_CABLE, 0
+Dec  8 04:48:51.890640 leaf4 NOTICE #orchagent: :- bake: Add warm input: PEER_SWITCH, 0
+Dec  8 04:48:51.890819 leaf4 NOTICE #orchagent: :- bake: Add warm input: MUX_CABLE_TABLE, 0
+Dec  8 04:48:51.890876 leaf4 NOTICE #orchagent: :- bake: Add warm input: VNET_MONITOR_TABLE, 0
+Dec  8 04:48:51.890881 leaf4 NOTICE #orchagent: :- bake: Add warm input: BFD_SESSION_TABLE, 0
+Dec  8 04:48:51.891183 leaf4 NOTICE #orchagent: :- bake: Add warm input: STP_FASTAGEING_FLUSH_TABLE, 0
+Dec  8 04:48:51.891408 leaf4 NOTICE #orchagent: :- bake: Add warm input: STP_INST_PORT_FLUSH_TABLE, 0
+Dec  8 04:48:51.891678 leaf4 NOTICE #orchagent: :- bake: Add warm input: STP_PORT_STATE_TABLE, 0
+Dec  8 04:48:51.891839 leaf4 NOTICE #orchagent: :- bake: Add warm input: STP_VLAN_INSTANCE_TABLE, 0
+Dec  8 04:48:51.891897 leaf4 NOTICE #orchagent: :- bake: Add warm input: DTEL, 0
+Dec  8 04:48:51.892018 leaf4 NOTICE #orchagent: :- bake: Add warm input: DTEL_EVENT, 0
+Dec  8 04:48:51.892024 leaf4 NOTICE #orchagent: :- bake: Add warm input: DTEL_INT_SESSION, 0
+Dec  8 04:48:51.892029 leaf4 NOTICE #orchagent: :- bake: Add warm input: DTEL_QUEUE_REPORT, 0
+Dec  8 04:48:51.892032 leaf4 NOTICE #orchagent: :- bake: Add warm input: DTEL_REPORT_SESSION, 0
+Dec  8 04:48:51.892252 leaf4 NOTICE #orchagent: :- bake: Add warm input: FDB_TABLE, 0
+Dec  8 04:48:51.892539 leaf4 NOTICE #orchagent: :- bake: Add warm input: MCLAG_FDB_TABLE, 0
+Dec  8 04:48:51.892787 leaf4 NOTICE #orchagent: :- bake: Add warm input: VXLAN_FDB_TABLE, 0
+Dec  8 04:48:51.893189 leaf4 NOTICE #orchagent: :- bake: Add warm input FDB State: FDB_TABLE, 2
+Dec  8 04:48:51.893282 leaf4 NOTICE #orchagent: :- bake: Add warm input: MIRROR_SESSION, 0
+Dec  8 04:48:51.893339 leaf4 NOTICE #orchagent: :- bake: Add warm input: ACL_RULE, 0
+Dec  8 04:48:51.893618 leaf4 NOTICE #orchagent: :- bake: Add warm input: ACL_RULE_TABLE, 0
+Dec  8 04:48:51.893682 leaf4 NOTICE #orchagent: :- bake: Add warm input: ACL_TABLE, 0
+Dec  8 04:48:51.893859 leaf4 NOTICE #orchagent: :- bake: Add warm input: ACL_TABLE_TABLE, 0
+Dec  8 04:48:51.894008 leaf4 NOTICE #orchagent: :- bake: Add warm input: ACL_TABLE_TYPE, 0
+Dec  8 04:48:51.894219 leaf4 NOTICE #orchagent: :- bake: Add warm input: ACL_TABLE_TYPE_TABLE, 0
+Dec  8 04:48:51.894284 leaf4 NOTICE #orchagent: :- bake: Add warm input: PBH_HASH, 0
+Dec  8 04:48:51.894289 leaf4 NOTICE #orchagent: :- bake: Add warm input: PBH_HASH_FIELD, 0
+Dec  8 04:48:51.894292 leaf4 NOTICE #orchagent: :- bake: Add warm input: PBH_RULE, 0
+Dec  8 04:48:51.894296 leaf4 NOTICE #orchagent: :- bake: Add warm input: PBH_TABLE, 0
+Dec  8 04:48:51.894301 leaf4 NOTICE #orchagent: :- bake: Add warm input: PASS_THROUGH_ROUTE_TABLE, 0
+Dec  8 04:48:51.894534 leaf4 NOTICE #orchagent: :- bake: Add warm input: VRF_TABLE, 0
+Dec  8 04:48:51.894768 leaf4 NOTICE #orchagent: :- bake: Add warm input: VXLAN_TUNNEL_TABLE, 0
+Dec  8 04:48:51.895161 leaf4 NOTICE #orchagent: :- bake: Add warm input: VXLAN_EVPN_NVO_TABLE, 0
+Dec  8 04:48:51.895404 leaf4 NOTICE #orchagent: :- bake: Add warm input: VXLAN_TUNNEL_MAP_TABLE, 0
+Dec  8 04:48:51.895688 leaf4 NOTICE #orchagent: :- bake: Add warm input: VXLAN_REMOTE_VNI_TABLE, 0
+Dec  8 04:48:51.896007 leaf4 NOTICE #orchagent: :- bake: Add warm input: VXLAN_VRF_TABLE, 0
+=== Add warm input count
+124
+=== syslog ERR lines
+Dec  8 04:48:45.251194 leaf4 ERR #orchagent: message repeated 100 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:48:51.631487 leaf4 ERR #orchagent: :- initBufferConstants: Failed to get Maximum memory size, rv:-15
+Dec  8 04:48:53.476588 leaf4 ERR #syncd: :- ifup: ioctl SIOCGIFFLAGS on socket 187 vEthernet24 failed, err -1
+Dec  8 04:48:53.476652 leaf4 ERR #syncd: :- vs_create_hostif_tap_interface: ifup failed on vEthernet24
+Dec  8 04:48:53.476659 leaf4 ERR #syncd: :- create: create status: SAI_STATUS_FAILURE
+Dec  8 04:48:53.476719 leaf4 ERR #syncd: :- asic_handle_generic: failed to create SAI_OBJECT_TYPE_HOSTIF SAI_STATUS_FAILURE
+Dec  8 04:48:53.476724 leaf4 ERR #syncd: :- asic_process_event: field: SAI_HOSTIF_ATTR_NAME, value: Ethernet24
+Dec  8 04:48:53.476728 leaf4 ERR #syncd: :- asic_process_event: field: SAI_HOSTIF_ATTR_OBJ_ID, value: oid:0x1000000000148
+Dec  8 04:48:53.476730 leaf4 ERR #syncd: :- asic_process_event: field: SAI_HOSTIF_ATTR_OPER_STATUS, value: false
+Dec  8 04:48:53.476733 leaf4 ERR #syncd: :- asic_process_event: field: SAI_HOSTIF_ATTR_QUEUE, value: 7
+Dec  8 04:48:53.476744 leaf4 ERR #syncd: :- asic_process_event: field: SAI_HOSTIF_ATTR_TYPE, value: SAI_HOSTIF_TYPE_NETDEV
+Dec  8 04:48:53.476747 leaf4 ERR #syncd: :- asic_process_event: failed to execute api: create, key: SAI_OBJECT_TYPE_HOSTIF:oid:0xd00000000061b, status: SAI_STATUS_FAILURE
+Dec  8 04:48:53.479710 leaf4 ERR #syncd: :- executeOperationsOnAsic: Error while executing asic operations, ASIC is in inconsistent state: :- asic_process_event: failed to execute api: create, key: SAI_OBJECT_TYPE_HOSTIF:oid:0xd00000000061b, status: SAI_STATUS_FAILURE
+Dec  8 04:48:53.482367 leaf4 ERR #syncd: :- run: Runtime error: :- asic_process_event: failed to execute api: create, key: SAI_OBJECT_TYPE_HOSTIF:oid:0xd00000000061b, status: SAI_STATUS_FAILURE - entering shutdown-wait mode
+Dec  8 04:48:53.482793 leaf4 ERR #orchagent: :- syncd_apply_view: Failed to notify syncd APPLY_VIEW -1
+Dec  8 04:48:53.482815 leaf4 ERR #orchagent: :- handleSaiFailure: Encountered failure in set operation, SAI API: SAI_API_SWITCH, status: SAI_STATUS_FAILURE
+Dec  8 04:48:53.484191 leaf4 ERR #syncd: :- processEventInShutdownWaitMode: Syncd is waiting for shutdown, cannot process SYNCD_INVOKE_DUMP: Sending FAILURE response.
+Dec  8 04:48:53.484732 leaf4 ERR #orchagent: :- on_switch_shutdown_request: Syncd stopped
+=== sairedis.rec size now
+48858 /var/log/swss/sairedis.rec
+total 5668
+drwxr-xr-x 2 root root    4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root    4096 Nov 30 03:32 ..
+-rw-r--r-- 1 root root 5710065 Dec  8 04:48 sairedis.rec
+-rw-r--r-- 1 root root   69295 Dec  8 04:48 swss.rec
+=== new sairedis.rec ops
+      1 #
+      3 A
+    256 B
+      2 C
+    445 G
+     87 Q
+      2 S
+      3 a
+    121 c
+    189 g
+      1 n
+     28 p
+     87 q
+      2 r
+    101 s
+=== new sairedis.rec notify/a lines
+2026-12-08.04:48:51.211618|#|recording on: /var/log/swss/sairedis.rec
+2026-12-08.04:48:51.211738|a|INIT_VIEW
+2026-12-08.04:48:53.380186|a|APPLY_VIEW
+2026-12-08.04:48:53.482924|a|SYNCD_INVOKE_DUMP
+=== new sairedis.rec first 30 non-get lines
+2026-12-08.04:48:45.252522|s|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_FDB_AGING_TIME=0
+2026-12-08.04:48:45.257536|s|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a0000000005ee|SAI_BRIDGE_PORT_ATTR_FDB_LEARNING_MODE=SAI_BRIDGE_PORT_FDB_LEARNING_MODE_DISABLE
+2026-12-08.04:48:45.259098|s|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a0000000005f0|SAI_BRIDGE_PORT_ATTR_FDB_LEARNING_MODE=SAI_BRIDGE_PORT_FDB_LEARNING_MODE_DISABLE
+2026-12-08.04:48:51.211618|#|recording on: /var/log/swss/sairedis.rec
+2026-12-08.04:48:51.211738|a|INIT_VIEW
+2026-12-08.04:48:51.214703|A|SAI_STATUS_SUCCESS
+2026-12-08.04:48:51.218177|c|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_INIT_SWITCH=true|SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY=0x6045211d9580|SAI_SWITCH_ATTR_SWITCH_SHUTDOWN_REQUEST_NOTIFY=0x6045211d9480|SAI_SWITCH_ATTR_SRC_MAC_ADDRESS=FE:FE:76:24:6C:9E
+2026-12-08.04:48:51.224691|c|SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x6000000000610|SAI_ROUTER_INTERFACE_ATTR_VIRTUAL_ROUTER_ID=oid:0x3000000000008|SAI_ROUTER_INTERFACE_ATTR_TYPE=SAI_ROUTER_INTERFACE_TYPE_LOOPBACK|SAI_ROUTER_INTERFACE_ATTR_MTU=9100
+2026-12-08.04:48:51.240482|p|SWITCH_STAT_COUNTER|POLL_INTERVAL=60000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=disable
+2026-12-08.04:48:51.243039|q|attribute_enum_values_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_HASH_ATTR_NATIVE_HASH_FIELD_LIST=0
+2026-12-08.04:48:51.244537|Q|attribute_enum_values_capability|SAI_STATUS_BUFFER_OVERFLOW|SAI_HASH_ATTR_NATIVE_HASH_FIELD_LIST=19
+2026-12-08.04:48:51.244563|q|attribute_enum_values_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_HASH_ATTR_NATIVE_HASH_FIELD_LIST=19
+2026-12-08.04:48:51.246079|Q|attribute_enum_values_capability|SAI_STATUS_SUCCESS|SAI_HASH_ATTR_NATIVE_HASH_FIELD_LIST=19:SAI_NATIVE_HASH_FIELD_IN_PORT,SAI_NATIVE_HASH_FIELD_DST_MAC,SAI_NATIVE_HASH_FIELD_SRC_MAC,SAI_NATIVE_HASH_FIELD_ETHERTYPE,SAI_NATIVE_HASH_FIELD_VLAN_ID,SAI_NATIVE_HASH_FIELD_IP_PROTOCOL,SAI_NATIVE_HASH_FIELD_DST_IP,SAI_NATIVE_HASH_FIELD_SRC_IP,SAI_NATIVE_HASH_FIELD_L4_DST_PORT,SAI_NATIVE_HASH_FIELD_L4_SRC_PORT,SAI_NATIVE_HASH_FIELD_INNER_DST_MAC,SAI_NATIVE_HASH_FIELD_INNER_SRC_MAC,SAI_NATIVE_HASH_FIELD_INNER_ETHERTYPE,SAI_NATIVE_HASH_FIELD_INNER_IP_PROTOCOL,SAI_NATIVE_HASH_FIELD_INNER_DST_IP,SAI_NATIVE_HASH_FIELD_INNER_SRC_IP,SAI_NATIVE_HASH_FIELD_INNER_L4_DST_PORT,SAI_NATIVE_HASH_FIELD_INNER_L4_SRC_PORT,SAI_NATIVE_HASH_FIELD_IPV6_FLOW_LABEL
+2026-12-08.04:48:51.246125|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_HASH|ATTR_ID=SAI_HASH_ATTR_NATIVE_HASH_FIELD_LIST
+2026-12-08.04:48:51.247548|Q|attribute_capability|SAI_STATUS_SUCCESS|OBJECT_TYPE=SAI_OBJECT_TYPE_HASH|ATTR_ID=SAI_HASH_ATTR_NATIVE_HASH_FIELD_LIST|CREATE_IMP=true|SET_IMP=true|GET_IMP=true
+2026-12-08.04:48:51.247574|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_ECMP_HASH
+2026-12-08.04:48:51.249161|Q|attribute_capability|SAI_STATUS_SUCCESS|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_ECMP_HASH|CREATE_IMP=true|SET_IMP=true|GET_IMP=true
+2026-12-08.04:48:51.249185|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_LAG_HASH
+2026-12-08.04:48:51.250631|Q|attribute_capability|SAI_STATUS_SUCCESS|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_LAG_HASH|CREATE_IMP=true|SET_IMP=true|GET_IMP=true
+2026-12-08.04:48:51.250666|q|attribute_enum_values_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM=0
+2026-12-08.04:48:51.252167|Q|attribute_enum_values_capability|SAI_STATUS_BUFFER_OVERFLOW|SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM=7
+2026-12-08.04:48:51.252192|q|attribute_enum_values_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM=7
+2026-12-08.04:48:51.253789|Q|attribute_enum_values_capability|SAI_STATUS_SUCCESS|SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM=7:SAI_HASH_ALGORITHM_CRC,SAI_HASH_ALGORITHM_XOR,SAI_HASH_ALGORITHM_RANDOM,SAI_HASH_ALGORITHM_CRC_32LO,SAI_HASH_ALGORITHM_CRC_32HI,SAI_HASH_ALGORITHM_CRC_CCITT,SAI_HASH_ALGORITHM_CRC_XOR
+2026-12-08.04:48:51.253815|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM
+2026-12-08.04:48:51.255258|Q|attribute_capability|SAI_STATUS_SUCCESS|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_ECMP_DEFAULT_HASH_ALGORITHM|CREATE_IMP=true|SET_IMP=true|GET_IMP=true
+2026-12-08.04:48:51.255284|q|attribute_enum_values_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_LAG_DEFAULT_HASH_ALGORITHM=0
+2026-12-08.04:48:51.256644|Q|attribute_enum_values_capability|SAI_STATUS_BUFFER_OVERFLOW|SAI_SWITCH_ATTR_LAG_DEFAULT_HASH_ALGORITHM=7
+2026-12-08.04:48:51.256679|q|attribute_enum_values_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_LAG_DEFAULT_HASH_ALGORITHM=7
+2026-12-08.04:48:51.258252|Q|attribute_enum_values_capability|SAI_STATUS_SUCCESS|SAI_SWITCH_ATTR_LAG_DEFAULT_HASH_ALGORITHM=7:SAI_HASH_ALGORITHM_CRC,SAI_HASH_ALGORITHM_XOR,SAI_HASH_ALGORITHM_RANDOM,SAI_HASH_ALGORITHM_CRC_32LO,SAI_HASH_ALGORITHM_CRC_32HI,SAI_HASH_ALGORITHM_CRC_CCITT,SAI_HASH_ALGORITHM_CRC_XOR
+2026-12-08.04:48:51.258277|q|attribute_capability|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|OBJECT_TYPE=SAI_OBJECT_TYPE_SWITCH|ATTR_ID=SAI_SWITCH_ATTR_LAG_DEFAULT_HASH_ALGORITHM
+=== new swss.rec count
+224
+=== new swss.rec first lines
+2026-12-08.04:48:51.214882|recording started
+2026-12-08.04:48:51.831132|PORT_TABLE:PortConfigDone|SET|count:32
+2026-12-08.04:48:51.831188|PORT_TABLE:Ethernet116|SET|alias:fortyGigE0/116|index:29|lanes:89,90,91,92|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831215|PORT_TABLE:Ethernet124|SET|alias:fortyGigE0/124|index:31|lanes:97,98,99,100|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831234|PORT_TABLE:Ethernet60|SET|alias:fortyGigE0/60|index:15|lanes:61,62,63,64|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831250|PORT_TABLE:Ethernet32|SET|alias:fortyGigE0/32|index:8|lanes:13,14,15,16|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831265|PORT_TABLE:Ethernet72|SET|alias:fortyGigE0/72|index:18|lanes:73,74,75,76|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831283|PORT_TABLE:Ethernet76|SET|alias:fortyGigE0/76|index:19|lanes:77,78,79,80|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831300|PORT_TABLE:Ethernet40|SET|alias:fortyGigE0/40|index:10|lanes:17,18,19,20|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831309|PORT_TABLE:PortInitDone|SET|lanes:0
+2026-12-08.04:48:51.831318|PORT_TABLE:Ethernet28|SET|alias:fortyGigE0/28|index:7|lanes:5,6,7,8|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831328|PORT_TABLE:Ethernet12|SET|alias:fortyGigE0/12|index:3|lanes:37,38,39,40|speed:100000|subport:0|oper_status:up|flap_count:3|mtu:9100|admin_status:up|last_up_time:Mon Nov 30 03:34:57 2026|last_down_time:Mon Nov 30 03:32:55 2026
+2026-12-08.04:48:51.831367|PORT_TABLE:Ethernet16|SET|alias:fortyGigE0/16|index:4|lanes:45,46,47,48|speed:100000|subport:0|oper_status:up|flap_count:3|mtu:9100|admin_status:up|last_up_time:Mon Nov 30 03:34:58 2026|last_down_time:Mon Nov 30 03:32:55 2026
+2026-12-08.04:48:51.831379|PORT_TABLE:Ethernet88|SET|alias:fortyGigE0/88|index:22|lanes:113,114,115,116|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down
+2026-12-08.04:48:51.831386|PORT_TABLE:Ethernet68|SET|alias:fortyGigE0/68|index:17|lanes:65,66,67,68|speed:100000|subport:0|oper_status:down|flap_count:0|mtu:9100|admin_status:down

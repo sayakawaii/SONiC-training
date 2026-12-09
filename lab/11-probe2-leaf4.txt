@@ -1,0 +1,413 @@
+=== supervisord autorestart
+46:[program:syncd]
+49:autostart=false
+50:autorestart=false
+56:[program:gbsyncd]
+59:autostart=false
+60:autorestart=false
+66:[program:gearsyncd]
+68:startsecs=0
+70:autostart=false
+71:autorestart=false
+77:[program:portsyncd]
+80:autostart=false
+81:autorestart=false
+87:[program:orchagent]
+90:autostart=false
+91:autorestart=false
+97:[program:coppmgrd]
+--
+107:[program:neighsyncd]
+110:autostart=false
+111:autorestart=false
+117:[program:teamsyncd]
+120:autostart=false
+121:autorestart=false
+127:[program:vlanmgrd]
+--
+175:[program:zebra]
+178:autostart=false
+179:autorestart=false
+185:[program:bgpd]
+188:autostart=false
+189:autorestart=false
+195:[program:staticd]
+198:autostart=false
+199:autorestart=false
+205:[program:fpmsyncd]
+208:autostart=false
+209:autorestart=false
+215:[program:pathd]
+--
+223:[program:arp_update]
+226:autostart=false
+227:autorestart=unexpected
+233:[program:buffermgrd]
+--
+253:[program:restore_neighbors]
+256:autostart=false
+257:autorestart=false
+258:startsecs=0
+--
+305:[program:natsyncd]
+308:autostart=false
+309:autorestart=false
+315:[program:fdbsyncd]
+318:autostart=false
+319:autorestart=false
+325:[program:tunnelmgrd]
+=== orchagent.sh
+#!/usr/bin/env bash
+
+#This is required since we have platform based checks in orchagent
+
+if [ "$HWSKU" == "Mellanox-SN2700" ]; then
+    export platform="mellanox"
+else
+    export platform=vs
+fi
+
+# Force orchagent to run with the given ASIC.
+if [ "$ASIC_TYPE" == "broadcom-dnx" ]; then
+    export platform="broadcom"
+    export sub_platform="broadcom-dnx"
+fi
+
+# Allow test to override PfcDlrInitEnable for VS switch so that
+# we can test PfcWdAclHandler, instead of PfcWdDlrHandler.
+if [ "$PFC_DLR_INIT_ENABLE" == "1" ]; then
+    export pfcDlrInitEnable="1"
+elif [ "$PFC_DLR_INIT_ENABLE" == "0" ]; then
+    export pfcDlrInitEnable="0"
+fi
+
+SWSS_VARS_FILE=/usr/share/sonic/templates/swss_vars.j2
+
+# Retrieve SWSS vars from sonic-cfggen
+SWSS_VARS=$(sonic-cfggen -d -y /etc/sonic/sonic_version.yml -t $SWSS_VARS_FILE) || exit 1
+
+MAC_ADDRESS=$(echo $SWSS_VARS | jq -r '.mac')
+if [ "$MAC_ADDRESS" == "None" ] || [ -z "$MAC_ADDRESS" ]; then
+    MAC_ADDRESS=$(ip link show eth0 | grep ether | awk '{print $2}')
+    logger "Mac address not found in Device Metadata, Falling back to eth0"
+fi
+
+# Create a folder for SwSS record files
+mkdir -p /var/log/swss
+ORCHAGENT_ARGS="-d /var/log/swss "
+
+SWITCH_TYPE=$(echo $SWSS_VARS | jq -r '.switch_type')
+
+if [ "$SWITCH_TYPE" == "dpu" ]; then
+    ORCHAGENT_ARGS+="-b 65536 "
+else
+    # Set orchagent pop batch size to 8192
+    ORCHAGENT_ARGS+="-b 8192 "
+fi
+
+# Set zmq mode by default for DPU vs
+# Otherwise, set synchronous mode if it is enabled in CONFIG_DB
+SYNC_MODE=$(echo $SWSS_VARS | jq -r '.synchronous_mode')
+
+if [ "$SWITCH_TYPE" == "dpu" ]; then
+    ORCHAGENT_ARGS+="-z zmq_sync -k 65536 "
+elif [ "$SYNC_MODE" == "enable" ]; then
+    ORCHAGENT_ARGS+="-s "
+fi
+
+# Enable ring buffer
+ORCHDAEMON_RING_ENABLED=`sonic-db-cli CONFIG_DB hget "DEVICE_METADATA|localhost" "ring_thread_enabled"`
+if [[ x"${ORCHDAEMON_RING_ENABLED}" == x"true" ]]; then
+    ORCHAGENT_ARGS+="-R "
+fi
+
+# Set mac address
+ORCHAGENT_ARGS+="-m $MAC_ADDRESS"
+
+exec /usr/bin/orchagent ${ORCHAGENT_ARGS}
+=== start.sh warm refs
+=== syncd_start.sh / init_common warm refs
+/usr/bin/syncd_init_common.sh:19:SYNCD_VARS=$(sonic-cfggen -d -y /etc/sonic/sonic_version.yml -t $VARS_FILE) || exit 1
+/usr/bin/syncd_init_common.sh:56:  *SONIC_BOOT_TYPE=fastfast*)
+/usr/bin/syncd_init_common.sh:57:    if [ -e /var/warmboot/warm-starting ]; then
+/usr/bin/syncd_init_common.sh:58:        FASTFAST_REBOOT='yes'
+/usr/bin/syncd_init_common.sh:61:  *SONIC_BOOT_TYPE=express*)
+/usr/bin/syncd_init_common.sh:62:    if [ -e /var/warmboot/warm-starting ]; then
+/usr/bin/syncd_init_common.sh:66:  *SONIC_BOOT_TYPE=fast*|*fast-reboot*)
+/usr/bin/syncd_init_common.sh:68:    SYSTEM_FAST_REBOOT=`sonic-db-cli STATE_DB hget "FAST_RESTART_ENABLE_TABLE|system" enable`
+/usr/bin/syncd_init_common.sh:69:    if [[ x"${SYSTEM_FAST_REBOOT}" == x"true" ]]; then
+/usr/bin/syncd_init_common.sh:70:       FAST_REBOOT='yes'
+/usr/bin/syncd_init_common.sh:72:       FAST_REBOOT='no'
+/usr/bin/syncd_init_common.sh:76:     FAST_REBOOT='no'
+/usr/bin/syncd_init_common.sh:77:     FASTFAST_REBOOT='no'
+/usr/bin/syncd_init_common.sh:82:function check_warm_boot()
+/usr/bin/syncd_init_common.sh:86:    # SYSTEM_WARM_START=`/usr/bin/redis-cli -n 6 hget "WARM_RESTART_ENABLE_TABLE|system" enable`
+/usr/bin/syncd_init_common.sh:87:    # SERVICE_WARM_START=`/usr/bin/redis-cli -n 6 hget "WARM_RESTART_ENABLE_TABLE|${SERVICE}" enable`
+/usr/bin/syncd_init_common.sh:88:    # SYSTEM_WARM_START could be empty, always make WARM_BOOT meaningful.
+/usr/bin/syncd_init_common.sh:89:    # if [[ x"$SYSTEM_WARM_START" == x"true" ]] || [[ x"$SERVICE_WARM_START" == x"true" ]]; then
+/usr/bin/syncd_init_common.sh:90:    #     WARM_BOOT="true"
+/usr/bin/syncd_init_common.sh:92:        WARM_BOOT="false"
+/usr/bin/syncd_init_common.sh:99:    if [ x"$WARM_BOOT" == x"true" ]; then
+/usr/bin/syncd_init_common.sh:100:        CMD_ARGS+=" -t warm"
+/usr/bin/syncd_init_common.sh:101:    elif [ x"$FAST_REBOOT" == x"yes" ]; then
+/usr/bin/syncd_init_common.sh:102:        CMD_ARGS+=" -t fast"
+/usr/bin/syncd_init_common.sh:103:    elif [ x"$FASTFAST_REBOOT" == x"yes" ]; then
+/usr/bin/syncd_init_common.sh:104:        CMD_ARGS+=" -t fastfast"
+/usr/bin/syncd_init_common.sh:106:        CMD_ARGS+=" -t express"
+/usr/bin/syncd_init_common.sh:372:    # Update sai.profile with MAC_ADDRESS and WARM_BOOT settings
+/usr/bin/syncd_init_common.sh:374:    echo "SAI_WARM_BOOT_WRITE_FILE=/var/warmboot/" >> /tmp/sai.profile
+/usr/bin/syncd_init_common.sh:438:        echo "SAI_KEY_WARM_BOOT_WRITE_FILE=/var/warmboot/sai-warmboot.bin" > $PROFILE_FILE
+/usr/bin/syncd_init_common.sh:439:        echo "SAI_KEY_WARM_BOOT_READ_FILE=/var/warmboot/sai-warmboot.bin" >> $PROFILE_FILE
+/usr/bin/syncd_init_common.sh:561:    mount -t hugetlbfs pagesize=1GB /mnt/huge
+/usr/bin/syncd_init_common.sh:616:    check_warm_boot
+=== sai.profile
+SAI_VS_SWITCH_TYPE=SAI_VS_SWITCH_TYPE_BCM56850
+SAI_VS_HOSTIF_USE_TAP_DEVICE=true
+SAI_VS_INTERFACE_LANE_MAP_FILE=/usr/share/sonic/hwsku/lanemap.ini
+SAI_VS_CORE_PORT_INDEX_MAP_FILE=/usr/share/sonic/hwsku/coreportindexmap.ini
+SAI_VS_INTERFACE_FABRIC_LANE_MAP_FILE=/usr/share/sonic/hwsku/fabriclanemap.ini
+=== NEIGH_RESTORE_TABLE
+
+
+=== FRR GR per neighbor
+
+Codes: GR - Graceful Restart, * -  Inheriting Global GR Config,
+       Restart - GR Mode-Restarting, Helper - GR Mode-Helper,
+       Disable - GR Mode-Disable.
+
+Global BGP GR Mode :  Helper
+
+BGP neighbor is 10.0.1.6
+    Local GR Mode: Helper*
+    Remote GR Mode: Helper
+    R bit: True
+    N bit: True
+    Timers:
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      Configured LLGR Stale Path Time(sec): 0
+    IPv4 Unicast:
+      F bit: False
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: No
+      End-of-RIB received: Yes
+      Timers:
+        Configured Stale Path Time(sec): 360
+        LLGR Stale Path Time(sec): 0
+
+=== FRR running bgp section
+router bgp 65104
+ bgp router-id 10.255.2.4
+ no bgp ebgp-requires-policy
+ neighbor 10.0.1.6 remote-as 65100
+ neighbor 10.0.1.6 timers 1 3
+ neighbor 10.0.1.6 timers connect 5
+ neighbor 10.0.2.6 remote-as 65100
+ neighbor 10.0.2.6 timers 1 3
+ neighbor 10.0.2.6 timers connect 5
+ neighbor 10.0.3.6 remote-as 65100
+ neighbor 10.0.3.6 timers 1 3
+ neighbor 10.0.3.6 timers connect 5
+ neighbor 10.0.4.6 remote-as 65100
+ neighbor 10.0.4.6 timers 1 3
+ neighbor 10.0.4.6 timers connect 5
+ !
+ address-family ipv4 unicast
+  network 10.255.2.4/32
+  network 192.168.4.0/24
+  maximum-paths 8
+ exit-address-family
+exit
+=== FRR version
+FRRouting 10.4.1 (leaf4) on Linux(6.8.0-147-generic).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+configured with:
+=== bgp ipv6 summary
+% No BGP neighbors found in VRF default
+=== APPL ROUTE_TABLE keys
+ROUTE_TABLE:10.0.1.6/31
+ROUTE_TABLE:10.0.2.6/31
+ROUTE_TABLE:10.0.3.6/31
+ROUTE_TABLE:10.0.4.6/31
+ROUTE_TABLE:10.255.1.1
+ROUTE_TABLE:10.255.1.2
+ROUTE_TABLE:10.255.1.3
+ROUTE_TABLE:10.255.1.4
+ROUTE_TABLE:10.255.2.1
+ROUTE_TABLE:10.255.2.2
+ROUTE_TABLE:10.255.2.3
+ROUTE_TABLE:10.255.2.4
+ROUTE_TABLE:192.168.1.0/24
+ROUTE_TABLE:192.168.2.0/24
+ROUTE_TABLE:192.168.3.0/24
+ROUTE_TABLE:192.168.4.0/24
+=== sample route
+protocol
+bgp
+nexthop
+10.0.1.6,10.0.2.6,10.0.3.6,10.0.4.6
+ifname
+Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight
+1,1,1,1
+=== ip route proto bgp
+10
+default via 172.31.254.1 dev eth0 
+10.0.1.6/31 dev Ethernet0 proto kernel scope link src 10.0.1.7 
+10.0.2.6/31 dev Ethernet4 proto kernel scope link src 10.0.2.7 
+10.0.3.6/31 dev Ethernet8 proto kernel scope link src 10.0.3.7 
+10.0.4.6/31 dev Ethernet12 proto kernel scope link src 10.0.4.7 
+10.255.1.1 nhid 48 via 10.0.1.6 dev Ethernet0 proto bgp metric 20 
+10.255.1.2 nhid 42 via 10.0.2.6 dev Ethernet4 proto bgp metric 20 
+10.255.1.3 nhid 50 via 10.0.3.6 dev Ethernet8 proto bgp metric 20 
+10.255.1.4 nhid 51 via 10.0.4.6 dev Ethernet12 proto bgp metric 20 
+10.255.2.1 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.6 dev Ethernet4 weight 1 
+	nexthop via 10.0.1.6 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.6 dev Ethernet8 weight 1 
+	nexthop via 10.0.4.6 dev Ethernet12 weight 1 
+10.255.2.2 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.6 dev Ethernet4 weight 1 
+	nexthop via 10.0.1.6 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.6 dev Ethernet8 weight 1 
+	nexthop via 10.0.4.6 dev Ethernet12 weight 1 
+10.255.2.3 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.6 dev Ethernet4 weight 1 
+	nexthop via 10.0.1.6 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.6 dev Ethernet8 weight 1 
+	nexthop via 10.0.4.6 dev Ethernet12 weight 1 
+172.31.254.0/24 dev eth0 proto kernel scope link src 172.31.254.17 
+192.168.1.0/24 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.6 dev Ethernet4 weight 1 
+	nexthop via 10.0.1.6 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.6 dev Ethernet8 weight 1 
+	nexthop via 10.0.4.6 dev Ethernet12 weight 1 
+=== orchagent_restart_check help
+/usr/bin/orchagent_restart_check: invalid option -- 'h'
+Usage: orchagent_restart_check [-s] 
+    -n --noFreeze
+        Don't freeze orchagent even if check succeeded
+    -s --skipPendingTaskCheck
+        Skip pending task dependency check for orchagent
+    -w --waitTime
+        Wait time for response from orchagent, in milliseconds. Default value: 1000
+    -r --retryCount
+        Number of retries for the request to orchagent. Default value: 0
+    -h --help:
+        Print out this message
+=== syslog size
+651709 /var/log/syslog
+=== loglevels
+LOGGER|SAI_API_QOS_MAP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_VLAN SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_FLOW SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SAMPLEPACKET SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DEBUG_COUNTER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ISOLATION_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ROUTER_INTERFACE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NEXT_HOP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_METER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_POE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_IPMC SAI_LOG_LEVEL_NOTICE
+LOGGER|natsyncd NOTICE
+LOGGER|SAI_API_IPSEC SAI_LOG_LEVEL_NOTICE
+LOGGER|vlanmgrd NOTICE
+LOGGER|SAI_API_TAM SAI_LOG_LEVEL_NOTICE
+LOGGER|intfmgrd NOTICE
+LOGGER|SAI_API_DASH_INBOUND_ROUTING SAI_LOG_LEVEL_NOTICE
+LOGGER|tunnelmgrd NOTICE
+LOGGER|SAI_API_DASH_DIRECTION_LOOKUP SAI_LOG_LEVEL_NOTICE
+LOGGER|sflowmgrd NOTICE
+LOGGER|SAI_API_POLICER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SCHEDULER SAI_LOG_LEVEL_NOTICE
+LOGGER|portmgrd NOTICE
+LOGGER|SAI_API_TWAMP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_STP SAI_LOG_LEVEL_NOTICE
+LOGGER|vxlanmgrd NOTICE
+LOGGER|SAI_API_SYSTEM_PORT SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_TUNNEL SAI_LOG_LEVEL_NOTICE
+LOGGER|fdbsyncd NOTICE
+LOGGER|syncd NOTICE
+LOGGER|SAI_API_MCAST_FDB SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_PREFIX_COMPRESSION SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_GENERIC_PROGRAMMABLE SAI_LOG_LEVEL_NOTICE
+LOGGER|nbrmgrd NOTICE
+LOGGER|fabricmgrd NOTICE
+LOGGER|SAI_API_ARS SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_BUFFER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_ACL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_VIRTUAL_ROUTER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_L2MC SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_OUTBOUND_CA_TO_PA SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DTEL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_HA SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_OUTBOUND_ROUTING SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_PA_VALIDATION SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ICMP_ECHO SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_FDB SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_HASH SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SYNCE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_COUNTER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NEIGHBOR SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ROUTE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_VIP SAI_LOG_LEVEL_NOTICE
+LOGGER|vrfmgrd NOTICE
+LOGGER|SAI_API_TUNNEL SAI_LOG_LEVEL_NOTICE
+LOGGER|coppmgrd NOTICE
+LOGGER|SAI_API_BRIDGE SAI_LOG_LEVEL_NOTICE
+LOGGER|teammgrd NOTICE
+LOGGER|SAI_API_BFD SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_UDF SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SRV6 SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SCHEDULER_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MACSEC SAI_LOG_LEVEL_NOTICE
+LOGGER|natmgrd NOTICE
+LOGGER|buffermgrd NOTICE
+LOGGER|SAI_API_MY_MAC SAI_LOG_LEVEL_NOTICE
+LOGGER|neighsyncd NOTICE
+LOGGER|SAI_API_RPF_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NAT SAI_LOG_LEVEL_NOTICE
+LOGGER|fpmsyncd NOTICE
+LOGGER|SAI_API_ACL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_WRED SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_ENI SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_VNET SAI_LOG_LEVEL_NOTICE
+LOGGER|teamsyncd NOTICE
+LOGGER|SAI_API_HOSTIF SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_QUEUE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_LAG SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_IPMC_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NEXT_HOP_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ARS_PROFILE SAI_LOG_LEVEL_NOTICE
+LOGGER|portsyncd NOTICE
+LOGGER|SAI_API_BMTOR SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_APPLIANCE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_OUTBOUND_PORT_MAP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_PORT SAI_LOG_LEVEL_NOTICE
+LOGGER|orchagent NOTICE
+LOGGER|SAI_API_SWITCH SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MIRROR SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_TRUSTED_VNI SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MPLS SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_L2MC_GROUP SAI_LOG_LEVEL_NOTICE
+=== STATE keys types
+      2 ACL_STAGE_CAPABILITY_TABLE
+      1 ASIC_TEMPERATURE_INFO
+     32 BUFFER_MAX_PARAM_TABLE
+      7 COPP_GROUP_TABLE
+      1 COPP_TRAP_CAPABILITY_TABLE
+     20 COPP_TRAP_TABLE
+      4 DEBUG_COUNTER_CAPABILITIES
+      2 FDB_TABLE
+      1 FIPS_MACSEC_POST_TABLE
+      1 FLOW_COUNTER_CAPABILITY_TABLE
+     12 INTERFACE_TABLE
+      4 PBH_CAPABILITIES
+      4 PORT_COUNTER_CAPABILITIES
+     32 PORT_TABLE
+      4 QUEUE_COUNTER_CAPABILITIES
+      2 ROUTE_TABLE
+      1 SWITCH_CAPABILITY
+      2 VLAN_MEMBER_TABLE
+      1 VLAN_TABLE
+     16 WARM_RESTART_TABLE

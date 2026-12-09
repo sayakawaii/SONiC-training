@@ -1,0 +1,44 @@
+### spine3 05:05:07 diag (read-only)
+ SID             Behavior    Context    Daemon/Instance    Locator    AllocationType  
+ --------------------------  ---------  -----------------  ---------  ----------------
+ fcbb:bbbb:20::  uN          -          static(0)          loc1       explicit        
+
+Name: loc1
+Prefix: fcbb:bbbb:20::/48
+Block-Bit-Len: 32
+Node-Bit-Len: 16
+Function-Bit-Len: 16
+Argument-Bit-Len: 0
+Behavior: uSID
+Chunks:
+- prefix: fcbb:bbbb:20::/48, owner: system
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIPng, O - OSPFv3, I - IS-IS, B - BGP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+IPv6 unicast VRF default:
+K>* ::/0 [0/1024] via 3fff:172:31:254::1, eth0, weight 1, 01w1d01h
+C>* 3fff:172:31:254::/64 is directly connected, eth0, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, Ethernet12, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, Ethernet8, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, Ethernet0, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, Ethernet4, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, Loopback0, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, Bridge, weight 1, 01w1d01h
+C * fe80::/64 is directly connected, dummy, weight 1, 01w1d01h
+C>* fe80::/64 is directly connected, eth0, weight 1, 01w1d01h
+/usr/bin/fpmsyncd
+/usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+/usr/lib/frr/staticd -A 127.0.0.1
+dataplane Incoming Queue from Zebra: 0
+Zebra dataplane providers:
+  Kernel (1): in: 156, q: 0, q_max: 8, out: 156, q: 0, q_max: 8
+  dplane_fpm_sonic (2): in: 156, q: 0, q_max: 8, out: 156, q: 0, q_max: 8
+dataplane Outgoing Queue to Zebra: 0
+ Address to connect to         127.0.0.1   
+ Port                          2620        
+ Connected                     Yes         
+ Use Nexthop Groups            No          
+ Use Route Replace Semantics   Yes         

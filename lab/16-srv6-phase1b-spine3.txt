@@ -1,0 +1,32 @@
+### spine3 05:05:26 PHASE1b add dummy sr0, re-add SID
+Device "sr0" does not exist.
+$ ip link add sr0 type dummy && ip link set sr0 up
+== re-add 05:05:28
+== show ipv6 route fcbb:bbbb:20::/48
+Routing entry for fcbb:bbbb:20::/48
+  Known via "static", distance 1, metric 0, best
+  Last update 00:00:04 ago
+  q directly connected, sr0, weight 1
+
+== kernel
+fcbb:bbbb:20::/48 nhid 67  encap seg6local action End flavors next-csid lblen 32 nflen 16 dev sr0 proto static metric 20 pref medium
+== APPL SRV6
+SRV6_MY_SID_TABLE:32:16:0:0:fcbb:bbbb:20::
+action	un
+== ASIC MY_SID/TUNNEL
+ASIC_STATE:SAI_OBJECT_TYPE_MY_SID_ENTRY:{"args_len":"0","function_len":"0","locator_block_len":"32","locator_node_len":"16","sid":"fcbb:bbbb:20::","switch_id":"oid:0x21000000000000","vr_id":"oid:0x3000000000006"}
+SAI_MY_SID_ENTRY_ATTR_ENDPOINT_BEHAVIOR	SAI_MY_SID_ENTRY_ENDPOINT_BEHAVIOR_UN
+== swss.rec new
+2026-12-08.05:05:26.977695|SRV6_MY_SID_TABLE:32:16:0:0:fcbb:bbbb:20::|SET|action:un
+2026-12-08.05:05:26.982495|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.05:05:26.982525|ROUTE_TABLE:fe80::/64|DEL
+2026-12-08.05:05:26.982536|ROUTE_TABLE:::/0|DEL
+2026-12-08.05:05:27.009283|SRV6_MY_SID_TABLE:32:16:0:0:fcbb:bbbb:20::|DEL
+2026-12-08.05:05:28.042816|SRV6_MY_SID_TABLE:32:16:0:0:fcbb:bbbb:20::|SET|action:un
+== sairedis.rec new (non-get)
+2026-12-08.05:05:26.979332|c|SAI_OBJECT_TYPE_MY_SID_ENTRY:{"args_len":"0","function_len":"0","locator_block_len":"32","locator_node_len":"16","sid":"fcbb:bbbb:20::","switch_id":"oid:0x21000000000000","vr_id":"oid:0x3000000000006"}|SAI_MY_SID_ENTRY_ATTR_ENDPOINT_BEHAVIOR=SAI_MY_SID_ENTRY_ENDPOINT_BEH
+2026-12-08.05:05:26.982689|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000006"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000006"}|SAI_ROUTE_ENTRY_A
+2026-12-08.05:05:27.009634|r|SAI_OBJECT_TYPE_MY_SID_ENTRY:{"args_len":"0","function_len":"0","locator_block_len":"32","locator_node_len":"16","sid":"fcbb:bbbb:20::","switch_id":"oid:0x21000000000000","vr_id":"oid:0x3000000000006"}
+2026-12-08.05:05:28.043432|c|SAI_OBJECT_TYPE_MY_SID_ENTRY:{"args_len":"0","function_len":"0","locator_block_len":"32","locator_node_len":"16","sid":"fcbb:bbbb:20::","switch_id":"oid:0x21000000000000","vr_id":"oid:0x3000000000006"}|SAI_MY_SID_ENTRY_ATTR_ENDPOINT_BEHAVIOR=SAI_MY_SID_ENTRY_ENDPOINT_BEH
+== syslog new
+Dec  8 05:05:27.009350 spine3 NOTICE #orchagent: :- deleteMysidEntry: MySid Delete: sid 32:16:0:0:fcbb:bbbb:20::

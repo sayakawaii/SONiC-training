@@ -1,0 +1,72 @@
+=== STATE BEFORE CLEANUP (base key VLAN_INTERFACE|Vlan300 already deleted, IP key still present)
+CONFIG: [VLAN|Vlan300 VLAN_INTERFACE|Vlan300|10.99.0.1/24 ]
+APPL:   [INTF_TABLE:Vlan300:10.99.0.1/24 VLAN_TABLE:Vlan300 INTF_TABLE:Vlan300 ]
+STATE:  [INTERFACE_TABLE|Vlan300 INTERFACE_TABLE|Vlan300|10.99.0.1/24 VLAN_TABLE|Vlan300 ]
+Vlan300@Bridge   UP             10.99.0.1/24 fe80::6c24:9bff:fe4f:a55d/64 
+=== syslog: intfmgrd since 04:43:38 (NOTICE+)
+Dec  8 04:43:43.904579 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 Admin down
+Dec  8 04:43:43.904582 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 MTU 9100
+Dec  8 04:43:43.915897 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 Admin down
+Dec  8 04:43:43.916448 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 MTU 9100
+Dec  8 04:43:43.916770 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 Admin down
+Dec  8 04:43:43.916774 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 MTU 9100
+Dec  8 04:43:43.926803 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 Admin down
+Dec  8 04:43:43.926806 leaf2 INFO #intfmgrd: :- doPortTableTask: Port Ethernet24 MTU 9100
+=== MARK 04:44:24.140
+### del VLAN_INTERFACE|Vlan300|10.99.0.1/24
+1
+CONFIG: [VLAN|Vlan300 ] APPL: [VLAN_TABLE:Vlan300 ] STATE: [VLAN_TABLE|Vlan300 ]
+Vlan300@Bridge   UP             fe80::6c24:9bff:fe4f:a55d/64 
+### config vlan del 300
+CONFIG: [ ] APPL: [ ] STATE: [ ]
+Device "Vlan300" does not exist.
+--- swss.rec delta
+2026-12-08.04:44:24.167187|INTF_TABLE:Vlan300:10.99.0.1/24|DEL
+2026-12-08.04:44:24.176814|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:44:24.176912|ROUTE_TABLE:10.99.0.0/24|DEL
+2026-12-08.04:44:24.177013|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:44:25.184655|INTF_TABLE:Vlan300|DEL
+2026-12-08.04:44:28.528562|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:44:28.528614|ROUTE_TABLE:fe80::/64|DEL
+2026-12-08.04:44:28.528625|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:44:28.533054|VLAN_TABLE:Vlan300|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:44:24.167442|r|SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"10.99.0.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.04:44:24.169278|r|SAI_OBJECT_TYPE_NEIGHBOR_ENTRY:{"ip":"10.99.0.255","rif":"oid:0x6000000000612","switch_id":"oid:0x21000000000000"}
+2026-12-08.04:44:24.177077|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.99.0.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.04:44:24.178471|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:44:25.184766|r|SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x6000000000612
+2026-12-08.04:44:28.528722|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:44:28.533113|r|SAI_OBJECT_TYPE_VLAN:oid:0x26000000000611
+--- syslog delta (swss daemons)
+Dec  8 04:44:24.166668 leaf2 ERR #orchagent: message repeated 50 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:44:24.169204 leaf2 NOTICE #orchagent: :- removeIp2MeRoute: Remove packet action trap route ip:10.99.0.1
+Dec  8 04:44:24.170912 leaf2 NOTICE #orchagent: :- removeDirectedBroadcast: Remove broadcast route ip:10.99.0.255
+Dec  8 04:44:24.176393 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:44:25.184263 leaf2 ERR #orchagent: message repeated 4 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:44:25.186767 leaf2 NOTICE #orchagent: :- removeRouterIntfs: Remove router interface for port Vlan300
+Dec  8 04:44:25.294506 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:44:27.747801 leaf2 NOTICE #syncd: message repeated 43 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:44:28.516264 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Bridge, ifflags: 0x11043, ifindex: 37
+Dec  8 04:44:28.516560 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vlan300, ifflags: 0x1002, ifindex: 43
+Dec  8 04:44:28.520733 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_DELLINK ifname: Vlan300, ifflags: 0x1002, ifindex: 43
+Dec  8 04:44:28.530505 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Bridge, ifflags: 0x11043, ifindex: 37
+Dec  8 04:44:28.531577 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:44:28.534157 leaf2 NOTICE #orchagent: :- removeVlan: Remove VLAN Vlan300 vid:300
+Dec  8 04:44:28.534241 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:44:28.748127 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+=== SNAPSHOT AFTER-CLEANUP 04:44:35
+cfgdb keys: 324
+cfgdb md5: b96239a2328310e14285c38b4537ce45
+appl PORT/VLAN*/LAG*/INTF: 34/3/0/12
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 2/2/2/0/0/6
+kernel: 1 vlan/pc netdevs; Ethernet0 mtu 9100; Ethernet24 mtu 9100 DOWN
+bgp:
+10.0.1.2        4      65100    695257    695257       38    0    0 00:03:46            7       12 N/A
+10.0.2.2        4      65100    695252    695256       38    0    0 01w1d01h            7       12 N/A
+10.0.3.2        4      65100    695253    695255       38    0    0 01w1d01h            7       12 N/A
+10.0.4.2        4      65100    695252    695255       38    0    0 01w1d01h            7       12 N/A
+=== intfmgrd LOGGER: LOGLEVEL	NOTICE LOGOUTPUT	SYSLOG 
+=== route 10.99
+% Network not in table
+

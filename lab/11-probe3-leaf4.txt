@@ -1,0 +1,142 @@
+=== restore_neighbors.py key parts
+4:Description: restore_neighbors.py -- restoring neighbor table into kernel during system warm reboot.
+6:    It does not do anything in case neither system nor swss warm restart is enabled.
+7:    In case swss warm restart enabled only, it sets the stateDB flag so neighsyncd can continue
+9:    In case system warm reboot is enabled, it will try to restore the neighbor table into kernel
+54:# timeout the restore process in 110 seconds if not finished
+55:# This is mostly to wait for interfaces to be created and up after system warm-reboot
+58:# default timeout to 110 seconds.
+220:# Set the statedb "NEIGH_RESTORE_TABLE|Flags", so neighsyncd can start reconciliation
+221:def set_statedb_neigh_restore_done():
+224:    db.set(db.STATE_DB, 'NEIGH_RESTORE_TABLE|Flags', 'restored', 'true')
+234:# Once all the entries are restored, this function is returned.
+236:# The function will timeout in case interfaces' states never meet the condition
+238:def restore_update_kernel_neighbors(intf_neigh_map, timeout=DEF_TIME_OUT):
+245:    while (time.monotonic() - start_time) < timeout:
+291:        # map is empty, all neigh entries are restored
+298:def main():
+301:    # Use warmstart python binding to check warmstart information
+302:    warmstart = swsscommon.WarmStart()
+303:    warmstart.initialize("neighsyncd", "swss")
+304:    warmstart.checkWarmStart("neighsyncd", "swss", False)
+306:    # if swss or system warm reboot not enabled, don't run
+307:    if not warmstart.isWarmStart():
+308:        log_info ("restore_neighbors service is skipped as warm restart not enabled")
+311:    # swss restart not system warm reboot, set statedb directly
+312:    if not warmstart.isSystemWarmRebootEnabled():
+313:        set_statedb_neigh_restore_done()
+314:        log_info ("restore_neighbors service is done as system warm reboot not enabled")
+321:        sys.exit(1)
+327:        sys.exit(1)
+330:    set_statedb_neigh_restore_done()
+331:    log_info ("restore_neighbor service is done for system warmreboot")
+=== /etc/frr
+total 36
+drwxr-x--- 2 frr  frr  4096 Nov 28 14:58 .
+drwxr-xr-x 1 root root 4096 Nov 30 03:31 ..
+-rw-r----- 1 frr  frr  4127 Nov 28 08:37 daemons
+-rw-r----- 1 frr  frr  8057 Nov 28 08:37 support_bundle_commands.conf
+-rw-r----- 1 frr  frr    32 Nov 28 08:37 vtysh.conf
+-rw-r--r-- 1 root root  104 Nov 28 08:12 zebra.conf
+=== supervisord bgpd/zebra/staticd/mgmtd blocks
+[program:mgmtd]
+command=/usr/lib/frr/mgmtd -A 127.0.0.1
+priority=13
+autostart=false
+autorestart=false
+stdout_logfile=syslog
+stderr_logfile=syslog
+
+[program:zebra]
+command=/usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+priority=13
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:bgpd]
+command=/usr/lib/frr/bgpd -A 127.0.0.1
+priority=14
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:staticd]
+command=/usr/lib/frr/staticd -A 127.0.0.1
+priority=14
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:fpmsyncd]
+command=/usr/bin/fpmsyncd
+priority=15
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:pathd]
+=== orchagent block
+[program:orchagent]
+command=/usr/bin/orchagent.sh
+priority=6
+autostart=false
+autorestart=false
+stdout_logfile=NONE
+stdout_syslog=true
+stderr_logfile=NONE
+stderr_syslog=true
+
+[program:coppmgrd]
+=== start.sh
+82:supervisorctl start rsyslogd
+98:supervisorctl start redis-server
+102:   supervisorctl start redis-chassis
+131:    supervisorctl start gbsyncd
+132:    supervisorctl start gearsyncd
+135:supervisorctl start syncd
+137:supervisorctl start portsyncd
+139:supervisorctl start orchagent
+141:supervisorctl start coppmgrd
+143:supervisorctl start neighsyncd
+145:supervisorctl start fdbsyncd
+147:supervisorctl start teamsyncd
+149:supervisorctl start fpmsyncd
+151:supervisorctl start teammgrd
+153:supervisorctl start vrfmgrd
+155:supervisorctl start portmgrd
+157:supervisorctl start intfmgrd
+159:supervisorctl start vlanmgrd
+161:supervisorctl start zebra
+163:supervisorctl start mgmtd
+165:supervisorctl start staticd
+167:supervisorctl start buffermgrd
+169:supervisorctl start nbrmgrd
+171:supervisorctl start vxlanmgrd
+173:supervisorctl start sflowmgrd
+175:supervisorctl start natmgrd
+177:supervisorctl start natsyncd
+179:supervisorctl start tunnelmgrd
+181:supervisorctl start fabricmgrd
+183:supervisorctl start rebootbackend
+188:    supervisorctl start arp_update
+=== bgp SAFI capab on wire
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+      Address families by peer:
+        none
+  Graceful restart information:
+    End-of-RIB send: IPv4 Unicast
+    End-of-RIB received: IPv4 Unicast

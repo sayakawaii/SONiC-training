@@ -1,0 +1,104 @@
+=== boot timeline (syslog + swss.rec)
+Nov 30 03:32:27.011333 leaf2 NOTICE #portsyncd: :- handlePortConfigFromConfigDB: Getting port configuration from ConfigDB...
+Nov 30 03:32:32.153166 leaf2 NOTICE #orchagent: :- initializePorts: Get 6 ports
+2026-11-30.03:32:33.511673|PORT_TABLE:PortConfigDone|SET|count:32
+Nov 30 03:32:35.162761 leaf2 NOTICE #orchagent: :- addPortBulk: Created ports: 281474976710984,281474976710985,281474976
+Nov 30 03:32:33.650834 leaf2 NOTICE #orchagent: :- addHostIntfs: Create host interface for port Ethernet0 with oper status down
+Nov 30 03:32:33.883882 leaf2 NOTICE #orchagent: :- initPortsBulk: initPortsBulk took 0.357133 sec
+Nov 30 03:32:37.707478 leaf2 NOTICE #portsyncd: :- main: PortInitDone
+2026-11-30.03:32:39.100652|PORT_TABLE:PortInitDone|SET|lanes:0
+2026-11-30.03:32:59.569757|ROUTE_TABLE:::/0|DEL
+Nov 30 03:32:49.408132 leaf2 NOTICE #portmgrd: :- main: --- Starting portmgrd ---
+Nov 30 03:32:52.045117 leaf2 NOTICE #intfmgrd: :- main: --- Starting intfmgrd ---
+Nov 30 03:32:54.480638 leaf2 NOTICE #vlanmgrd: :- main: --- Starting vlanmgrd ---
+=== first HOSTIF failure at boot
+Nov 30 03:32:35.269047 leaf2 ERR #syncd: :- vs_create_hostif_tap_interface: ifup failed on vEthernet24
+Nov 30 03:32:35.269725 leaf2 ERR #orchagent: :- addHostIntfs: Failed to create host interface for port Ethernet24
+Nov 30 03:32:35.395499 leaf2 ERR #orchagent: :- addHostIntfs: Failed to create host interface for port Ethernet28
+=== flex counter
+
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+FLEX_COUNTER_STATUS	disable
+STATS_MODE	STATS_MODE_READ
+POLL_INTERVAL	1000
+1
+=== COUNTERS_DB keys
+COUNTERS_BUFFER_POOL_NAME_MAP
+COUNTERS_GLOBAL_NAT:Values
+COUNTERS_LAG_NAME_MAP
+COUNTERS_PORT_NAME_MAP
+COUNTERS_PORT_SERDES_ID_TO_PORT_ID_MAP
+COUNTERS_QUEUE_INDEX_MAP
+COUNTERS_QUEUE_NAME_MAP
+COUNTERS_QUEUE_PORT_MAP
+COUNTERS_QUEUE_TYPE_MAP
+CRM:ACL_STATS:EGRESS:LAG
+CRM:ACL_STATS:EGRESS:PORT
+CRM:ACL_STATS:EGRESS:RIF
+CRM:ACL_STATS:EGRESS:SWITCH
+CRM:ACL_STATS:EGRESS:VLAN
+CRM:ACL_STATS:INGRESS:LAG
+CRM:ACL_STATS:INGRESS:PORT
+CRM:ACL_STATS:INGRESS:RIF
+CRM:ACL_STATS:INGRESS:SWITCH
+CRM:ACL_STATS:INGRESS:VLAN
+CRM:STATS
+=== COUNTERS port sample
+
+
+=== counterpoll
+Type    Interval (in ms)    Status
+------  ------------------  --------
+=== STATE PORT_TABLE|Ethernet0 + APPL PORT_TABLE:Ethernet0 now
+state	ok netdev_oper_status	up admin_status	up mtu	9100 supported_speeds	 host_tx_ready	false speed	10000 fec	N/A 
+alias	fortyGigE0/0 index	0 lanes	25,26,27,28 speed	100000 subport	0 oper_status	up flap_count	5 mtu	9100 admin_status	up last_up_time	Tue Dec 08 04:40:54 2026 last_down_time	Tue Dec 08 04:40:50 2026 
+=== ASIC port Ethernet0 full
+NULL	NULL
+SAI_PORT_ATTR_ADMIN_STATE	true
+SAI_PORT_ATTR_AUTO_NEG_MODE	true
+SAI_PORT_ATTR_MTU	9122
+SAI_PORT_ATTR_SPEED	100000
+=== ASIC hostif Ethernet0
+ASIC_STATE:SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000142
+SAI_HOSTIF_ATTR_TYPE	SAI_HOSTIF_TYPE_NETDEV
+SAI_HOSTIF_ATTR_OBJ_ID	oid:0x1000000000005
+SAI_HOSTIF_ATTR_NAME	Ethernet0
+SAI_HOSTIF_ATTR_QUEUE	7
+SAI_HOSTIF_ATTR_OPER_STATUS	true
+=== supervisor swss programs order
+[program:start.sh]	priority=1
+[program:rsyslogd]	priority=2
+[program:redis-server]	priority=3
+[program:redis-chassis]	priority=3
+[program:syncd]	priority=4
+[program:gbsyncd]	priority=4
+[program:gearsyncd]	priority=5
+[program:portsyncd]	priority=5
+[program:orchagent]	priority=6
+[program:coppmgrd]	priority=7
+[program:neighsyncd]	priority=8
+[program:teamsyncd]	priority=9
+[program:vlanmgrd]	priority=10
+[program:intfmgrd]	priority=11
+[program:portmgrd]	priority=12
+[program:teammgrd]	priority=12
+[program:mgmtd]	priority=13
+[program:zebra]	priority=13
+[program:bgpd]	priority=14
+[program:staticd]	priority=14
+[program:fpmsyncd]	priority=15
+[program:pathd]	priority=14
+[program:arp_update]	priority=16
+[program:buffermgrd]	priority=17
+[program:vrfmgrd]	priority=18
+[program:restore_neighbors]	priority=19
+[program:nbrmgrd]	priority=20
+[program:vxlanmgrd]	priority=21
+[program:sflowmgrd]	priority=22
+[program:natmgrd]	priority=23
+[program:natsyncd]	priority=24
+[program:fdbsyncd]	priority=25
+[program:tunnelmgrd]	priority=26
+[program:fabricmgrd]	priority=27
+=== teamd feature
+state	enabled 

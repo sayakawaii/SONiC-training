@@ -1,0 +1,38 @@
+##### 7. RESTORE  Tue Dec  8 04:41:26 UTC 2026
+1
+1
+##### 8. VERIFY
+CONFIG_DB FLEX_COUNTER_TABLE keys: [ ]
+CONFIG_DB DEBUG_COUNTER keys: [ ]
+FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER:
+FLEX_COUNTER_STATUS	disable
+POLL_INTERVAL	1000
+PORT_PLUGIN_LIST	c08c663e2038cc7adcfe422cfddccb4330d9da6c,567234fa6d7e30a131a3a2d4d60d3b1b923a42c2
+STATS_MODE	STATS_MODE_READ
+COUNTERS:oid* count: 0
+RATES* count: 1
+COUNTERS:oid* count after 3s (no re-poll): 0
+FLEX_COUNTER_TABLE (db5) count: 32
+Type    Interval (in ms)    Status
+------  ------------------  --------
+      IFACE    STATE    RX_OK    RX_BPS    RX_UTIL    RX_ERR    RX_DRP    RX_OVR    TX_OK    TX_BPS    TX_UTIL    TX_ERR    TX_DRP    TX_OVR
+-----------  -------  -------  --------  ---------  --------  --------  --------  -------  --------  ---------  --------  --------  --------
+  Ethernet0        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+  Ethernet4        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+  Ethernet8        U      N/A       N/A        N/A       N/A       N/A       N/A      N/A       N/A        N/A       N/A       N/A       N/A
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.1        4      65101    695070    695074       19    0    0 01:14:36            2        9 N/A
+10.0.1.3        4      65102    695068    695070       19    0    0 00:00:39            2        9 N/A
+10.0.1.5        4      65103    695057    695058       19    0    0 01w1d01h            2        9 N/A
+10.0.1.7        4      65104    695047    695050       19    0    0 01w1d01h            2        9 N/A
+
+Total number of neighbors 4
+#### 9. extra cleanup Tue Dec  8 04:42:07 UTC 2026
+1
+RATES* count: 0
+COUNTERS:oid* count: 0
+CONFIG_DB FLEX/DEBUG keys: []
+10.0.1.1        4      65101    695104    695108       19    0    0 01:15:10            2        9 N/A
+10.0.1.3        4      65102    695102    695104       19    0    0 00:01:13            2        9 N/A
+10.0.1.5        4      65103    695091    695092       19    0    0 01w1d01h            2        9 N/A
+10.0.1.7        4      65104    695081    695084       19    0    0 01w1d01h            2        9 N/A

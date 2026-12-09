@@ -1,0 +1,198 @@
+=== SNAPSHOT BEFORE-ALL 04:38:39
+cfgdb keys: 324
+cfgdb md5: b96239a2328310e14285c38b4537ce45
+appl PORT/VLAN/LAG/INTF: 34/3/1/12
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 2/2/2/1/1/6
+bgp:
+10.0.1.2        4      65100    694894    694894       19    0    0 01w1d01h            8       13 N/A
+10.0.2.2        4      65100    694893    694895       19    0    0 01w1d01h            8       13 N/A
+10.0.3.2        4      65100    694894    694894       19    0    0 01w1d01h            8       13 N/A
+10.0.4.2        4      65100    694893    694894       19    0    0 01w1d01h            8       13 N/A
+=== which teamd/teamdctl/config
+/usr/bin/teamd
+/usr/bin/teamdctl
+/usr/local/bin/config
+/usr/local/bin/show
+=== STATE PORT_TABLE|Ethernet24
+state
+ok
+netdev_oper_status
+down
+admin_status
+down
+mtu
+9100
+supported_speeds
+
+host_tx_ready
+false
+=== APPL PORT_TABLE:Ethernet24
+alias
+fortyGigE0/24
+index
+6
+lanes
+1,2,3,4
+speed
+100000
+subport
+0
+oper_status
+down
+flap_count
+0
+mtu
+9100
+admin_status
+down
+=== CONFIG PORT|Ethernet24 / Ethernet20
+alias
+fortyGigE0/24
+index
+6
+lanes
+1,2,3,4
+speed
+100000
+subport
+0
+---
+alias
+fortyGigE0/20
+index
+5
+lanes
+41,42,43,44
+speed
+100000
+subport
+0
+admin_status
+up
+=== ASIC HOSTIF count + names
+Ethernet0 Ethernet4 Ethernet8 Ethernet12 Ethernet16 Ethernet20 sonic\x5Fstel 
+=== ASIC PORT count
+33
+=== COUNTERS_PORT_NAME_MAP Ethernet0/24
+oid:0x1000000000005
+oid:0x1000000000148
+=== FLEX_COUNTER_TABLE keys sample
+FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:WRED_ECN_PORT_STAT_COUNTER
+
+=== Ethernet0 ASIC port attrs
+NULL
+NULL
+SAI_PORT_ATTR_ADMIN_STATE
+true
+SAI_PORT_ATTR_AUTO_NEG_MODE
+true
+SAI_PORT_ATTR_MTU
+9122
+SAI_PORT_ATTR_SPEED
+100000
+=== syslog portsyncd/PortInitDone at boot
+Nov 30 03:32:32.154860 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000002 lanes:29 30 31 32
+Nov 30 03:32:32.155894 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000003 lanes:45 46 47 48
+Nov 30 03:32:32.158079 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000004 lanes:41 42 43 44
+Nov 30 03:32:32.158688 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000005 lanes:25 26 27 28
+Nov 30 03:32:32.159388 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000006 lanes:33 34 35 36
+Nov 30 03:32:32.160161 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000007 lanes:37 38 39 40
+Nov 30 03:32:33.650834 leaf2 NOTICE #orchagent: :- addHostIntfs: Create host interface for port Ethernet0 with oper status down
+Nov 30 03:32:33.883875 leaf2 NOTICE #orchagent: :- initPortsBulk: Initialized port Ethernet0
+Nov 30 03:32:37.707478 leaf2 NOTICE #portsyncd: :- main: PortInitDone
+Nov 30 03:33:07.246511 leaf2 NOTICE #natmgrd: :- isPortInitDone: PORT_INIT_DONE : 1 0
+Nov 30 03:33:13.532458 leaf2 NOTICE #natsyncd: :- isPortInitDone: PORT_INIT_DONE : 1 0
+=== syslog first portsorch lines
+Nov 30 03:32:32.153166 leaf2 NOTICE #orchagent: :- initializePorts: Get 6 ports
+Nov 30 03:32:32.154860 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000002 lanes:29 30 31 32
+Nov 30 03:32:32.155894 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000003 lanes:45 46 47 48
+Nov 30 03:32:32.158079 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000004 lanes:41 42 43 44
+Nov 30 03:32:32.158688 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000005 lanes:25 26 27 28
+Nov 30 03:32:32.159388 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000006 lanes:33 34 35 36
+Nov 30 03:32:32.160161 leaf2 NOTICE #orchagent: :- initializePorts: Get port with lanes pid:1000000000007 lanes:37 38 39 40
+Nov 30 03:32:33.883875 leaf2 NOTICE #orchagent: :- initPortsBulk: Initialized port Ethernet0
+Nov 30 03:32:33.883882 leaf2 NOTICE #orchagent: :- initPortsBulk: initPortsBulk took 0.357133 sec
+Nov 30 03:32:34.080586 leaf2 NOTICE #orchagent: :- initPortsBulk: Initialized port Ethernet4
+=== syslog HOSTIF ERR count
+4694
+=== swss.rec head
+2026-11-30.03:32:31.619789|recording started
+2026-11-30.03:32:33.511273|PORT_TABLE:Ethernet16|SET|alias:fortyGigE0/16|index:4|lanes:45,46,47,48|speed:100000|subport:0
+2026-11-30.03:32:33.511317|PORT_TABLE:Ethernet40|SET|alias:fortyGigE0/40|index:10|lanes:17,18,19,20|speed:100000|subport:0
+2026-11-30.03:32:33.511328|PORT_TABLE:Ethernet72|SET|alias:fortyGigE0/72|index:18|lanes:73,74,75,76|speed:100000|subport:0
+2026-11-30.03:32:33.511336|PORT_TABLE:Ethernet84|SET|alias:fortyGigE0/84|index:21|lanes:105,106,107,108|speed:100000|subport:0
+2026-11-30.03:32:33.511350|PORT_TABLE:Ethernet104|SET|alias:fortyGigE0/104|index:26|lanes:81,82,83,84|speed:100000|subport:0
+2026-11-30.03:32:33.511359|PORT_TABLE:Ethernet76|SET|alias:fortyGigE0/76|index:19|lanes:77,78,79,80|speed:100000|subport:0
+2026-11-30.03:32:33.511367|PORT_TABLE:Ethernet20|SET|alias:fortyGigE0/20|index:5|lanes:41,42,43,44|speed:100000|subport:0
+2026-11-30.03:32:33.511374|PORT_TABLE:Ethernet60|SET|alias:fortyGigE0/60|index:15|lanes:61,62,63,64|speed:100000|subport:0
+2026-11-30.03:32:33.511382|PORT_TABLE:Ethernet28|SET|alias:fortyGigE0/28|index:7|lanes:5,6,7,8|speed:100000|subport:0
+2026-11-30.03:32:33.511389|PORT_TABLE:Ethernet80|SET|alias:fortyGigE0/80|index:20|lanes:109,110,111,112|speed:100000|subport:0
+2026-11-30.03:32:33.511396|PORT_TABLE:Ethernet44|SET|alias:fortyGigE0/44|index:11|lanes:21,22,23,24|speed:100000|subport:0
+2026-11-30.03:32:33.511404|PORT_TABLE:Ethernet112|SET|alias:fortyGigE0/112|index:28|lanes:93,94,95,96|speed:100000|subport:0
+2026-11-30.03:32:33.511411|PORT_TABLE:Ethernet108|SET|alias:fortyGigE0/108|index:27|lanes:85,86,87,88|speed:100000|subport:0
+2026-11-30.03:32:33.511430|PORT_TABLE:Ethernet120|SET|alias:fortyGigE0/120|index:30|lanes:101,102,103,104|speed:100000|subport:0
+2026-11-30.03:32:33.511449|PORT_TABLE:Ethernet96|SET|alias:fortyGigE0/96|index:24|lanes:125,126,127,128|speed:100000|subport:0
+2026-11-30.03:32:33.511457|PORT_TABLE:Ethernet116|SET|alias:fortyGigE0/116|index:29|lanes:89,90,91,92|speed:100000|subport:0
+2026-11-30.03:32:33.511470|PORT_TABLE:Ethernet124|SET|alias:fortyGigE0/124|index:31|lanes:97,98,99,100|speed:100000|subport:0
+2026-11-30.03:32:33.511500|PORT_TABLE:Ethernet36|SET|alias:fortyGigE0/36|index:9|lanes:9,10,11,12|speed:100000|subport:0
+2026-11-30.03:32:33.511508|PORT_TABLE:Ethernet48|SET|alias:fortyGigE0/48|index:12|lanes:53,54,55,56|speed:100000|subport:0
+2026-11-30.03:32:33.511515|PORT_TABLE:Ethernet52|SET|alias:fortyGigE0/52|index:13|lanes:49,50,51,52|speed:100000|subport:0
+2026-11-30.03:32:33.511522|PORT_TABLE:Ethernet92|SET|alias:fortyGigE0/92|index:23|lanes:117,118,119,120|speed:100000|subport:0
+2026-11-30.03:32:33.511540|PORT_TABLE:Ethernet32|SET|alias:fortyGigE0/32|index:8|lanes:13,14,15,16|speed:100000|subport:0
+2026-11-30.03:32:33.511560|PORT_TABLE:Ethernet56|SET|alias:fortyGigE0/56|index:14|lanes:57,58,59,60|speed:100000|subport:0
+2026-11-30.03:32:33.511580|PORT_TABLE:Ethernet4|SET|alias:fortyGigE0/4|index:1|lanes:29,30,31,32|speed:100000|subport:0
+2026-11-30.03:32:33.511591|PORT_TABLE:Ethernet100|SET|alias:fortyGigE0/100|index:25|lanes:121,122,123,124|speed:100000|subport:0
+2026-11-30.03:32:33.511598|PORT_TABLE:Ethernet12|SET|alias:fortyGigE0/12|index:3|lanes:37,38,39,40|speed:100000|subport:0
+2026-11-30.03:32:33.511615|PORT_TABLE:Ethernet24|SET|alias:fortyGigE0/24|index:6|lanes:1,2,3,4|speed:100000|subport:0
+2026-11-30.03:32:33.511636|PORT_TABLE:Ethernet8|SET|alias:fortyGigE0/8|index:2|lanes:33,34,35,36|speed:100000|subport:0
+2026-11-30.03:32:33.511645|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-11-30.03:32:33.511652|PORT_TABLE:Ethernet68|SET|alias:fortyGigE0/68|index:17|lanes:65,66,67,68|speed:100000|subport:0
+2026-11-30.03:32:33.511660|PORT_TABLE:Ethernet64|SET|alias:fortyGigE0/64|index:16|lanes:69,70,71,72|speed:100000|subport:0
+2026-11-30.03:32:33.511667|PORT_TABLE:Ethernet88|SET|alias:fortyGigE0/88|index:22|lanes:113,114,115,116|speed:100000|subport:0
+2026-11-30.03:32:33.511673|PORT_TABLE:PortConfigDone|SET|count:32
+2026-11-30.03:32:39.089421|COPP_TABLE:queue1_group2|SET|cbs:600|cir:600|meter_type:packets|mode:sr_tcm|queue:1|red_action:drop|trap_action:trap|trap_priority:1|trap_ids:dest_nat_miss,src_nat_miss
+2026-11-30.03:32:39.089749|COPP_TABLE:queue4_group1|SET|cbs:6000|cir:6000|meter_type:packets|mode:sr_tcm|queue:4|red_action:drop|trap_action:trap|trap_priority:4|trap_ids:bgp,bgpv6,eapol,lacp
+2026-11-30.03:32:39.089771|COPP_TABLE:default|SET|cbs:600|cir:600|meter_type:packets|mode:sr_tcm|queue:0|red_action:drop
+2026-11-30.03:32:39.089781|COPP_TABLE:queue1_group1|SET|cbs:6000|cir:6000|meter_type:packets|mode:sr_tcm|queue:1|red_action:drop|trap_action:trap|trap_priority:1|trap_ids:ip2me
+2026-11-30.03:32:39.089789|COPP_TABLE:queue1_group3|SET|cbs:200|cir:200|meter_type:packets|mode:sr_tcm|queue:1|red_action:drop|trap_action:trap|trap_priority:1|trap_ids:neighbor_miss
+2026-11-30.03:32:39.089809|COPP_TABLE:queue4_group2|SET|cbs:600|cir:600|meter_type:packets|mode:sr_tcm|queue:4|red_action:drop|trap_action:copy|trap_priority:4|trap_ids:arp_req,arp_resp,neigh_discovery
+=== swss.rec PORT_TABLE lines (first 10)
+2026-11-30.03:32:33.511273|PORT_TABLE:Ethernet16|SET|alias:fortyGigE0/16|index:4|lanes:45,46,47,48|speed:100000|subport:0
+2026-11-30.03:32:33.511317|PORT_TABLE:Ethernet40|SET|alias:fortyGigE0/40|index:10|lanes:17,18,19,20|speed:100000|subport:0
+2026-11-30.03:32:33.511328|PORT_TABLE:Ethernet72|SET|alias:fortyGigE0/72|index:18|lanes:73,74,75,76|speed:100000|subport:0
+2026-11-30.03:32:33.511336|PORT_TABLE:Ethernet84|SET|alias:fortyGigE0/84|index:21|lanes:105,106,107,108|speed:100000|subport:0
+2026-11-30.03:32:33.511350|PORT_TABLE:Ethernet104|SET|alias:fortyGigE0/104|index:26|lanes:81,82,83,84|speed:100000|subport:0
+2026-11-30.03:32:33.511359|PORT_TABLE:Ethernet76|SET|alias:fortyGigE0/76|index:19|lanes:77,78,79,80|speed:100000|subport:0
+2026-11-30.03:32:33.511367|PORT_TABLE:Ethernet20|SET|alias:fortyGigE0/20|index:5|lanes:41,42,43,44|speed:100000|subport:0
+2026-11-30.03:32:33.511374|PORT_TABLE:Ethernet60|SET|alias:fortyGigE0/60|index:15|lanes:61,62,63,64|speed:100000|subport:0
+2026-11-30.03:32:33.511382|PORT_TABLE:Ethernet28|SET|alias:fortyGigE0/28|index:7|lanes:5,6,7,8|speed:100000|subport:0
+2026-11-30.03:32:33.511389|PORT_TABLE:Ethernet80|SET|alias:fortyGigE0/80|index:20|lanes:109,110,111,112|speed:100000|subport:0
+=== ip -d link Ethernet0
+3: Ethernet0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9100 qdisc mq state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65521 
+    tun type tap pi off vnet_hdr off multi_queue numqueues 1 numdisabled 0 persist off addrgenmode eui64 numtxqueues 256 numrxqueues 256 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+=== mtu Ethernet20 kernel
+7: Ethernet20: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9100 qdisc mq master Bridge state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff
+=== show int status (head)
+/bin/sh: 1: sudo: not found
+  Interface            Lanes    Speed    MTU    FEC           Alias    Vlan    Oper    Admin    Type    Asym PFC
+-----------  ---------------  -------  -----  -----  --------------  ------  ------  -------  ------  ----------
+  Ethernet0      25,26,27,28      10G   9100    N/A    fortyGigE0/0  routed      up       up     N/A         N/A
+  Ethernet4      29,30,31,32      10G   9100    N/A    fortyGigE0/4  routed      up       up     N/A         N/A
+  Ethernet8      33,34,35,36      10G   9100    N/A    fortyGigE0/8  routed      up       up     N/A         N/A
+ Ethernet12      37,38,39,40      10G   9100    N/A   fortyGigE0/12  routed      up       up     N/A         N/A
+ Ethernet16      45,46,47,48      10G   9100    N/A   fortyGigE0/16   trunk      up       up     N/A         N/A
+ Ethernet20      41,42,43,44      10G   9100    N/A   fortyGigE0/20   trunk      up       up     N/A         N/A
+ Ethernet24          1,2,3,4     100G   9100    N/A   fortyGigE0/24  routed    down     down     N/A         N/A
+ Ethernet28          5,6,7,8     100G   9100    N/A   fortyGigE0/28  routed    down     down     N/A         N/A
+ Ethernet32      13,14,15,16     100G   9100    N/A   fortyGigE0/32  routed    down     down     N/A         N/A
+=== LOGLEVEL orchagent/portmgrd/vlanmgrd/intfmgrd/teammgrd
+orchagent NOTICE
+portmgrd NOTICE
+vlanmgrd NOTICE
+intfmgrd NOTICE
+teammgrd NOTICE
+portsyncd NOTICE
+teamsyncd NOTICE

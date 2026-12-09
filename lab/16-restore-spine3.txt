@@ -1,0 +1,28 @@
+### spine3 05:07:02 RESTORE (reverse order)
+$ swssconfig (DEL ROUTE_TABLE:198.51.100.0/24)
+$ swssconfig (DEL SRV6_SID_LIST_TABLE:seg16)
+$ vtysh: no static-sids / no locator / no segment-routing
+% Unknown command: no segment-routing
+$ redis-cli -n 4 del SRV6_MY_SIDS x2, SRV6_MY_LOCATORS|loc1
+3
+$ ip link del sr0
+== verify
+CONFIG SRV6: []  APPL SRV6: []  APPL 198.51.100: []
+ASIC MY_SID/SIDLIST/TUNNEL/TERM: [   ]
+Locator:
+Name                 ID      Prefix                   Status
+-------------------- ------- ------------------------ -------
+
+0
+Device "sr0" does not exist.
+0
+== sairedis.rec restore ops
+2026-12-08.05:07:02.187486|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"198.51.100.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000006"}
+2026-12-08.05:07:02.189068|r|SAI_OBJECT_TYPE_NEXT_HOP:oid:0x4000000000605
+2026-12-08.05:07:02.189887|r|SAI_OBJECT_TYPE_TUNNEL:oid:0x2a000000000604
+2026-12-08.05:07:04.203077|r|SAI_OBJECT_TYPE_SRV6_SIDLIST:oid:0x3d000000000603
+2026-12-08.05:07:06.245741|r|SAI_OBJECT_TYPE_MY_SID_ENTRY:{"args_len":"0","function_len":"0","locator_block_len":"32","locator_node_len":"16","sid":"fcbb:bbbb:20::","switch_id":"oid:0x21000000000000",
+2026-12-08.05:07:06.247078|r|SAI_OBJECT_TYPE_TUNNEL_TERM_TABLE_ENTRY:oid:0x2b000000000602
+2026-12-08.05:07:06.248228|r|SAI_OBJECT_TYPE_TUNNEL:oid:0x2a000000000601
+2026-12-08.05:07:06.249513|r|SAI_OBJECT_TYPE_ROUTER_INTERFACE:oid:0x6000000000600
+2026-12-08.05:07:10.316420|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000006"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||

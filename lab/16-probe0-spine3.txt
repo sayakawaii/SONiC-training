@@ -1,0 +1,38 @@
+### spine3 05:03:29 read-only probe
+== CONFIG SRV6 keys
+
+== APPL SRV6 keys
+
+== ASIC SRV6/MY_SID
+
+
+== bgpcfgd srv6 manager
+/usr/bin/fpmsyncd  
+/usr/lib/frr/zebra -A 127.0.0.1
+/usr/lib/frr/staticd -A 127.0.0.1
+== docker_routing_config_mode: []
+== frr version
+FRRouting 10.4.1 (spine3) on Linux(6.8.0-147-generic).
+Copyright 1996-2005 Kunihiro Ishiguro, et al.
+== frr srv6
+Locator:
+Name                 ID      Prefix                   Status
+-------------------- ------- ------------------------ -------
+
+== kernel seg6
+net.ipv6.conf.all.seg6_enabled = 0
+== ipv6 forwarding
+net.ipv6.conf.all.forwarding = 0
+== ROUTE count 13  ASIC route 21
+== bgp summary
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.3.1        4      65101    696397    696395       27    0    0 01w1d01h            2        9 N/A
+10.0.3.3        4      65102    696390    696388       27    0    0 01w1d01h            2        9 N/A
+10.0.3.5        4      65103    696381    696380       27    0    0 01w1d01h            2        9 N/A
+10.0.3.7        4      65104    696346    696341       27    0    0 00:11:24            2        9 N/A
+== DASH
+
+dash
+dash_api_utils
+syncd_dash
+220

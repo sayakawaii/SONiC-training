@@ -1,0 +1,130 @@
+=== CASE A1 pre
+L_SWSS=387 L_SAI=47497 L_SYS=651996
+04:43:22.345 bgp_state=disabled restore_count=0 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+=== enable warm_restart bgp + bgp_timer 30
+rc=0
+rc=0
+STATE WARM_RESTART_ENABLE_TABLE|bgp: enable true 
+CONFIG WARM_RESTART|bgp: bgp_timer 30 
+=== 04:43:23.258 pkill -9 zebra; pkill -9 bgpd   (same as bgp.sh stop on warm)
+04:43:24.295 bgp_state=disabled restore_count=0 appl_routes=16 asic_routes=25 kern_bgp=10 est=0
+04:43:25.367 bgp_state=disabled restore_count=0 appl_routes=16 asic_routes=25 kern_bgp=10 est=0
+04:43:26.438 bgp_state=disabled restore_count=0 appl_routes=16 asic_routes=25 kern_bgp=10 est=0
+=== 04:43:26.507 supervisorctl start zebra
+zebra: started
+=== 04:43:29.850 supervisorctl start bgpd
+bgpd: started
+=== 04:43:32.208 bgp config re-applied
+04:43:32.215 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=0 est=0
+04:43:33.287 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=0 est=4
+04:43:34.359 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=0 est=4
+04:43:35.429 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:36.504 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:37.579 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:38.650 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:39.719 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:40.789 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:41.863 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:42.932 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:44.007 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:45.083 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:46.153 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:47.234 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:48.304 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:49.373 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:50.452 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:51.523 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:52.594 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:53.662 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:54.731 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:55.800 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:56.876 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:57.949 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:43:59.021 bgp_state=restored restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:00.097 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:01.166 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:02.237 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:03.310 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:04.381 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:05.454 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:06.525 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:07.593 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:08.661 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:09.736 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:10.805 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:11.877 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:12.953 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+04:44:14.024 bgp_state=reconciled restore_count=1 appl_routes=16 asic_routes=25 kern_bgp=10 est=4
+=== supervisorctl status (frr/fpmsyncd)
+zebra                            RUNNING   pid 10455, uptime 0:00:49
+bgpd                             RUNNING   pid 10466, uptime 0:00:45
+staticd                          RUNNING   pid 531, uptime 8 days, 1:11:24
+mgmtd                            RUNNING   pid 529, uptime 8 days, 1:11:27
+fpmsyncd                         RUNNING   pid 347, uptime 8 days, 1:11:45
+=== running-config diff vs before
+no diff
+=== bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.4, local AS number 65104 VRF default vrf-id 0
+BGP table version 12
+RIB entries 23, using 2944 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.6        4      65100        50        50       12    0    0 00:00:42            7       12 N/A
+10.0.2.6        4      65100        50        50       12    0    0 00:00:42            7       12 N/A
+10.0.3.6        4      65100        50        50       12    0    0 00:00:42            7       12 N/A
+10.0.4.6        4      65100        50        50       12    0    0 00:00:42            7       12 N/A
+
+Total number of neighbors 4
+=== GR info 10.0.1.6
+BGP neighbor is 10.0.1.6
+    Local GR Mode: Helper*
+    Remote GR Mode: Helper
+    R bit: False
+    N bit: True
+    Timers:
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      Configured LLGR Stale Path Time(sec): 0
+    IPv4 Unicast:
+      F bit: False
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: Yes
+      End-of-RIB received: Yes
+      Timers:
+        Configured Stale Path Time(sec): 360
+        LLGR Stale Path Time(sec): 0
+
+=== new swss.rec lines
+2026-12-08.04:43:58.044287|NEIGH_TABLE:Vlan104:192.168.4.10|SET|neigh:aa:c1:ab:cc:16:4f|family:IPv4
+2026-12-08.04:44:03.164370|NEIGH_TABLE:Vlan104:192.168.4.10|SET|neigh:aa:c1:ab:cc:16:4f|family:IPv4
+=== new swss.rec count
+2
+=== new sairedis.rec (filtered, no get/query/notify-counters)
+=== new sairedis.rec count by op
+=== syslog warm lines
+Dec  8 04:43:23.284730 leaf4 INFO #supervisord: fpmsyncd Connection lost, reconnecting...
+Dec  8 04:43:23.291799 leaf4 INFO #supervisord: fpmsyncd Waiting for fpm-client connection...
+Dec  8 04:43:29.825209 leaf4 INFO #supervisord: fpmsyncd Connected!
+Dec  8 04:43:29.826490 leaf4 NOTICE #fpmsyncd: :- checkWarmStart: bgp doing warm start, restore count 1
+Dec  8 04:43:29.826603 leaf4 NOTICE #fpmsyncd: :- checkAndStart: Initializing Warm-Restart cycle for bgp application.
+Dec  8 04:43:29.827027 leaf4 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to initialized
+Dec  8 04:43:29.827721 leaf4 NOTICE #fpmsyncd: :- getWarmStartTimer: Getting warmStartTimer for docker: bgp, app: bgp, value: 30
+Dec  8 04:43:29.827806 leaf4 NOTICE #fpmsyncd: :- runRestoration: Warm-Restart: Initiating AppDB restoration process for bgp application.
+Dec  8 04:43:29.831415 leaf4 NOTICE #fpmsyncd: :- runRestoration: Warm-Restart: Received 16 records from AppDB for bgp application.
+Dec  8 04:43:29.831725 leaf4 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to restored
+Dec  8 04:43:29.831759 leaf4 NOTICE #fpmsyncd: :- runRestoration: Warm-Restart: Completed AppDB restoration process for bgp application.
+Dec  8 04:43:29.831858 leaf4 NOTICE #fpmsyncd: :- main: Warm-Restart timer started.
+Dec  8 04:43:29.831881 leaf4 NOTICE #fpmsyncd: :- main: Warm-Restart eoiuCheckTimer timer started.
+Dec  8 04:43:59.832112 leaf4 NOTICE #fpmsyncd: :- main: Warm-Restart timer expired.
+Dec  8 04:43:59.832182 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart: Initiating reconciliation process for bgp application.
+Dec  8 04:43:59.832357 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry 0.0.0.0/0
+Dec  8 04:43:59.832407 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry 3fff:172:31:254::/64
+Dec  8 04:43:59.832412 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry 172.31.254.0/24
+Dec  8 04:43:59.832415 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry ::/0
+Dec  8 04:43:59.832418 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart reconciliation: discarding non-existing entry fe80::/64
+Dec  8 04:43:59.833015 leaf4 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to reconciled
+Dec  8 04:43:59.833022 leaf4 NOTICE #fpmsyncd: :- reconcile: Warm-Restart: Concluded reconciliation process for bgp application.
+Dec  8 04:43:59.833026 leaf4 NOTICE #fpmsyncd: :- onWarmStartEnd: Warm-Restart reconciliation processed.

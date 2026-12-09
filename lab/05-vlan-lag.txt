@@ -1,0 +1,332 @@
+=== SNAPSHOT BEFORE 04:41:38
+cfgdb keys: 324
+cfgdb md5: b96239a2328310e14285c38b4537ce45
+appl PORT/VLAN*/LAG*/INTF: 34/3/0/12
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 2/2/2/0/0/6
+kernel: 1 vlan/pc netdevs; Ethernet0 mtu 9100; Ethernet24 mtu 9100 DOWN
+bgp:
+10.0.1.2        4      65100    695077    695078       34    0    0 00:00:49            7       12 N/A
+10.0.2.2        4      65100    695073    695077       34    0    0 01w1d01h            7       12 N/A
+10.0.3.2        4      65100    695073    695076       34    0    0 01w1d01h            7       12 N/A
+10.0.4.2        4      65100    695073    695076       34    0    0 01w1d01h            7       12 N/A
+=== ORIGINAL Ethernet24
+alias	fortyGigE0/24 index	6 lanes	1,2,3,4 speed	100000 subport	0 
+down 9100 down 
+Ethernet24 oid oid:0x1000000000148
+
+########## CASE VLAN: config vlan add 300 ; config vlan member add -u 300 Ethernet24
+=== MARK 04:41:43.597
+CONFIG: VLAN_MEMBER|Vlan300|Ethernet24 VLAN|Vlan300 
+APPL VLAN_TABLE:Vlan300: admin_status	up mtu	9100 mac	6e:24:9b:4f:a5:5d host_ifname	 
+APPL VLAN_MEMBER_TABLE:Vlan300:Ethernet24: tagging_mode	untagged 
+STATE: VLAN_TABLE|Vlan300 VLAN_MEMBER_TABLE|Vlan300|Ethernet24 
+kernel:
+41: Vlan300@Bridge: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9100 qdisc noqueue state UP mode DEFAULT group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 0 maxmtu 65535 
+    vlan protocol 802.1Q id 300 <REORDER_HDR> addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+port              vlan-id  
+Ethernet24        300 PVID Egress Untagged
+9: Ethernet24: <BROADCAST,MULTICAST> mtu 9100 qdisc noop master Bridge state DOWN mode DEFAULT group default qlen 1000
+ASIC VLAN 300:
+ASIC_STATE:SAI_OBJECT_TYPE_VLAN:oid:0x2600000000060c
+ASIC_STATE:SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a00000000060d
+SAI_BRIDGE_PORT_ATTR_TYPE	SAI_BRIDGE_PORT_TYPE_PORT
+SAI_BRIDGE_PORT_ATTR_PORT_ID	oid:0x1000000000148
+SAI_BRIDGE_PORT_ATTR_ADMIN_STATE	true
+SAI_BRIDGE_PORT_ATTR_FDB_LEARNING_MODE	SAI_BRIDGE_PORT_FDB_LEARNING_MODE_HW
+ASIC_STATE:SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x2700000000060e
+SAI_VLAN_MEMBER_ATTR_VLAN_ID	oid:0x2600000000060c
+SAI_VLAN_MEMBER_ATTR_BRIDGE_PORT_ID	oid:0x3a00000000060d
+SAI_VLAN_MEMBER_ATTR_VLAN_TAGGING_MODE	SAI_VLAN_TAGGING_MODE_UNTAGGED
+PVID ASIC: 300
+--- swss.rec delta
+2026-12-08.04:41:43.979541|VLAN_TABLE:Vlan300|SET|admin_status:up|mtu:9100|mac:6e:24:9b:4f:a5:5d|host_ifname:
+2026-12-08.04:41:43.986536|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:41:43.986565|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:41:45.254915|ROUTE_TABLE:fe80::/64|DEL
+2026-12-08.04:41:46.352833|VLAN_MEMBER_TABLE:Vlan300:Ethernet24|SET|tagging_mode:untagged
+2026-12-08.04:41:46.361469|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:41:46.361494|ROUTE_TABLE:0.0.0.0/0|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:41:43.980495|c|SAI_OBJECT_TYPE_VLAN:oid:0x2600000000060c|SAI_VLAN_ATTR_VLAN_ID=300
+2026-12-08.04:41:43.986699|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:41:46.353438|c|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a00000000060d|SAI_BRIDGE_PORT_ATTR_TYPE=SAI_BRIDGE_PORT_TYPE_PORT|SAI_BRIDGE_PORT_ATTR_PORT_ID=oid:0x1000000000148|SAI_BRIDGE_PORT_ATTR_ADMIN_STATE=true|SAI_BRIDGE_PORT_ATTR_FD
+2026-12-08.04:41:46.357067|c|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x2700000000060e|SAI_VLAN_MEMBER_ATTR_VLAN_ID=oid:0x2600000000060c|SAI_VLAN_MEMBER_ATTR_BRIDGE_PORT_ID=oid:0x3a00000000060d|SAI_VLAN_MEMBER_ATTR_VLAN_TAGGING_MODE=SAI_VLAN_TAGGING
+2026-12-08.04:41:46.359068|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000148|SAI_PORT_ATTR_PORT_VLAN_ID=300
+2026-12-08.04:41:46.361574|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+--- syslog delta (swss daemons)
+Dec  8 04:41:43.563152 leaf2 NOTICE #syncd: message repeated 48 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:41:43.969886 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Bridge, ifflags: 0x11043, ifindex: 37
+Dec  8 04:41:43.973842 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Bridge, ifflags: 0x11043, ifindex: 37
+Dec  8 04:41:43.974204 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vlan300, ifflags: 0x11043, ifindex: 41
+Dec  8 04:41:43.979020 leaf2 ERR #orchagent: message repeated 66 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:41:43.983460 leaf2 NOTICE #orchagent: :- addVlan: Create an empty VLAN Vlan300 vid:300 vlan_oid:2600000000060c
+Dec  8 04:41:43.986225 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:43.974399 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Vlan300, ifflags: 0x11043, ifindex: 41
+Dec  8 04:41:44.564201 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:41:46.343892 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:41:45.565717 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:41:46.344644 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:41:46.346164 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:46.346200 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:41:46.347427 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:46.347459 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:46.348224 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:46.348656 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:46.349450 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:46.351180 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:46.351617 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:46.352631 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:41:46.356510 leaf2 ERR #orchagent: :- meta_sai_validate_oid: object key SAI_OBJECT_TYPE_HOSTIF:oid:0xd0000000005a6 doesn't exist
+Dec  8 04:41:46.356526 leaf2 ERR #orchagent: :- setHostIntfsStripTag: Failed to set SAI_HOSTIF_VLAN_TAG_KEEP to host interface Ethernet24
+Dec  8 04:41:46.356543 leaf2 NOTICE #orchagent: :- handleSaiSetStatus: Returning success for set operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_ITEM_NOT_FOUND
+Dec  8 04:41:46.356546 leaf2 NOTICE #orchagent: :- setHostIntfsStripTag: Set SAI_HOSTIF_VLAN_TAG_KEEP to host interface: Ethernet24
+Dec  8 04:41:46.356554 leaf2 NOTICE #orchagent: :- addBridgePort: Add bridge port Ethernet24 to default 1Q bridge
+Dec  8 04:41:46.359029 leaf2 NOTICE #orchagent: :- addVlanMember: Add member Ethernet24 to VLAN Vlan300 vid:300 pid1000000000148
+Dec  8 04:41:46.361016 leaf2 NOTICE #orchagent: :- setPortPvid: Set pvid 300 to port: Ethernet24
+Dec  8 04:41:46.361087 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:46.351101 leaf2 NOTICE #syncd: message repeated 4 times: [ :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9]
+Dec  8 04:41:46.567043 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+
+########## RESTORE VLAN
+=== MARK 04:41:50.662
+CONFIG: [ ] APPL: [ ] STATE: [ ]
+Device "Vlan300" does not exist.
+port              vlan-id  
+9: Ethernet24: <BROADCAST,MULTICAST> mtu 9100 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+--- swss.rec delta
+2026-12-08.04:41:51.065224|VLAN_MEMBER_TABLE:Vlan300:Ethernet24|DEL
+2026-12-08.04:41:51.080294|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:41:51.080321|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:41:53.439170|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:41:53.439218|ROUTE_TABLE:fe80::/64|DEL
+2026-12-08.04:41:53.439230|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:41:53.445508|VLAN_TABLE:Vlan300|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:41:51.065335|r|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x2700000000060e
+2026-12-08.04:41:51.067124|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000148|SAI_PORT_ATTR_PORT_VLAN_ID=1
+2026-12-08.04:41:51.069244|f|SAI_OBJECT_TYPE_FDB_FLUSH:oid:0x21000000000000|SAI_FDB_FLUSH_ATTR_BRIDGE_PORT_ID=oid:0x3a00000000060d|SAI_FDB_FLUSH_ATTR_BV_ID=oid:0x2600000000060c|SAI_FDB_FLUSH_ATTR_ENTRY_TYPE=SAI_FDB_FLUSH_ENTRY_TYPE_DYNAMIC
+2026-12-08.04:41:51.072912|F|SAI_STATUS_SUCCESS
+2026-12-08.04:41:51.075279|s|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a00000000060d|SAI_BRIDGE_PORT_ATTR_ADMIN_STATE=false
+2026-12-08.04:41:51.076610|f|SAI_OBJECT_TYPE_FDB_FLUSH:oid:0x21000000000000|SAI_FDB_FLUSH_ATTR_BRIDGE_PORT_ID=oid:0x3a00000000060d|SAI_FDB_FLUSH_ATTR_ENTRY_TYPE=SAI_FDB_FLUSH_ENTRY_TYPE_DYNAMIC
+2026-12-08.04:41:51.078187|F|SAI_STATUS_SUCCESS
+2026-12-08.04:41:51.078275|r|SAI_OBJECT_TYPE_BRIDGE_PORT:oid:0x3a00000000060d
+2026-12-08.04:41:51.080391|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:41:53.439328|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:41:53.445575|r|SAI_OBJECT_TYPE_VLAN:oid:0x2600000000060c
+--- syslog delta (swss daemons)
+Dec  8 04:41:50.571149 leaf2 NOTICE #syncd: message repeated 4 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:41:51.042845 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:41:51.043039 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:51.043791 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:51.053860 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 type:tun flags:4098
+Dec  8 04:41:51.054163 leaf2 NOTICE #syncd: message repeated 2 times: [ :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9]
+Dec  8 04:41:51.054176 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_DELLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:41:51.055295 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:51.055405 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:51.056191 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:51.056220 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:17 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:37 flags:4098
+Dec  8 04:41:51.061872 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:0 type:tun flags:4098
+Dec  8 04:41:51.062103 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:41:51.063076 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:41:51.064620 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:41:51.067065 leaf2 NOTICE #orchagent: :- removeVlanMember: Remove member Ethernet24 from VLAN Vlan300 lid:12c vmid:2700000000060e
+Dec  8 04:41:51.068637 leaf2 NOTICE #orchagent: :- setPortPvid: Set pvid 1 to port: Ethernet24
+Dec  8 04:41:51.069123 leaf2 NOTICE #orchagent: :- flushFdbEntries: flush key: SAI_OBJECT_TYPE_FDB_FLUSH:oid:0x21000000000000, fields: 3
+Dec  8 04:41:51.069235 leaf2 NOTICE #orchagent: :- recordFlushFdbEntries: flush key: SAI_OBJECT_TYPE_FDB_FLUSH:oid:0x21000000000000, fields: 3
+Dec  8 04:41:51.069784 leaf2 NOTICE #syncd: :- flushFdbEntries: generating fdb flush notifications
+Dec  8 04:41:51.069887 leaf2 NOTICE #syncd: :- meta_sai_on_fdb_flush_event_consolidated: processing consolidated fdb flush event of type: SAI_FDB_ENTRY_TYPE_DYNAMIC
+Dec  8 04:41:51.072437 leaf2 NOTICE #syncd: :- meta_sai_on_fdb_flush_event_consolidated: fdb flush took 0.002566 sec
+Dec  8 04:41:51.072915 leaf2 NOTICE #syncd: :- processFdbFlush: fdb flush succeeded, updating redis database
+Dec  8 04:41:51.073062 leaf2 NOTICE #orchagent: :- meta_sai_on_fdb_flush_event_consolidated: processing consolidated fdb flush event of type: SAI_FDB_ENTRY_TYPE_DYNAMIC
+Dec  8 04:41:51.073065 leaf2 NOTICE #syncd: :- processFlushEvent: received a flush port fdb event, portVid = oid:0x3a00000000060d, bvId = oid:0x2600000000060c
+Dec  8 04:41:51.073075 leaf2 NOTICE #syncd: :- processFlushEvent: pattern ASIC_STATE:SAI_OBJECT_TYPE_FDB_ENTRY:*oid:0x2600000000060c*, portStr oid:0x3a00000000060d
+Dec  8 04:41:51.075226 leaf2 NOTICE #orchagent: :- meta_sai_on_fdb_flush_event_consolidated: fdb flush took 0.002179 sec
+Dec  8 04:41:51.076560 leaf2 ERR #orchagent: :- meta_sai_validate_oid: object key SAI_OBJECT_TYPE_HOSTIF:oid:0xd0000000005a6 doesn't exist
+Dec  8 04:41:51.076568 leaf2 ERR #orchagent: :- setHostIntfsStripTag: Failed to set SAI_HOSTIF_VLAN_TAG_STRIP to host interface Ethernet24
+Dec  8 04:41:51.076573 leaf2 NOTICE #orchagent: :- handleSaiSetStatus: Returning success for set operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_ITEM_NOT_FOUND
+
+########## CASE LAG: config portchannel add PortChannel99 ; member add Ethernet24
+=== MARK 04:41:57.606
+CONFIG: PORTCHANNEL|PortChannel99 PORTCHANNEL_MEMBER|PortChannel99|Ethernet24 
+admin_status	up fast_rate	false lacp_key	auto min_links	1 mtu	9100 
+APPL LAG_TABLE: admin_status	up oper_status	down mtu	9100 
+APPL LAG_MEMBER_TABLE: status	disabled 
+APPL PORT_TABLE:Ethernet24: down 9100 down 
+STATE LAG_TABLE: admin_status	up oper_status	down mtu	9100 state	ok 
+STATE keys: LAG_TABLE|PortChannel99 
+processes:
+root       14804       1  0 04:41 ?        00:00:00 /usr/bin/teamd -r -t PortChannel99 -c {"device":"PortChannel99","hwaddr":"6e:24:9b:4f:a5:5d","runner":{"active":true,"name":"lacp","min_ports":1}} -L /var/warmboot/teamd/ -g -d
+kernel:
+42: PortChannel99: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 9100 qdisc noqueue state DOWN mode DEFAULT group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65535 
+    team addrgenmode eui64 numtxqueues 16 numrxqueues 16 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+9: Ethernet24: <BROADCAST,MULTICAST> mtu 9100 qdisc mq master PortChannel99 state DOWN mode DEFAULT group default qlen 1000
+teamdctl state:
+setup:
+  runner: lacp
+ports:
+  Ethernet24
+    link watches:
+      link summary: down
+      instance[link_watch_0]:
+        name: ethtool
+        link: down
+        down count: 1
+    runner:
+      aggregator ID: 0
+      selected: no
+      state: disabled
+runner:
+  active: yes
+  fast rate: no
+ASIC LAG:
+ASIC_STATE:SAI_OBJECT_TYPE_LAG:oid:0x200000000060f
+NULL	NULL
+ASIC_STATE:SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610
+SAI_LAG_MEMBER_ATTR_LAG_ID	oid:0x200000000060f
+SAI_LAG_MEMBER_ATTR_PORT_ID	oid:0x1000000000148
+SAI_LAG_MEMBER_ATTR_INGRESS_DISABLE	true
+SAI_LAG_MEMBER_ATTR_EGRESS_DISABLE	true
+--- swss.rec delta
+2026-12-08.04:41:58.051573|LAG_TABLE:PortChannel99|SET|admin_status:down|oper_status:down|mtu:1500
+2026-12-08.04:41:58.059449|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:41:58.059478|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:41:58.069914|LAG_TABLE:PortChannel99|SET|admin_status:down|oper_status:down|mtu:1500
+2026-12-08.04:41:58.071021|LAG_TABLE:PortChannel99|SET|admin_status:down|oper_status:down|mtu:1500
+2026-12-08.04:41:58.071435|LAG_TABLE:PortChannel99|SET|admin_status:up|oper_status:down|mtu:1500
+2026-12-08.04:41:58.074490|LAG_TABLE:PortChannel99|SET|admin_status:up|oper_status:down|mtu:9100
+2026-12-08.04:41:58.077581|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:41:58.080037|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:42:01.819651|LAG_MEMBER_TABLE:PortChannel99:Ethernet24|SET|status:enabled
+2026-12-08.04:42:01.842278|PORT_TABLE:Ethernet24|SET|mtu:9100
+2026-12-08.04:42:01.843542|LAG_TABLE:PortChannel99|SET|admin_status:up|oper_status:down|mtu:9100
+2026-12-08.04:42:01.844101|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:42:01.844128|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:42:01.847719|LAG_MEMBER_TABLE:PortChannel99:Ethernet24|SET|status:disabled
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:41:58.052081|c|SAI_OBJECT_TYPE_LAG:oid:0x200000000060f|NULL=NULL
+2026-12-08.04:41:58.059564|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:41:58.077654|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:41:58.080101|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"::/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"::/0","switch_id":"oid:0x21000000000
+2026-12-08.04:42:01.819770|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000148|SAI_PORT_ATTR_PORT_VLAN_ID=1
+2026-12-08.04:42:01.825207|c|SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610|SAI_LAG_MEMBER_ATTR_LAG_ID=oid:0x200000000060f|SAI_LAG_MEMBER_ATTR_PORT_ID=oid:0x1000000000148
+2026-12-08.04:42:01.836810|s|SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610|SAI_LAG_MEMBER_ATTR_INGRESS_DISABLE=false
+2026-12-08.04:42:01.839397|s|SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610|SAI_LAG_MEMBER_ATTR_EGRESS_DISABLE=false
+2026-12-08.04:42:01.844211|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:42:01.847766|s|SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610|SAI_LAG_MEMBER_ATTR_EGRESS_DISABLE=true
+2026-12-08.04:42:01.849493|s|SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610|SAI_LAG_MEMBER_ATTR_INGRESS_DISABLE=true
+--- syslog delta (swss daemons)
+Dec  8 04:41:57.579125 leaf2 NOTICE #syncd: message repeated 4 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:41:58.043752 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1002, ifindex: 42
+Dec  8 04:41:58.045175 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:0 oper:0 addr:62:0b:38:a9:50:a9 ifindex:42 master:0 type:team flags:4098
+Dec  8 04:41:58.048760 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:0 oper:0 addr:62:0b:38:a9:50:a9 ifindex:42 master:0 type:team flags:4098
+Dec  8 04:41:58.048808 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4098
+Dec  8 04:41:58.048557 leaf2 ERR #orchagent: message repeated 4 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:41:58.055445 leaf2 NOTICE #orchagent: :- addLag: Create an empty LAG PortChannel99 lid:200000000060f
+Dec  8 04:41:58.056022 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from unknown to down
+Dec  8 04:41:58.059159 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:58.060107 leaf2 NOTICE #teammgrd: :- addLag: Start port channel PortChannel99 with teamd
+Dec  8 04:41:58.048721 leaf2 NOTICE #syncd: message repeated 2 times: [ :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1002, ifindex: 42]
+Dec  8 04:41:58.066159 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1003, ifindex: 42
+Dec  8 04:41:58.066294 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:1 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4099
+Dec  8 04:41:58.067884 leaf2 NOTICE #teammgrd: :- setLagAdminStatus: Set port channel PortChannel99 admin status to up
+Dec  8 04:41:58.069705 leaf2 ERR #orchagent: message repeated 2 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:41:58.070043 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from down to down
+Dec  8 04:41:58.070434 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:58.071063 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from down to down
+Dec  8 04:41:58.071093 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:58.071473 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from down to down
+Dec  8 04:41:58.073754 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:58.073886 leaf2 NOTICE #teammgrd: :- setLagMtu: Set port channel PortChannel99 MTU to 9100
+Dec  8 04:41:58.074546 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from down to down
+Dec  8 04:41:58.077239 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:41:58.072345 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1003, ifindex: 42
+Dec  8 04:41:58.580315 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:41:58.072295 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:1 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4099
+Dec  8 04:42:01.814886 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:9 master:0 type:tun flags:69699
+Dec  8 04:42:01.583156 leaf2 NOTICE #syncd: message repeated 3 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:42:01.815127 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x11043, ifindex: 9
+Dec  8 04:42:01.815254 leaf2 NOTICE #syncd: message repeated 3 times: [ :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x11043, ifindex: 9]
+Dec  8 04:42:01.815268 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1003, ifindex: 42
+Dec  8 04:42:01.819401 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x11043, ifindex: 9
+Dec  8 04:42:01.819690 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:up) to state db
+Dec  8 04:42:01.819779 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:9 master:42 type:tun flags:69699
+Dec  8 04:42:01.822530 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:up) to state db
+Dec  8 04:42:01.822615 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:9 master:42 type:tun flags:69699
+Dec  8 04:42:01.823810 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:up) to state db
+Dec  8 04:42:01.823843 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:9 master:42 type:tun flags:69699
+Dec  8 04:42:01.819103 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:42:01.824417 leaf2 NOTICE #orchagent: :- setPortPvid: Set pvid 1 to port: Ethernet24
+Dec  8 04:42:01.824543 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:up) to state db
+Dec  8 04:42:01.824590 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:1 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4099
+Dec  8 04:42:01.824614 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:9 master:42 type:tun flags:69699
+Dec  8 04:42:01.826371 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:up) to state db
+Dec  8 04:42:01.826403 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:1 oper:1 addr:6e:24:9b:4f:a5:5d ifindex:9 master:42 type:tun flags:69699
+Dec  8 04:42:01.827239 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:up) to state db
+Dec  8 04:42:01.820204 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x11043, ifindex: 9
+Dec  8 04:42:01.828712 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:42:01.830498 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:42 type:tun flags:4098
+
+########## RESTORE LAG
+=== MARK 04:42:08.059
+CONFIG: [ ] APPL: [ ] STATE: [ ]
+teamd procs: 0
+Device "PortChannel99" does not exist.
+9: Ethernet24: <BROADCAST,MULTICAST> mtu 9100 qdisc mq state DOWN mode DEFAULT group default qlen 1000
+APPL PORT_TABLE:Ethernet24: down 9100 down 
+--- swss.rec delta
+2026-12-08.04:42:08.454711|LAG_MEMBER_TABLE:PortChannel99:Ethernet24|DEL
+2026-12-08.04:42:08.456346|LAG_TABLE:PortChannel99|SET|admin_status:up|oper_status:down|mtu:9100
+2026-12-08.04:42:08.459297|PORT_TABLE:Ethernet24|SET|admin_status:down|mtu:9100
+2026-12-08.04:42:08.462791|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:42:08.462830|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.04:42:11.794500|LAG_TABLE:PortChannel99|SET|admin_status:down|oper_status:down|mtu:9100
+2026-12-08.04:42:11.795755|LAG_TABLE:PortChannel99|DEL
+2026-12-08.04:42:11.800294|ROUTE_TABLE:::/0|DEL
+2026-12-08.04:42:11.800328|ROUTE_TABLE:0.0.0.0/0|DEL
+--- sairedis.rec delta (no get/query/stats)
+2026-12-08.04:42:08.454837|r|SAI_OBJECT_TYPE_LAG_MEMBER:oid:0x1b000000000610
+2026-12-08.04:42:08.462912|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+2026-12-08.04:42:11.795825|r|SAI_OBJECT_TYPE_LAG:oid:0x200000000060f
+2026-12-08.04:42:11.800432|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id":"oid:0x2
+--- syslog delta (swss daemons)
+Dec  8 04:42:08.450549 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:0 type:tun flags:4098
+Dec  8 04:42:08.451745 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:42:08.451852 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:Ethernet24 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:9 master:0 type:tun flags:4098
+Dec  8 04:42:08.452413 leaf2 NOTICE #portsyncd: :- onMsg: Publish Ethernet24(ok:down) to state db
+Dec  8 04:42:08.452444 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:1 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4099
+Dec  8 04:42:07.590092 leaf2 NOTICE #syncd: message repeated 5 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:42:08.454078 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:42:08.454305 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: Ethernet24, ifflags: 0x1002, ifindex: 9
+Dec  8 04:42:08.454423 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1003, ifindex: 42
+Dec  8 04:42:08.454178 leaf2 ERR #orchagent: message repeated 10 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:42:08.456026 leaf2 NOTICE #orchagent: :- removeLagMember: Remove member Ethernet24 from LAG PortChannel99 lid:200000000060f lmid:1b000000000610
+Dec  8 04:42:08.456160 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:42:08.456389 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from down to down
+Dec  8 04:42:08.458881 leaf2 NOTICE #teammgrd: :- removeLagMember: Remove Ethernet24 from port channel PortChannel99
+Dec  8 04:42:08.459087 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:42:08.591433 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+Dec  8 04:42:11.785741 leaf2 NOTICE #teammgrd: :- removeLag: Stop port channel PortChannel99
+Dec  8 04:42:11.788050 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:16 key:PortChannel99 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4098
+Dec  8 04:42:11.594260 leaf2 NOTICE #syncd: message repeated 3 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:42:11.788165 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_NEWLINK ifname: PortChannel99, ifflags: 0x1002, ifindex: 42
+Dec  8 04:42:11.790710 leaf2 NOTICE #syncd: :- asyncOnLinkMsg: received RTM_DELLINK ifname: PortChannel99, ifflags: 0x1002, ifindex: 42
+Dec  8 04:42:11.791084 leaf2 NOTICE #portsyncd: :- onMsg: nlmsg type:17 key:PortChannel99 admin:0 oper:0 addr:6e:24:9b:4f:a5:5d ifindex:42 master:0 type:team flags:4098
+Dec  8 04:42:11.791731 leaf2 ERR #orchagent: message repeated 6 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE]
+Dec  8 04:42:11.794588 leaf2 NOTICE #orchagent: :- updatePortOperStatus: Port PortChannel99 oper state set from down to down
+Dec  8 04:42:11.795438 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:42:11.797642 leaf2 NOTICE #orchagent: :- removeLag: Remove LAG PortChannel99 lid:200000000060f
+Dec  8 04:42:11.799680 leaf2 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:42:12.595452 leaf2 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME
+=== SNAPSHOT AFTER 04:42:16
+cfgdb keys: 324
+cfgdb md5: b96239a2328310e14285c38b4537ce45
+appl PORT/VLAN*/LAG*/INTF: 34/3/0/12
+asic VLAN/VLAN_MEMBER/BRIDGE_PORT/LAG/LAG_MEMBER/RIF: 2/2/2/0/0/6
+kernel: 1 vlan/pc netdevs; Ethernet0 mtu 9100; Ethernet24 mtu 9100 DOWN
+bgp:
+10.0.1.2        4      65100    695116    695117       34    0    0 00:01:28            7       12 N/A
+10.0.2.2        4      65100    695112    695116       34    0    0 01w1d01h            7       12 N/A
+10.0.3.2        4      65100    695113    695115       34    0    0 01w1d01h            7       12 N/A
+10.0.4.2        4      65100    695112    695115       34    0    0 01w1d01h            7       12 N/A

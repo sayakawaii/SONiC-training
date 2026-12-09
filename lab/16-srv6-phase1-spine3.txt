@@ -1,0 +1,47 @@
+### spine3 05:04:48 PHASE1 SRv6 locator + uN SID
+$ redis-cli -n 4 hset "SRV6_MY_LOCATORS|loc1" prefix FCBB:BBBB:20:: block_len 32 node_len 16 func_len 16 arg_len 0
+5
+$ redis-cli -n 4 hset "SRV6_MY_SIDS|loc1|FCBB:BBBB:20::/48" action uN decap_dscp_mode pipe
+2
+== FRR after CONFIG_DB only (no bgpcfgd in this image):
+Locator:
+Name                 ID      Prefix                   Status
+-------------------- ------- ------------------------ -------
+
+== vtysh config 05:04:50
+== show segment-routing srv6 locator
+Locator:
+Name                 ID      Prefix                   Status
+-------------------- ------- ------------------------ -------
+loc1                       1 fcbb:bbbb:20::/48        Up
+
+== running-config srv6
+segment-routing
+ srv6
+  static-sids
+   sid fcbb:bbbb:20::/48 locator loc1 behavior uN
+  exit
+  !
+ exit
+ !
+ srv6
+  locators
+   locator loc1
+    prefix fcbb:bbbb:20::/48 block-len 32 node-len 16
+    behavior usid
+   exit
+   !
+  exit
+  !
+ exit
+ !
+exit
+== show ipv6 route fcbb:bbbb:20::/48
+% Network not in table
+== kernel
+== APPL SRV6
+== ASIC MY_SID/TUNNEL
+== swss.rec new
+2026-12-08.05:04:48.937273|SRV6_MY_SIDS|loc1|FCBB:BBBB:20::/48|SET|action:uN|decap_dscp_mode:pipe
+== sairedis.rec new (non-get)
+== syslog new srv6/orchagent/fpmsyncd/zebra

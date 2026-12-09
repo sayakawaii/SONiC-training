@@ -1,0 +1,48 @@
+##### RESTORE 04:40:06
+2
+--- sairedis (remove/set)
+2026-12-08.04:40:06.198177|r|SAI_OBJECT_TYPE_ACL_ENTRY:oid:0x80000000005f1
+2026-12-08.04:40:06.200763|r|SAI_OBJECT_TYPE_ACL_COUNTER:oid:0x90000000005f0
+2026-12-08.04:40:08.517678|r|SAI_OBJECT_TYPE_ACL_TABLE_GROUP_MEMBER:oid:0xc0000000005ef
+2026-12-08.04:40:08.520672|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000002|SAI_PORT_ATTR_INGRESS_ACL=oid:0x0
+2026-12-08.04:40:08.522510|r|SAI_OBJECT_TYPE_ACL_TABLE_GROUP:oid:0xb0000000005ee
+2026-12-08.04:40:08.524399|r|SAI_OBJECT_TYPE_ACL_TABLE:oid:0x70000000005ed
+2026-12-08.04:40:08.904180|r|SAI_OBJECT_TYPE_ACL_TABLE_GROUP_MEMBER:oid:0xc0000000005f4
+2026-12-08.04:40:08.906620|s|SAI_OBJECT_TYPE_PORT:oid:0x10000000000f3|SAI_PORT_ATTR_INGRESS_ACL=oid:0x0
+2026-12-08.04:40:08.908024|r|SAI_OBJECT_TYPE_ACL_TABLE_GROUP:oid:0xb0000000005f3
+2026-12-08.04:40:08.910038|r|SAI_OBJECT_TYPE_ACL_TABLE:oid:0x70000000005f2
+--- syslog
+Dec  8 04:40:06.193830 spine2 NOTICE #orchagent: :- removeAclRule: ACL rule [RULE_BAD] in table [LAB12_ACL] already deleted
+Dec  8 04:40:06.197313 spine2 NOTICE #syncd: :- removeObject: Trying to remove nonexisting SAI_OBJECT_TYPE_ACL_COUNTER oid:0x90000000005f0
+Dec  8 04:40:06.202481 spine2 NOTICE #orchagent: :- remove: Successfully deleted ACL rule RULE_ICMP in table LAB12_ACL
+Dec  8 04:40:08.517650 spine2 NOTICE #orchagent: :- bindAclTable: Unbind table LAB12_ACL to ports
+Dec  8 04:40:08.520638 spine2 NOTICE #orchagent: :- unbindRemoveAclTableGroup: Removing port OID 1000000000002 ACL table group ID
+Dec  8 04:40:08.524347 spine2 NOTICE #orchagent: :- unbind: 1000000000002 port is unbound from LAB12_ACL ACL table
+Dec  8 04:40:08.526888 spine2 NOTICE #orchagent: :- removeAclTable: Successfully deleted ACL table LAB12_ACL
+Dec  8 04:40:08.904150 spine2 NOTICE #orchagent: :- bindAclTable: Unbind table LAB12_LDR to ports
+Dec  8 04:40:08.906496 spine2 NOTICE #orchagent: :- unbindRemoveAclTableGroup: Removing port OID 10000000000f3 ACL table group ID
+Dec  8 04:40:08.909921 spine2 NOTICE #orchagent: :- unbind: 10000000000f3 port is unbound from LAB12_LDR ACL table
+Dec  8 04:40:08.912054 spine2 NOTICE #orchagent: :- removeAclTable: Successfully deleted ACL table LAB12_LDR
+##### VERIFY
+=== CONFIG_DB ACL_* keys
+
+=== STATE_DB ACL table/rule keys
+
+
+=== ASIC ACL objects
+ASIC_STATE:SAI_OBJECT_TYPE_ACL_TABLE:oid:0x70000000000e1
+=== Ethernet0 ACL attrs
+SAI_PORT_ATTR_INGRESS_ACL	oid:0x0
+=== COUNTERS ACL map
+
+=== FLEX ACL
+FLEX_COUNTER_GROUP_TABLE:ACL_STAT_COUNTER
+=== BGP
+10.0.2.1        4      65101    694992    694989       11    0    0 01w1d01h            2        9 N/A
+10.0.2.3        4      65102    694983    694981       11    0    0 01w1d01h            2        9 N/A
+10.0.2.5        4      65103    694975    694973       11    0    0 01w1d01h            2        9 N/A
+10.0.2.7        4      65104    694965    694965       11    0    0 01w1d01h            2        9 N/A
+Ethernet0 up up 
+Ethernet4 up up 
+Ethernet8 up up 
+Ethernet12 up up 

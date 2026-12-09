@@ -1,0 +1,356 @@
+=== date
+Tue Dec  8 04:38:29 UTC 2026
+=== processes
+    178 /usr/bin/syncd -u -s -B null -l -p /usr/share/sonic/hwsku/sai.profile
+    187 /usr/bin/portsyncd
+    217 /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m 72:98:2f:41:c2:cc
+    244 /usr/bin/neighsyncd
+    276 /usr/bin/fdbsyncd
+    300 /usr/bin/teamsyncd
+    328 /usr/bin/fpmsyncd
+    676 /usr/bin/natsyncd
+=== supervisorctl status
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 724, uptime 8 days, 1:05:13
+buffermgrd                       RUNNING   pid 631, uptime 8 days, 1:05:25
+coppmgrd                         RUNNING   pid 231, uptime 8 days, 1:05:54
+fabricmgrd                       RUNNING   pid 684, uptime 8 days, 1:05:16
+fdbsyncd                         RUNNING   pid 276, uptime 8 days, 1:05:50
+fpmsyncd                         RUNNING   pid 328, uptime 8 days, 1:05:43
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 570, uptime 8 days, 1:05:34
+mgmtd                            RUNNING   pid 614, uptime 8 days, 1:05:29
+natmgrd                          RUNNING   pid 673, uptime 8 days, 1:05:20
+natsyncd                         RUNNING   pid 676, uptime 8 days, 1:05:18
+nbrmgrd                          RUNNING   pid 635, uptime 8 days, 1:05:24
+neighsyncd                       RUNNING   pid 244, uptime 8 days, 1:05:52
+orchagent                        RUNNING   pid 217, uptime 8 days, 1:05:56
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 439, uptime 8 days, 1:05:36
+portsyncd                        RUNNING   pid 187, uptime 8 days, 1:05:59
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 133, uptime 8 days, 1:06:05
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 128, uptime 8 days, 1:06:07
+sflowmgrd                        RUNNING   pid 651, uptime 8 days, 1:05:21
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 628, uptime 8 days, 1:05:27
+syncd                            RUNNING   pid 178, uptime 8 days, 1:06:01
+teammgrd                         RUNNING   pid 400, uptime 8 days, 1:05:41
+teamsyncd                        RUNNING   pid 300, uptime 8 days, 1:05:47
+tunnelmgrd                       RUNNING   pid 679, uptime 8 days, 1:05:17
+vlanmgrd                         RUNNING   pid 576, uptime 8 days, 1:05:32
+vrfmgrd                          RUNNING   pid 414, uptime 8 days, 1:05:38
+vxlanmgrd                        RUNNING   pid 638, uptime 8 days, 1:05:23
+zebra                            RUNNING   pid 596, uptime 8 days, 1:05:31
+=== DEBUG_COUNTER_CAPABILITIES (STATE_DB)
+-- DEBUG_COUNTER_CAPABILITIES|PORT_EGRESS_DROPS
+count	3
+reasons	[L3_ANY,L2_ANY]
+-- DEBUG_COUNTER_CAPABILITIES|PORT_INGRESS_DROPS
+count	3
+reasons	[ACL_ANY,L3_ANY,L2_ANY]
+-- DEBUG_COUNTER_CAPABILITIES|SWITCH_EGRESS_DROPS
+count	3
+reasons	[L3_ANY,L2_ANY]
+-- DEBUG_COUNTER_CAPABILITIES|SWITCH_INGRESS_DROPS
+count	3
+reasons	[ACL_ANY,L3_ANY,L2_ANY]
+=== CONFIG_DB DEBUG_COUNTER
+
+=== show dropcounters capabilities
+/bin/sh: 1: sudo: not found
+Counter Type            Total
+--------------------  -------
+PORT_INGRESS_DROPS          3
+PORT_EGRESS_DROPS           3
+SWITCH_EGRESS_DROPS         3
+SWITCH_INGRESS_DROPS        3
+
+PORT_INGRESS_DROPS
+        ACL_ANY
+        L3_ANY
+        L2_ANY
+
+PORT_EGRESS_DROPS
+        L3_ANY
+        L2_ANY
+
+SWITCH_EGRESS_DROPS
+        L3_ANY
+        L2_ANY
+
+SWITCH_INGRESS_DROPS
+        ACL_ANY
+        L3_ANY
+        L2_ANY
+=== show dropcounters configuration
+/bin/sh: 1: sudo: not found
+Counter    Alias    Group    Type    Reasons    Description    Drop Monitor    Window    Drop Count Threshold    Incident Count Threshold
+---------  -------  -------  ------  ---------  -------------  --------------  --------  ----------------------  --------------------------
+=== CRM Config
+	
+=== CRM COUNTERS_DB keys
+CRM:ACL_STATS:EGRESS:LAG
+CRM:ACL_STATS:EGRESS:PORT
+CRM:ACL_STATS:EGRESS:RIF
+CRM:ACL_STATS:EGRESS:SWITCH
+CRM:ACL_STATS:EGRESS:VLAN
+CRM:ACL_STATS:INGRESS:LAG
+CRM:ACL_STATS:INGRESS:PORT
+CRM:ACL_STATS:INGRESS:RIF
+CRM:ACL_STATS:INGRESS:SWITCH
+CRM:ACL_STATS:INGRESS:VLAN
+CRM:STATS
+crm_stats_dnat_entry_used	0
+crm_stats_fdb_entry_used	0
+crm_stats_ipmc_entry_used	0
+crm_stats_ipv4_neighbor_used	4
+crm_stats_ipv4_nexthop_used	4
+crm_stats_ipv4_route_used	18
+crm_stats_ipv6_neighbor_used	0
+crm_stats_ipv6_nexthop_used	0
+crm_stats_ipv6_route_used	3
+crm_stats_mpls_inseg_used	0
+crm_stats_mpls_nexthop_used	0
+crm_stats_nexthop_group_map_used	0
+crm_stats_nexthop_group_member_used	0
+crm_stats_nexthop_group_used	0
+crm_stats_snat_entry_used	0
+crm_stats_srv6_my_sid_entry_used	0
+crm_stats_dnat_entry_available	100
+crm_stats_fdb_entry_available	800
+crm_stats_ipmc_entry_available	100
+crm_stats_ipv4_neighbor_available	4000
+crm_stats_ipv4_nexthop_available	32000
+crm_stats_ipv4_route_available	100000
+crm_stats_ipv6_neighbor_available	2000
+crm_stats_ipv6_nexthop_available	32000
+crm_stats_ipv6_route_available	10000
+crm_stats_mpls_inseg_available	1000
+crm_stats_mpls_nexthop_available	1000
+crm_stats_nexthop_group_available	400
+crm_stats_nexthop_group_map_available	512
+crm_stats_nexthop_group_member_available	16000
+crm_stats_snat_entry_available	100
+crm_stats_srv6_my_sid_entry_available	0
+=== crm show summary/resources
+
+Error! Could not get CRM configuration.
+
+
+Resource Name           Used Count    Available Count
+--------------------  ------------  -----------------
+ipv4_route                      18             100000
+ipv6_route                       3              10000
+ipv4_nexthop                     4              32000
+ipv6_nexthop                     0              32000
+ipv4_neighbor                    4               4000
+ipv6_neighbor                    0               2000
+nexthop_group_member             0              16000
+nexthop_group                    0                400
+fdb_entry                        0                800
+ipmc_entry                       0                100
+snat_entry                       0                100
+dnat_entry                       0                100
+mpls_inseg                       0               1000
+mpls_nexthop                     0               1000
+srv6_my_sid_entry                0                  0
+
+
+Stage    Bind Point    Resource Name      Used Count    Available Count
+-------  ------------  ---------------  ------------  -----------------
+INGRESS  PORT          acl_group                   0                200
+INGRESS  PORT          acl_table                   0                  3
+INGRESS  LAG           acl_group                   0                200
+INGRESS  LAG           acl_table                   0                  3
+INGRESS  VLAN          acl_group                   0                200
+INGRESS  VLAN          acl_table                   0                  3
+INGRESS  RIF           acl_group                   0                200
+INGRESS  RIF           acl_table                   0                  3
+INGRESS  SWITCH        acl_group                   0                200
+INGRESS  SWITCH        acl_table                   1                  3
+EGRESS   PORT          acl_group                   0                200
+EGRESS   PORT          acl_table                   0                  3
+EGRESS   LAG           acl_group                   0                200
+EGRESS   LAG           acl_table                   0                  3
+EGRESS   VLAN          acl_group                   0                200
+EGRESS   VLAN          acl_table                   0                  3
+EGRESS   RIF           acl_group                   0                200
+EGRESS   RIF           acl_table                   0                  3
+EGRESS   SWITCH        acl_group                   0                200
+EGRESS   SWITCH        acl_table                   0                  3
+
+
+Table ID    Resource Name    Used Count    Available Count
+----------  ---------------  ------------  -----------------
+
+=== loglevels
+LOGGER|SAI_API_ACL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ARS SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ARS_PROFILE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_BFD SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_BMTOR SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_BRIDGE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_BUFFER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_COUNTER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_ACL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_APPLIANCE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_DIRECTION_LOOKUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_ENI SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_FLOW SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_HA SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_INBOUND_ROUTING SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_METER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_OUTBOUND_CA_TO_PA SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_OUTBOUND_PORT_MAP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_OUTBOUND_ROUTING SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_PA_VALIDATION SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_TRUSTED_VNI SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_TUNNEL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_VIP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DASH_VNET SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DEBUG_COUNTER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_DTEL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_FDB SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_GENERIC_PROGRAMMABLE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_HASH SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_HOSTIF SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ICMP_ECHO SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_IPMC SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_IPMC_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_IPSEC SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ISOLATION_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_L2MC SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_L2MC_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_LAG SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MACSEC SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MCAST_FDB SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MIRROR SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MPLS SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_MY_MAC SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NAT SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NEIGHBOR SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NEXT_HOP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_NEXT_HOP_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_POE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_POLICER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_PORT SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_PREFIX_COMPRESSION SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_QOS_MAP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_QUEUE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ROUTE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_ROUTER_INTERFACE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_RPF_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SAMPLEPACKET SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SCHEDULER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SCHEDULER_GROUP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SRV6 SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_STP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SWITCH SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SYNCE SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_SYSTEM_PORT SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_TAM SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_TUNNEL SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_TWAMP SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_UDF SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_VIRTUAL_ROUTER SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_VLAN SAI_LOG_LEVEL_NOTICE
+LOGGER|SAI_API_WRED SAI_LOG_LEVEL_NOTICE
+LOGGER|buffermgrd NOTICE
+LOGGER|coppmgrd NOTICE
+LOGGER|fabricmgrd NOTICE
+LOGGER|fdbsyncd NOTICE
+LOGGER|fpmsyncd NOTICE
+LOGGER|intfmgrd NOTICE
+LOGGER|natmgrd NOTICE
+LOGGER|natsyncd NOTICE
+LOGGER|nbrmgrd NOTICE
+LOGGER|neighsyncd NOTICE
+LOGGER|orchagent NOTICE
+LOGGER|portmgrd NOTICE
+LOGGER|portsyncd NOTICE
+LOGGER|sflowmgrd NOTICE
+LOGGER|syncd NOTICE
+LOGGER|teammgrd NOTICE
+LOGGER|teamsyncd NOTICE
+LOGGER|tunnelmgrd NOTICE
+LOGGER|vlanmgrd NOTICE
+LOGGER|vrfmgrd NOTICE
+LOGGER|vxlanmgrd NOTICE
+=== swssloglevel -p
+SAI_API_ACL                   SAI_LOG_LEVEL_NOTICE
+SAI_API_ARS                   SAI_LOG_LEVEL_NOTICE
+SAI_API_ARS_PROFILE           SAI_LOG_LEVEL_NOTICE
+SAI_API_BFD                   SAI_LOG_LEVEL_NOTICE
+SAI_API_BMTOR                 SAI_LOG_LEVEL_NOTICE
+SAI_API_BRIDGE                SAI_LOG_LEVEL_NOTICE
+SAI_API_BUFFER                SAI_LOG_LEVEL_NOTICE
+SAI_API_COUNTER               SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_ACL              SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_APPLIANCE        SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_DIRECTION_LOOKUP SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_ENI              SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_FLOW             SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_HA               SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_INBOUND_ROUTING  SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_METER            SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_OUTBOUND_CA_TO_PASAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_OUTBOUND_PORT_MAPSAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_OUTBOUND_ROUTING SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_PA_VALIDATION    SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_TRUSTED_VNI      SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_TUNNEL           SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_VIP              SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_VNET             SAI_LOG_LEVEL_NOTICE
+SAI_API_DEBUG_COUNTER         SAI_LOG_LEVEL_NOTICE
+SAI_API_DTEL                  SAI_LOG_LEVEL_NOTICE
+SAI_API_FDB                   SAI_LOG_LEVEL_NOTICE
+SAI_API_GENERIC_PROGRAMMABLE  SAI_LOG_LEVEL_NOTICE
+SAI_API_HASH                  SAI_LOG_LEVEL_NOTICE
+SAI_API_HOSTIF                SAI_LOG_LEVEL_NOTICE
+=== sairedis.rec flex lines
+21
+2026-11-30.03:32:37.610858|p|SWITCH_STAT_COUNTER|POLL_INTERVAL=60000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=disable
+2026-11-30.03:32:38.016778|p|PORT_STAT_COUNTER|POLL_INTERVAL=1000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=disable
+2026-11-30.03:32:38.034050|p|PORT_PHY_ATTR|POLL_INTERVAL=10000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=disable
+2026-11-30.03:32:38.044062|p|PORT_PHY_SERDES_ATTR|POLL_INTERVAL=10000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=disable
+2026-11-30.03:32:38.064562|p|PORT_BUFFER_DROP_STAT|POLL_INTERVAL=60000|STATS_MODE=STATS_MODE_READ|FLEX_COUNTER_STATUS=disable
+=== COUNTERS:oid key
+
+=== COUNTERS_QUEUE_NAME_MAP sample + queue counters
+
+	
+=== COUNTERS_LAG_NAME_MAP
+	
+=== RATES:PORT
+
+=== BGP
+BGP router identifier 10.255.1.1, local AS number 65100 VRF default vrf-id 0
+BGP table version 14
+RIB entries 19, using 2432 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.1        4      65101    694888    694890       14    0    0 01:11:35            2       10 N/A
+10.0.1.3        4      65102    694882    694882       14    0    0 01w1d01h            2       10 N/A
+10.0.1.5        4      65103    694875    694874       14    0    0 01w1d01h            3       10 N/A
+10.0.1.7        4      65104    694865    694866       14    0    0 01w1d01h            2       10 N/A
+
+Total number of neighbors 4
+=== DB list
+        "COUNTERS_DB": {
+            "id": 2,
+            "separator": ":",
+            "instance": "redis"
+--
+        "FLEX_COUNTER_DB": {
+            "id": 5,
+            "separator": ":",
+            "instance": "redis"
+--
+        "STATE_DB": {
+            "id": 6,
+            "separator": "|",
+            "instance": "redis"

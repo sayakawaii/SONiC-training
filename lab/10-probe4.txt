@@ -1,0 +1,6 @@
+Dec  8 04:51:51.585371 spine1 ERR #orchagent: message repeated 30 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_
+Dec  8 04:51:51.592210 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:52:41.431628 spine1 ERR #orchagent: message repeated 69 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_
+Dec  8 04:52:41.554452 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+Dec  8 04:57:41.431627 spine1 ERR #orchagent: message repeated 361 times: [ :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS
+Dec  8 04:57:41.510242 spine1 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE

@@ -1,0 +1,320 @@
+=== date
+Tue Dec  8 04:38:57 UTC 2026
+=== hostname
+leaf4
+=== supervisorctl status
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 601, uptime 8 days, 1:04:56
+buffermgrd                       RUNNING   pid 534, uptime 8 days, 1:06:04
+coppmgrd                         RUNNING   pid 206, uptime 8 days, 1:06:36
+fabricmgrd                       RUNNING   pid 562, uptime 8 days, 1:05:53
+fdbsyncd                         RUNNING   pid 263, uptime 8 days, 1:06:32
+fpmsyncd                         RUNNING   pid 347, uptime 8 days, 1:06:28
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 497, uptime 8 days, 1:06:18
+mgmtd                            RUNNING   pid 529, uptime 8 days, 1:06:10
+natmgrd                          RUNNING   pid 551, uptime 8 days, 1:05:57
+natsyncd                         RUNNING   pid 554, uptime 8 days, 1:05:56
+nbrmgrd                          RUNNING   pid 538, uptime 8 days, 1:06:02
+neighsyncd                       RUNNING   pid 238, uptime 8 days, 1:06:35
+orchagent                        RUNNING   pid 190, uptime 8 days, 1:06:38
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 366, uptime 8 days, 1:06:21
+portsyncd                        RUNNING   pid 174, uptime 8 days, 1:06:41
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 133, uptime 8 days, 1:06:48
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 128, uptime 8 days, 1:06:50
+sflowmgrd                        RUNNING   pid 548, uptime 8 days, 1:05:59
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 531, uptime 8 days, 1:06:07
+syncd                            RUNNING   pid 166, uptime 8 days, 1:06:43
+teammgrd                         RUNNING   pid 350, uptime 8 days, 1:06:25
+teamsyncd                        RUNNING   pid 329, uptime 8 days, 1:06:30
+tunnelmgrd                       RUNNING   pid 557, uptime 8 days, 1:05:55
+vlanmgrd                         RUNNING   pid 503, uptime 8 days, 1:06:15
+vrfmgrd                          RUNNING   pid 353, uptime 8 days, 1:06:23
+vxlanmgrd                        RUNNING   pid 541, uptime 8 days, 1:06:01
+zebra                            RUNNING   pid 523, uptime 8 days, 1:06:12
+=== bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.4, local AS number 65104 VRF default vrf-id 0
+BGP table version 23
+RIB entries 25, using 3200 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.6        4      65100    694892    694891       23    0    0 01w1d01h            8       13 N/A
+10.0.2.6        4      65100    694891    694891       23    0    0 01w1d01h            8       13 N/A
+10.0.3.6        4      65100    694890    694891       23    0    0 01w1d01h            8       13 N/A
+10.0.4.6        4      65100    694890    694891       23    0    0 01w1d01h            8       13 N/A
+
+Total number of neighbors 4
+=== route count FRR
+Route Source         Routes               FIB  (vrf default)
+kernel               1                    1                    
+connected            7                    7                    
+ebgp                 11                   11                   
+ibgp                 0                    0                    
+------
+Totals               19                   19                   
+
+=== APPL ROUTE_TABLE count
+17
+=== ASIC ROUTE_ENTRY count
+26
+=== ASIC NHG count
+1
+=== ASIC total keys
+1537
+=== STATE WARM_RESTART_ENABLE_TABLE
+=== STATE WARM_RESTART_TABLE
+WARM_RESTART_TABLE|bgp: restore_count 0 state disabled 
+WARM_RESTART_TABLE|coppmgrd: restore_count 0 
+WARM_RESTART_TABLE|fdbsyncd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|intfmgrd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|natsyncd: restore_count 0 
+WARM_RESTART_TABLE|nbrmgrd: restore_count 0 
+WARM_RESTART_TABLE|neighsyncd: restore_count 0 
+WARM_RESTART_TABLE|orchagent: restore_count 0 
+WARM_RESTART_TABLE|portsyncd: restore_count 0 
+WARM_RESTART_TABLE|syncd: restore_count 0 
+WARM_RESTART_TABLE|teammgrd: restore_count 0 
+WARM_RESTART_TABLE|teamsyncd: restore_count 0 
+WARM_RESTART_TABLE|tunnelmgrd: restore_count 0 
+WARM_RESTART_TABLE|vlanmgrd: restore_count 0 
+WARM_RESTART_TABLE|vrfmgrd: restore_count 0 state disabled 
+WARM_RESTART_TABLE|vxlanmgrd: restore_count 0 
+=== CONFIG WARM_RESTART
+=== STATE BGP_STATE_TABLE
+
+=== show warm_restart state
+/bin/sh: 1: sudo: not found
+name          restore_count  state
+----------  ---------------  --------
+vxlanmgrd                 0
+teamsyncd                 0
+intfmgrd                  0  disabled
+coppmgrd                  0
+bgp                       0  disabled
+syncd                     0
+tunnelmgrd                0
+neighsyncd                0
+fdbsyncd                  0  disabled
+natsyncd                  0
+vrfmgrd                   0  disabled
+teammgrd                  0
+nbrmgrd                   0
+orchagent                 0
+portsyncd                 0
+vlanmgrd                  0
+=== show warm_restart config
+/bin/sh: 1: sudo: not found
+name    enable    timer_name    timer_duration    eoiu_enable
+------  --------  ------------  ----------------  -------------
+=== FRR graceful config
+13:router bgp 65104
+16: neighbor 10.0.1.6 remote-as 65100
+19: neighbor 10.0.2.6 remote-as 65100
+22: neighbor 10.0.3.6 remote-as 65100
+25: neighbor 10.0.4.6 remote-as 65100
+=== bgp neighbors GR
+BGP neighbor is 10.0.1.6, remote AS 65100, local AS 65104, external link
+    Long-lived Graceful Restart: advertised and received
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+  Graceful restart information:
+    End-of-RIB send: IPv4 Unicast
+    End-of-RIB received: IPv4 Unicast
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: No
+      End-of-RIB received: Yes
+BGP neighbor is 10.0.2.6, remote AS 65100, local AS 65104, external link
+    Long-lived Graceful Restart: advertised and received
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+  Graceful restart information:
+    End-of-RIB send: IPv4 Unicast
+    End-of-RIB received: IPv4 Unicast
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: No
+      End-of-RIB received: Yes
+BGP neighbor is 10.0.3.6, remote AS 65100, local AS 65104, external link
+    Long-lived Graceful Restart: advertised and received
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+  Graceful restart information:
+    End-of-RIB send: IPv4 Unicast
+    End-of-RIB received: IPv4 Unicast
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: No
+      End-of-RIB received: Yes
+BGP neighbor is 10.0.4.6, remote AS 65100, local AS 65104, external link
+    Long-lived Graceful Restart: advertised and received
+    Graceful Restart Capability: advertised and received
+      Remote Restart timer is 120 seconds
+  Graceful restart information:
+    End-of-RIB send: IPv4 Unicast
+    End-of-RIB received: IPv4 Unicast
+      Configured Restart Time(sec): 120
+      Received Restart Time(sec): 120
+      End-of-RIB sent: Yes
+      End-of-RIB sent after update: No
+      End-of-RIB received: Yes
+=== supervisord conf files
+supervisord.conf
+6:[program:start.sh]
+7:command=/usr/bin/start.sh
+16:[program:rsyslogd]
+17:command=/usr/sbin/rsyslogd -n
+26:[program:redis-server]
+27:command=/usr/bin/redis-server /etc/redis/redis.conf
+36:[program:redis-chassis]
+37:command=/bin/bash -c "{ [[ -s /var/lib/redis_chassis/dump.rdb ]] || rm -f /var/lib/redis_chassis/dump.rdb; } && mkdir -p /var/lib/redis_chassis && exec /usr/bin/redis-server /etc/redis/redis.conf --bind redis_chassis.server --port 6380 --protected-mode no --unixsocket /var/run/redis/redis_chassis.sock --pidfile /var/run/redis/redis_chassis.pid --dir /var/lib/redis_chassis"
+46:[program:syncd]
+47:command=/usr/bin/syncd_start.sh
+56:[program:gbsyncd]
+57:command=/usr/bin/syncd -s -p /usr/share/sonic/hwsku/pai.profile -x /usr/share/sonic/hwsku/context_config.json -g 1
+66:[program:gearsyncd]
+67:command=/usr/bin/gearsyncd -p /usr/share/sonic/hwsku/gearbox_config.json
+77:[program:portsyncd]
+78:command=/usr/bin/portsyncd
+87:[program:orchagent]
+88:command=/usr/bin/orchagent.sh
+97:[program:coppmgrd]
+98:command=/usr/bin/coppmgrd
+107:[program:neighsyncd]
+108:command=/usr/bin/neighsyncd
+117:[program:teamsyncd]
+118:command=/usr/bin/teamsyncd
+127:[program:vlanmgrd]
+128:command=/usr/bin/vlanmgrd
+137:[program:intfmgrd]
+138:command=/usr/bin/intfmgrd
+147:[program:portmgrd]
+148:command=/usr/bin/portmgrd
+157:[program:teammgrd]
+158:command=/usr/bin/teammgrd
+167:[program:mgmtd]
+168:command=/usr/lib/frr/mgmtd -A 127.0.0.1
+175:[program:zebra]
+176:command=/usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+185:[program:bgpd]
+186:command=/usr/lib/frr/bgpd -A 127.0.0.1
+195:[program:staticd]
+196:command=/usr/lib/frr/staticd -A 127.0.0.1
+205:[program:fpmsyncd]
+206:command=/usr/bin/fpmsyncd
+215:[program:pathd]
+216:command=/usr/lib/frr/pathd -A 127.0.0.1
+223:[program:arp_update]
+224:command=/usr/bin/arp_update
+233:[program:buffermgrd]
+234:command=/usr/bin/buffermgrd.sh
+243:[program:vrfmgrd]
+244:command=/usr/bin/vrfmgrd
+253:[program:restore_neighbors]
+254:command=/usr/bin/restore_neighbors.py
+265:[program:nbrmgrd]
+266:command=/usr/bin/nbrmgrd
+275:[program:vxlanmgrd]
+276:command=/usr/bin/vxlanmgrd
+285:[program:sflowmgrd]
+286:command=/usr/bin/sflowmgrd
+295:[program:natmgrd]
+296:command=/usr/bin/natmgrd
+305:[program:natsyncd]
+306:command=/usr/bin/natsyncd
+315:[program:fdbsyncd]
+316:command=/usr/bin/fdbsyncd
+325:[program:tunnelmgrd]
+326:command=/usr/bin/tunnelmgrd
+335:[program:fabricmgrd]
+336:command=/usr/bin/fabricmgrd
+=== start scripts
+/usr/bin/brcm_common_config_ut.sh
+/usr/bin/buffermgrd.sh
+/usr/bin/configdb-load.sh
+/usr/bin/orchagent.sh
+/usr/bin/readiness_probe.sh
+/usr/bin/sai_failure_dump.sh
+/usr/bin/saidump.sh
+/usr/bin/start.sh
+/usr/bin/syncd_init_common.sh
+/usr/bin/syncd_start.sh
+countersyncd
+fdbsyncd
+fpmsyncd
+gbsyncdmgrd
+gearsyncd
+mclagsyncd
+natsyncd
+neighsyncd
+orchagent_restart_check
+portsyncd
+start.sh
+syncd
+syncd_dash
+syncd_init_common.sh
+syncd_request_shutdown
+syncd_start.sh
+syncd_tests
+teamsyncd
+=== /etc/sonic
+asic_table.json
+config_db.json
+copp_cfg.json
+init_cfg.json
+port_breakout_config_db.json
+sonic_version.yml
+zero_profiles.json
+=== version
+---
+build_version: ''
+asic_type: vs
+commit_id: '199608ef8'
+branch: '202511'
+release: 'none'
+build_date: Sat Nov 28 14:55:42 UTC 2026
+build_number: 1290417
+built_by: azureuser@91b76509c000000
+sonic_os_version: 13
+=== syncd cmdline
+    166 Mon Nov 30 03:32:15 2026 /usr/bin/syncd -u -s -B null -l -p /usr/share/sonic/hwsku/sai.profile
+    174 Mon Nov 30 03:32:17 2026 /usr/bin/portsyncd
+    190 Mon Nov 30 03:32:20 2026 /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m fe:fe:76:24:6c:9e
+    238 Mon Nov 30 03:32:23 2026 /usr/bin/neighsyncd
+    263 Mon Nov 30 03:32:25 2026 /usr/bin/fdbsyncd
+    329 Mon Nov 30 03:32:28 2026 /usr/bin/teamsyncd
+    347 Mon Nov 30 03:32:30 2026 /usr/bin/fpmsyncd
+    523 Mon Nov 30 03:32:46 2026 /usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+    554 Mon Nov 30 03:33:02 2026 /usr/bin/natsyncd
+    601 Mon Nov 30 03:34:02 2026 /usr/lib/frr/bgpd -A 127.0.0.1
+=== rec sizes
+    381 /var/log/swss/swss.rec
+  47470 /var/log/swss/sairedis.rec
+  47851 total
+=== warmboot dir
+ls: cannot access '/host/warmboot': No such file or directory
+/var/warmboot:
+total 16
+drwxr-xr-x 3 root root 4096 Nov 28 14:58 .
+drwxr-xr-x 1 root root 4096 Nov 28 14:58 ..
+drwxr-xr-x 2 root root 4096 Nov 28 14:58 teamd
+=== fast-reboot present
+-rwxr-xr-x 1 root root  39920 Mar  9  2016 /usr/bin/orchagent_restart_check
+-rwxr-xr-x 1 root root 170720 Apr 12  2017 /usr/bin/syncd_request_shutdown
+-rwxr-xr-x 1 root root  37624 Nov 28 14:58 /usr/local/bin/fast-reboot
+-rwxr-xr-x 1 root root  37624 Nov 28 14:58 /usr/local/bin/warm-reboot
+=== ip neigh count
+6
+=== APPL NEIGH_TABLE count
+6

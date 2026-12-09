@@ -1,0 +1,20 @@
+Nov 30 03:32:30.423321 leaf1 ERR #syncd: :- vs_create_hostif_tap_interface: ifup failed on vEthernet24
+Nov 30 03:32:30.527219 leaf1 ERR #syncd: :- vs_create_hostif_tap_interface: ifup failed on vEthernet28
+Nov 30 03:32:30.631459 leaf1 ERR #syncd: :- vs_create_hostif_tap_interface: ifup failed on vEthernet36
+Nov 30 03:32:30.423253 leaf1 ERR #syncd: :- ifup: ioctl SIOCGIFFLAGS on socket 129 vEthernet24 failed, err -1
+Nov 30 03:32:30.527164 leaf1 ERR #syncd: :- ifup: ioctl SIOCGIFFLAGS on socket 131 vEthernet28 failed, err -1
+Nov 30 03:32:30.425852 leaf1 ERR #orchagent: :- create: create status: SAI_STATUS_FAILURE
+Nov 30 03:32:30.527779 leaf1 ERR #orchagent: :- create: create status: SAI_STATUS_FAILURE
+Nov 30 03:32:30.389819 leaf1 ERR #orchagent: :- initializePortMtuBulk: Failed to get mtu value from SAI for Port 1000000000148
+Nov 30 03:32:30.389828 leaf1 ERR #orchagent: :- initializePortMtuBulk: Failed to get mtu value from SAI for Port 1000000000149
+=== start ERR distinct
+   2057 ERR #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+    247 #orchagent: :- start: Encountered failure in create operation, SAI API: SAI_API_HOSTIF, status: SAI_STATUS_FAILURE
+=== processQuadEvent
+Nov 30 03:32:30.426453 leaf1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_TYPE: SAI_HOSTIF_TYPE_NETDEV
+Nov 30 03:32:30.426518 leaf1 ERR #syncd: :- processQuadEvent: attr: SAI_HOSTIF_ATTR_OBJ_ID: oid:0x1000000000148
+ eth0@if36  eth2@if14  eth6@if16  eth1@if39  eth3@if41  eth4@if43  eth5@if45 
+9: Ethernet24: <BROADCAST,MULTICAST> mtu 9100 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/ether 9a:76:f1:b8:0e:7a brd ff:ff:ff:ff:ff:ff
+=== hostif in asic
+Ethernet0 Ethernet8 Ethernet4 sonic\x5Fstel Ethernet20 Ethernet12 Ethernet16 

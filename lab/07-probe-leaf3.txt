@@ -1,0 +1,632 @@
+=== date
+Tue Dec  8 04:36:31 UTC 2026
+=== ps (route path processes)
+    167 /usr/bin/syncd -u -s -B null -l -p /usr/share/sonic/hwsku/sai.profile
+    191 /usr/bin/portsyncd
+    194 /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m fe:80:0a:27:02:c9
+    235 /usr/bin/neighsyncd
+    262 /usr/bin/fdbsyncd
+    294 /usr/bin/teamsyncd
+    348 /usr/bin/fpmsyncd
+    524 /usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+    532 /usr/lib/frr/staticd -A 127.0.0.1
+    555 /usr/bin/natsyncd
+    602 /usr/lib/frr/bgpd -A 127.0.0.1
+=== ss 2620
+ESTAB 0      0          127.0.0.1:49976    127.0.0.1:2620  users:(("zebra",pid=524,fd=32))   
+ESTAB 0      0          127.0.0.1:2620     127.0.0.1:49976 users:(("fpmsyncd",pid=348,fd=30))
+=== ss listen
+LISTEN 0      2          127.0.0.1:2620       0.0.0.0:*    users:(("fpmsyncd",pid=348,fd=25))   
+LISTEN 0      3          127.0.0.1:2601       0.0.0.0:*    users:(("zebra",pid=524,fd=24))      
+LISTEN 0      3          127.0.0.1:2605       0.0.0.0:*    users:(("bgpd",pid=602,fd=15))       
+=== vtysh show running-config
+Building configuration...
+
+Current configuration:
+!
+frr version 10.4.1
+frr defaults traditional
+hostname leaf3
+zebra nexthop-group keep 1
+fpm address 127.0.0.1
+no fpm use-next-hop-groups
+service integrated-vtysh-config
+!
+router bgp 65103
+ bgp router-id 10.255.2.3
+ no bgp ebgp-requires-policy
+ neighbor 10.0.1.4 remote-as 65100
+ neighbor 10.0.1.4 timers 1 3
+ neighbor 10.0.1.4 timers connect 5
+ neighbor 10.0.2.4 remote-as 65100
+ neighbor 10.0.2.4 timers 1 3
+ neighbor 10.0.2.4 timers connect 5
+ neighbor 10.0.3.4 remote-as 65100
+ neighbor 10.0.3.4 timers 1 3
+ neighbor 10.0.3.4 timers connect 5
+ neighbor 10.0.4.4 remote-as 65100
+ neighbor 10.0.4.4 timers 1 3
+ neighbor 10.0.4.4 timers connect 5
+ !
+ address-family ipv4 unicast
+  network 10.255.2.3/32
+  network 192.168.3.0/24
+  maximum-paths 8
+ exit-address-family
+exit
+!
+ip nht resolve-via-default
+!
+ipv6 nht resolve-via-default
+!
+end
+=== show ip route
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+IPv4 unicast VRF default:
+K>* 0.0.0.0/0 [0/0] via 172.31.254.1, eth0, weight 1, 01w1d01h
+C>* 10.0.1.4/31 is directly connected, Ethernet0, weight 1, 01w1d01h
+C>* 10.0.2.4/31 is directly connected, Ethernet4, weight 1, 01w1d01h
+C>* 10.0.3.4/31 is directly connected, Ethernet8, weight 1, 01w1d01h
+C>* 10.0.4.4/31 is directly connected, Ethernet12, weight 1, 01w1d01h
+B>* 10.255.1.1/32 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01w1d01h
+B>* 10.255.1.2/32 [20/0] via 10.0.2.4, Ethernet4, weight 1, 01w1d01h
+B>* 10.255.1.3/32 [20/0] via 10.0.3.4, Ethernet8, weight 1, 01w1d01h
+B>* 10.255.1.4/32 [20/0] via 10.0.4.4, Ethernet12, weight 1, 01w1d01h
+B>* 10.255.2.1/32 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01:09:32
+  *                      via 10.0.2.4, Ethernet4, weight 1, 01:09:32
+  *                      via 10.0.3.4, Ethernet8, weight 1, 01:09:32
+  *                      via 10.0.4.4, Ethernet12, weight 1, 01:09:32
+B>* 10.255.2.2/32 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01w1d01h
+  *                      via 10.0.2.4, Ethernet4, weight 1, 01w1d01h
+  *                      via 10.0.3.4, Ethernet8, weight 1, 01w1d01h
+  *                      via 10.0.4.4, Ethernet12, weight 1, 01w1d01h
+C>* 10.255.2.3/32 is directly connected, Loopback0, weight 1, 01w1d01h
+B>* 10.255.2.4/32 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01w1d01h
+  *                      via 10.0.2.4, Ethernet4, weight 1, 01w1d01h
+  *                      via 10.0.3.4, Ethernet8, weight 1, 01w1d01h
+  *                      via 10.0.4.4, Ethernet12, weight 1, 01w1d01h
+C>* 172.31.254.0/24 is directly connected, eth0, weight 1, 01w1d01h
+B>* 192.168.1.0/24 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01:09:32
+  *                       via 10.0.2.4, Ethernet4, weight 1, 01:09:32
+  *                       via 10.0.3.4, Ethernet8, weight 1, 01:09:32
+  *                       via 10.0.4.4, Ethernet12, weight 1, 01:09:32
+B>* 192.168.2.0/24 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01w1d01h
+  *                       via 10.0.2.4, Ethernet4, weight 1, 01w1d01h
+  *                       via 10.0.3.4, Ethernet8, weight 1, 01w1d01h
+  *                       via 10.0.4.4, Ethernet12, weight 1, 01w1d01h
+C>* 192.168.3.0/24 is directly connected, Vlan103, weight 1, 01w1d01h
+B>* 192.168.4.0/24 [20/0] via 10.0.1.4, Ethernet0, weight 1, 01w1d01h
+  *                       via 10.0.2.4, Ethernet4, weight 1, 01w1d01h
+  *                       via 10.0.3.4, Ethernet8, weight 1, 01w1d01h
+  *                       via 10.0.4.4, Ethernet12, weight 1, 01w1d01h
+=== show ip route json (first prefixes)
+{
+  "192.168.1.0/24":[
+    {
+      "prefix":"192.168.1.0/24",
+      "prefixLen":24,
+      "protocol":"bgp",
+      "vrfId":0,
+      "vrfName":"default",
+      "selected":true,
+      "destSelected":true,
+      "distance":20,
+      "metric":0,
+      "installed":true,
+      "offloaded":true,
+      "table":254,
+      "internalStatus":16,
+      "internalFlags":264,
+      "internalNextHopNum":4,
+      "internalNextHopActiveNum":4,
+      "nexthopGroupId":49,
+      "installedNexthopGroupId":49,
+      "receivedNexthopGroupId":49,
+      "uptime":"01:09:32",
+      "nexthops":[
+        {
+          "flags":3,
+          "fib":true,
+          "ip":"10.0.1.4",
+          "afi":"ipv4",
+          "interfaceIndex":3,
+          "interfaceName":"Ethernet0",
+          "active":true,
+          "weight":1
+        },
+        {
+          "flags":3,
+          "fib":true,
+          "ip":"10.0.2.4",
+          "afi":"ipv4",
+          "interfaceIndex":4,
+          "interfaceName":"Ethernet4",
+          "active":true,
+          "weight":1
+        },
+        {
+          "flags":3,
+          "fib":true,
+          "ip":"10.0.3.4",
+          "afi":"ipv4",
+          "interfaceIndex":5,
+          "interfaceName":"Ethernet8",
+          "active":true,
+          "weight":1
+        },
+        {
+          "flags":3,
+          "fib":true,
+          "ip":"10.0.4.4",
+          "afi":"ipv4",
+          "interfaceIndex":6,
+          "interfaceName":"Ethernet12",
+          "active":true,
+          "weight":1
+        }
+      ]
+    }
+  ]
+}
+{
+  "10.255.1.1/32":[
+    {
+      "prefix":"10.255.1.1/32",
+      "prefixLen":32,
+      "protocol":"bgp",
+      "vrfId":0,
+      "vrfName":"default",
+      "selected":true,
+      "destSelected":true,
+      "distance":20,
+      "metric":0,
+      "installed":true,
+      "offloaded":true,
+      "table":254,
+      "internalStatus":16,
+      "internalFlags":264,
+      "internalNextHopNum":1,
+      "internalNextHopActiveNum":1,
+      "nexthopGroupId":50,
+      "installedNexthopGroupId":50,
+      "receivedNexthopGroupId":50,
+      "uptime":"01w1d01h",
+      "nexthops":[
+        {
+          "flags":3,
+          "fib":true,
+          "ip":"10.0.1.4",
+          "afi":"ipv4",
+          "interfaceIndex":3,
+          "interfaceName":"Ethernet0",
+          "active":true,
+          "weight":1
+        }
+      ]
+    }
+  ]
+}
+=== show zebra dplane providers
+dataplane Incoming Queue from Zebra: 0
+Zebra dataplane providers:
+  Kernel (1): in: 91, q: 0, q_max: 11, out: 91, q: 0, q_max: 11
+  dplane_fpm_sonic (2): in: 91, q: 0, q_max: 11, out: 91, q: 0, q_max: 11
+dataplane Outgoing Queue to Zebra: 0
+Zebra dataplane:
+Route updates:            84
+Route update errors:      0
+Nexthop updates:          17
+Nexthop update errors:    0
+Other errors       :      0
+Route update queue limit: 200
+Route update queue depth: 0
+Route update queue max:   11
+Dplane update yields:     0
+LSP updates:              0
+LSP update errors:        0
+PW updates:               0
+PW update errors:         0
+Intf addr updates:        0
+Intf addr errors:         0
+Intf change updates:        0
+Intf change errors:         0
+EVPN MAC updates:         0
+EVPN MAC errors:          0
+EVPN neigh updates:       0
+EVPN neigh errors:        0
+Rule updates:             0
+Rule errors:              0
+Bridge port updates:      0
+Bridge port errors:       0
+IPtable updates:             0
+IPtable errors:              0
+IPset updates:             0
+IPset errors:              0
+IPset entry updates:             0
+IPset entry errors:              0
+Neighbor Table updates:       0
+Neighbor Table errors:        0
+GRE set updates:       0
+GRE set errors:        0
+=== show fpm
+                  FPM counters
+                  ============
+                 Input bytes: 6904
+                Output bytes: 6232
+  Output buffer current size: 0
+     Output buffer peak size: 656
+           Connection closes: 0
+           Connection errors: 0
+  Data plane items processed: 83
+   Data plane items enqueued: 0
+ Data plane items queue peak: 11
+            Buffer full hits: 0
+     User FPM configurations: 1
+   User FPM disable requests: 0
+ Address to connect to         127.0.0.1   
+ Port                          2620        
+ Connected                     Yes         
+ Use Nexthop Groups            No          
+ Use Route Replace Semantics   Yes         
+ Disabled                      No          
+
+=== show bgp summary
+
+IPv4 Unicast Summary:
+BGP router identifier 10.255.2.3, local AS number 65103 VRF default vrf-id 0
+BGP table version 20
+RIB entries 23, using 2944 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.4        4      65100    694752    694753       20    0    0 01w1d01h            7       12 N/A
+10.0.2.4        4      65100    694751    694753       20    0    0 01w1d01h            7       12 N/A
+10.0.3.4        4      65100    694751    694753       20    0    0 01w1d01h            7       12 N/A
+10.0.4.4        4      65100    694751    694753       20    0    0 01w1d01h            7       12 N/A
+
+Total number of neighbors 4
+=== DEVICE_METADATA
+buffer_model
+traditional
+hwsku
+Force10-S6000
+mac
+fe:80:0a:27:02:c9
+switch_type
+switch
+=== SYSTEM_DEFAULTS
+
+
+=== ROUTE_TABLE count / keys
+ROUTE_TABLE:10.0.1.4/31
+ROUTE_TABLE:10.0.2.4/31
+ROUTE_TABLE:10.0.3.4/31
+ROUTE_TABLE:10.0.4.4/31
+ROUTE_TABLE:10.255.1.1
+ROUTE_TABLE:10.255.1.2
+ROUTE_TABLE:10.255.1.3
+ROUTE_TABLE:10.255.1.4
+ROUTE_TABLE:10.255.2.1
+ROUTE_TABLE:10.255.2.2
+ROUTE_TABLE:10.255.2.3
+ROUTE_TABLE:10.255.2.4
+ROUTE_TABLE:192.168.1.0/24
+ROUTE_TABLE:192.168.2.0/24
+ROUTE_TABLE:192.168.3.0/24
+ROUTE_TABLE:192.168.4.0/24
+=== NEXTHOP_GROUP_TABLE / LABEL_ROUTE
+
+
+=== APPL_STATE_DB (14) ROUTE_TABLE
+ROUTE_TABLE:10.255.2.2
+ROUTE_TABLE:10.0.1.4/31
+ROUTE_TABLE:192.168.3.0/24
+ROUTE_TABLE:10.255.1.4
+ROUTE_TABLE:192.168.4.0/24
+ROUTE_TABLE:10.0.3.4/31
+ROUTE_TABLE:10.255.1.1
+ROUTE_TABLE:10.255.2.3
+ROUTE_TABLE:192.168.2.0/24
+ROUTE_TABLE:10.255.1.2
+=== sample ROUTE_TABLE entries
+--- ROUTE_TABLE:10.0.1.4/31
+protocol	kernel
+nexthop	0.0.0.0
+ifname	Ethernet0
+weight	1
+--- ROUTE_TABLE:10.0.2.4/31
+protocol	kernel
+nexthop	0.0.0.0
+ifname	Ethernet4
+weight	1
+--- ROUTE_TABLE:10.0.3.4/31
+protocol	kernel
+nexthop	0.0.0.0
+ifname	Ethernet8
+weight	1
+--- ROUTE_TABLE:10.0.4.4/31
+protocol	kernel
+nexthop	0.0.0.0
+ifname	Ethernet12
+weight	1
+--- ROUTE_TABLE:10.255.1.1
+protocol	bgp
+nexthop	10.0.1.4
+ifname	Ethernet0
+weight	1
+--- ROUTE_TABLE:10.255.1.2
+protocol	bgp
+nexthop	10.0.2.4
+ifname	Ethernet4
+weight	1
+--- ROUTE_TABLE:10.255.1.3
+protocol	bgp
+nexthop	10.0.3.4
+ifname	Ethernet8
+weight	1
+--- ROUTE_TABLE:10.255.1.4
+protocol	bgp
+nexthop	10.0.4.4
+ifname	Ethernet12
+weight	1
+--- ROUTE_TABLE:10.255.2.1
+protocol	bgp
+nexthop	10.0.1.4,10.0.2.4,10.0.3.4,10.0.4.4
+ifname	Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight	1,1,1,1
+--- ROUTE_TABLE:10.255.2.2
+protocol	bgp
+nexthop	10.0.1.4,10.0.2.4,10.0.3.4,10.0.4.4
+ifname	Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight	1,1,1,1
+--- ROUTE_TABLE:10.255.2.3
+protocol	kernel
+nexthop	0.0.0.0
+ifname	Loopback0
+weight	1
+--- ROUTE_TABLE:10.255.2.4
+protocol	bgp
+nexthop	10.0.1.4,10.0.2.4,10.0.3.4,10.0.4.4
+ifname	Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight	1,1,1,1
+--- ROUTE_TABLE:192.168.1.0/24
+protocol	bgp
+nexthop	10.0.1.4,10.0.2.4,10.0.3.4,10.0.4.4
+ifname	Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight	1,1,1,1
+--- ROUTE_TABLE:192.168.2.0/24
+protocol	bgp
+nexthop	10.0.1.4,10.0.2.4,10.0.3.4,10.0.4.4
+ifname	Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight	1,1,1,1
+--- ROUTE_TABLE:192.168.3.0/24
+protocol	kernel
+nexthop	0.0.0.0
+ifname	Vlan103
+weight	1
+--- ROUTE_TABLE:192.168.4.0/24
+protocol	bgp
+nexthop	10.0.1.4,10.0.2.4,10.0.3.4,10.0.4.4
+ifname	Ethernet0,Ethernet4,Ethernet8,Ethernet12
+weight	1,1,1,1
+=== kernel routes
+default via 172.31.254.1 dev eth0 
+10.0.1.4/31 dev Ethernet0 proto kernel scope link src 10.0.1.5 
+10.0.2.4/31 dev Ethernet4 proto kernel scope link src 10.0.2.5 
+10.0.3.4/31 dev Ethernet8 proto kernel scope link src 10.0.3.5 
+10.0.4.4/31 dev Ethernet12 proto kernel scope link src 10.0.4.5 
+10.255.1.1 nhid 50 via 10.0.1.4 dev Ethernet0 proto bgp metric 20 
+10.255.1.2 nhid 42 via 10.0.2.4 dev Ethernet4 proto bgp metric 20 
+10.255.1.3 nhid 51 via 10.0.3.4 dev Ethernet8 proto bgp metric 20 
+10.255.1.4 nhid 48 via 10.0.4.4 dev Ethernet12 proto bgp metric 20 
+10.255.2.1 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.4.4 dev Ethernet12 weight 1 
+	nexthop via 10.0.1.4 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.4 dev Ethernet8 weight 1 
+10.255.2.2 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.4.4 dev Ethernet12 weight 1 
+	nexthop via 10.0.1.4 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.4 dev Ethernet8 weight 1 
+10.255.2.4 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.4.4 dev Ethernet12 weight 1 
+	nexthop via 10.0.1.4 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.4 dev Ethernet8 weight 1 
+172.31.254.0/24 dev eth0 proto kernel scope link src 172.31.254.5 
+192.168.1.0/24 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.4.4 dev Ethernet12 weight 1 
+	nexthop via 10.0.1.4 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.4 dev Ethernet8 weight 1 
+192.168.2.0/24 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.4.4 dev Ethernet12 weight 1 
+	nexthop via 10.0.1.4 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.4 dev Ethernet8 weight 1 
+192.168.3.0/24 dev Vlan103 proto kernel scope link src 192.168.3.1 
+192.168.4.0/24 nhid 49 proto bgp metric 20 
+	nexthop via 10.0.2.4 dev Ethernet4 weight 1 
+	nexthop via 10.0.4.4 dev Ethernet12 weight 1 
+	nexthop via 10.0.1.4 dev Ethernet0 weight 1 
+	nexthop via 10.0.3.4 dev Ethernet8 weight 1 
+unicast default via 172.31.254.1 dev eth0 proto boot scope global 
+unicast 10.0.1.4/31 dev Ethernet0 proto kernel scope link src 10.0.1.5 
+unicast 10.0.2.4/31 dev Ethernet4 proto kernel scope link src 10.0.2.5 
+unicast 10.0.3.4/31 dev Ethernet8 proto kernel scope link src 10.0.3.5 
+unicast 10.0.4.4/31 dev Ethernet12 proto kernel scope link src 10.0.4.5 
+=== loglevel
+LOGGER|SAI_API_SAMPLEPACKET
+LOGGER|SAI_API_TUNNEL
+LOGGER|SAI_API_DASH_ENI
+LOGGER|SAI_API_DTEL
+LOGGER|SAI_API_DASH_TRUSTED_VNI
+LOGGER|SAI_API_DASH_OUTBOUND_CA_TO_PA
+LOGGER|natsyncd
+LOGGER|SAI_API_NEIGHBOR
+LOGGER|SAI_API_IPMC_GROUP
+LOGGER|SAI_API_POE
+LOGGER|buffermgrd
+LOGGER|SAI_API_POLICER
+LOGGER|SAI_API_L2MC_GROUP
+LOGGER|fabricmgrd
+LOGGER|SAI_API_DASH_TUNNEL
+LOGGER|SAI_API_SYNCE
+LOGGER|SAI_API_QUEUE
+LOGGER|SAI_API_IPMC
+LOGGER|SAI_API_DASH_APPLIANCE
+LOGGER|SAI_API_PREFIX_COMPRESSION
+LOGGER|SAI_API_GENERIC_PROGRAMMABLE
+LOGGER|vxlanmgrd
+LOGGER|SAI_API_UDF
+LOGGER|SAI_API_SRV6
+LOGGER|SAI_API_DASH_DIRECTION_LOOKUP
+LOGGER|SAI_API_NEXT_HOP_GROUP
+LOGGER|syncd
+LOGGER|SAI_API_MPLS
+LOGGER|SAI_API_MIRROR
+LOGGER|SAI_API_ACL
+LOGGER|SAI_API_PORT
+LOGGER|SAI_API_MACSEC
+LOGGER|SAI_API_MCAST_FDB
+LOGGER|SAI_API_BRIDGE
+LOGGER|tunnelmgrd
+LOGGER|SAI_API_FDB
+LOGGER|fdbsyncd
+LOGGER|SAI_API_DASH_VIP
+LOGGER|SAI_API_BFD
+LOGGER|SAI_API_NAT
+LOGGER|SAI_API_DASH_PA_VALIDATION
+LOGGER|SAI_API_ARS_PROFILE
+LOGGER|SAI_API_NEXT_HOP
+LOGGER|SAI_API_L2MC
+LOGGER|coppmgrd
+LOGGER|SAI_API_WRED
+LOGGER|nbrmgrd
+LOGGER|SAI_API_STP
+LOGGER|SAI_API_ROUTE
+LOGGER|SAI_API_DASH_VNET
+LOGGER|portmgrd
+LOGGER|vlanmgrd
+LOGGER|SAI_API_DASH_OUTBOUND_PORT_MAP
+LOGGER|SAI_API_DASH_ACL
+LOGGER|SAI_API_ICMP_ECHO
+LOGGER|sflowmgrd
+LOGGER|neighsyncd
+LOGGER|SAI_API_TWAMP
+LOGGER|SAI_API_MY_MAC
+LOGGER|SAI_API_DEBUG_COUNTER
+LOGGER|SAI_API_BMTOR
+LOGGER|SAI_API_TAM
+LOGGER|natmgrd
+LOGGER|SAI_API_DASH_METER
+LOGGER|SAI_API_BUFFER
+LOGGER|SAI_API_SCHEDULER_GROUP
+LOGGER|SAI_API_ARS
+LOGGER|SAI_API_LAG
+LOGGER|SAI_API_SCHEDULER
+LOGGER|SAI_API_VLAN
+LOGGER|portsyncd
+LOGGER|intfmgrd
+LOGGER|SAI_API_SYSTEM_PORT
+LOGGER|SAI_API_HOSTIF
+LOGGER|vrfmgrd
+LOGGER|SAI_API_COUNTER
+LOGGER|SAI_API_DASH_INBOUND_ROUTING
+LOGGER|SAI_API_DASH_HA
+LOGGER|SAI_API_QOS_MAP
+LOGGER|SAI_API_ISOLATION_GROUP
+LOGGER|SAI_API_DASH_FLOW
+LOGGER|teammgrd
+LOGGER|orchagent
+LOGGER|SAI_API_IPSEC
+LOGGER|SAI_API_DASH_OUTBOUND_ROUTING
+LOGGER|SAI_API_HASH
+LOGGER|teamsyncd
+LOGGER|SAI_API_ROUTER_INTERFACE
+LOGGER|fpmsyncd
+LOGGER|SAI_API_SWITCH
+LOGGER|SAI_API_RPF_GROUP
+LOGGER|SAI_API_VIRTUAL_ROUTER
+LOGLEVEL
+NOTICE
+LOGOUTPUT
+SYSLOG
+=== zebra / fpm in syslog
+Nov 30 03:32:35.668702 leaf3 INFO #supervisord 2026-11-30 03:32:35,655 INFO spawned: 'fpmsyncd' with pid 348
+Nov 30 03:32:35.746520 leaf3 NOTICE #fpmsyncd: :- get_feature_status: Not found feature orch_northbond_route_zmq_enabled status, return default value.
+Nov 30 03:32:35.746542 leaf3 NOTICE #fpmsyncd: :- createProducerStateTable: Create ProducerStateTable : ROUTE_TABLE
+Nov 30 03:32:35.762693 leaf3 NOTICE #fpmsyncd: :- createProducerStateTable: Create ProducerStateTable : LABEL_ROUTE_TABLE
+Nov 30 03:32:35.862144 leaf3 INFO #supervisord: fpmsyncd Waiting for fpm-client connection...
+Nov 30 03:32:36.863684 leaf3 INFO #supervisord 2026-11-30 03:32:36,863 INFO success: fpmsyncd entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)
+Nov 30 03:32:36.866325 leaf3 INFO #supervisord: start.sh fpmsyncd: started
+Nov 30 03:32:55.367169 leaf3 INFO #supervisord: fpmsyncd Connected!
+Nov 30 03:32:55.368659 leaf3 NOTICE #fpmsyncd: :- setWarmStartState: bgp warm start state changed to disabled
+=== supervisord bgp conf
+supervisord.conf
+[program:zebra]
+command=/usr/lib/frr/zebra -A 127.0.0.1 -s 90000000 -M dplane_fpm_sonic --asic-offload=notify_on_offload
+priority=13
+autostart=false
+--
+[program:bgpd]
+command=/usr/lib/frr/bgpd -A 127.0.0.1
+priority=14
+autostart=false
+--
+[program:fpmsyncd]
+command=/usr/bin/fpmsyncd
+priority=15
+autostart=false
+=== frr daemons
+bgpd=no
+ospfd=no
+ospf6d=no
+ripd=no
+ripngd=no
+isisd=no
+pimd=no
+pim6d=no
+ldpd=no
+nhrpd=no
+eigrpd=no
+babeld=no
+sharpd=no
+pbrd=no
+bfdd=no
+fabricd=no
+vrrpd=no
+pathd=no
+vtysh_enable=yes
+zebra_options="  -A 127.0.0.1 -s 90000000"
+mgmtd_options="  -A 127.0.0.1"
+bgpd_options="   -A 127.0.0.1"
+ospfd_options="  -A 127.0.0.1"
+ospf6d_options=" -A ::1"
+ripd_options="   -A 127.0.0.1"
+ripngd_options=" -A ::1"
+isisd_options="  -A 127.0.0.1"
+pimd_options="   -A 127.0.0.1"
+pim6d_options="  -A ::1"
+ldpd_options="   -A 127.0.0.1"
+nhrpd_options="  -A 127.0.0.1"
+eigrpd_options=" -A 127.0.0.1"
+babeld_options=" -A 127.0.0.1"
+sharpd_options=" -A 127.0.0.1"
+pbrd_options="   -A 127.0.0.1"
+staticd_options="-A 127.0.0.1"
+bfdd_options="   -A 127.0.0.1"
+fabricd_options="-A 127.0.0.1"
+vrrpd_options="  -A 127.0.0.1"
+pathd_options="  -A 127.0.0.1"
+=== swss.rec size
+    380 /var/log/swss/swss.rec
+  47452 /var/log/swss/sairedis.rec
+  47832 total

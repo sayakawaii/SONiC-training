@@ -1,0 +1,31 @@
+=== RESTORE
+04:39:05.191210364
+04:39:07.224310683
+=== VERIFY
+fpmsyncd loglevel: NOTICE
+--- running-config diff (expect empty)
+IDENTICAL
+--- ROUTE_TABLE keys diff (expect empty)
+IDENTICAL (16 keys)
+--- ASIC_DB 172.16.73 (expect none)
+--- kernel (expect none)
+10.0.1.4        4      65100    694913    694914       22    0    0 01w1d01h            7       12 N/A
+10.0.2.4        4      65100    694912    694914       22    0    0 01w1d01h            7       12 N/A
+10.0.3.4        4      65100    694912    694914       22    0    0 01w1d01h            7       12 N/A
+10.0.4.4        4      65100    694912    694914       22    0    0 01w1d01h            7       12 N/A
+=== NEW swss.rec
+2026-12-08.04:39:07.262743|ROUTE_TABLE:172.16.73.0/24|DEL
+=== NEW sairedis.rec
+2026-12-08.04:39:07.262871|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"172.16.73.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+=== NEW syslog fpmsyncd
+Dec  8 04:39:07.261356 leaf3 INFO #fpmsyncd: :- isRawProcessing: Rx MsgType:25 Encap:0
+Dec  8 04:39:07.261448 leaf3 INFO #fpmsyncd: :- onRouteMsg: RouteTable del msg: 172.16.73.0/24
+##### leaf1 after restore
+04:39:11.603581880
+% Network not in table
+% Network not in table
+	
+2026-12-08.04:38:23.825042|ROUTE_TABLE:172.16.73.0/24|SET|protocol:bgp|nexthop:10.0.1.0,10.0.2.0,10.0.3.0,10.0.4.0|ifname:Ethernet0,Ethernet4,Ethernet8,Ethernet12|weight:1,1,1,1
+2026-12-08.04:39:05.386218|ROUTE_TABLE:172.16.73.0/24|DEL
+2026-12-08.04:38:23.825334|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"172.16.73.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x5000000000602
+2026-12-08.04:39:05.386391|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"172.16.73.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}

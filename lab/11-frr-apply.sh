@@ -1,0 +1,21 @@
+vtysh -c 'configure terminal' \
+      -c 'router bgp 65104' \
+      -c 'bgp router-id 10.255.2.4' \
+      -c 'no bgp ebgp-requires-policy' \
+      -c 'neighbor 10.0.1.6 remote-as 65100' \
+      -c 'neighbor 10.0.2.6 remote-as 65100' \
+      -c 'neighbor 10.0.3.6 remote-as 65100' \
+      -c 'neighbor 10.0.4.6 remote-as 65100' \
+      -c 'neighbor 10.0.1.6 timers connect 5' \
+      -c 'neighbor 10.0.1.6 timers 1 3' \
+      -c 'neighbor 10.0.2.6 timers connect 5' \
+      -c 'neighbor 10.0.2.6 timers 1 3' \
+      -c 'neighbor 10.0.3.6 timers connect 5' \
+      -c 'neighbor 10.0.3.6 timers 1 3' \
+      -c 'neighbor 10.0.4.6 timers connect 5' \
+      -c 'neighbor 10.0.4.6 timers 1 3' \
+      -c 'address-family ipv4 unicast' \
+      -c 'network 10.255.2.4/32' \
+      -c 'network 192.168.4.0/24' \
+      -c 'maximum-paths 8' \
+      -c 'exit-address-family'

@@ -1,0 +1,32 @@
+clab-api-server
+clab-fabric-host1
+clab-fabric-host2
+clab-fabric-host3
+clab-fabric-host4
+clab-fabric-host5
+clab-fabric-host6
+clab-fabric-host7
+clab-fabric-host8
+clab-fabric-leaf1
+clab-fabric-leaf2
+clab-fabric-leaf3
+clab-fabric-leaf4
+clab-fabric-spine1
+clab-fabric-spine2
+clab-fabric-spine3
+clab-fabric-spine4
+containerlab-app
+== clab-fabric-leaf2
+== clab-fabric-leaf3
+== clab-fabric-leaf1
+== clab-fabric-leaf4
+  BGP state = Established, up for 00:02:29
+  Last reset never
+Local host: 10.0.2.7, Local port: 39368
+10.0.1.6        4      65100       165       165       12    0    0 00:02:38            7       12 N/A
+10.0.2.6        4      65100       165       165       12    0    0 00:02:38            7       12 N/A
+10.0.3.6        4      65100       165       165       12    0    0 00:02:38            7       12 N/A
+10.0.4.6        4      65100       165       165       12    0    0 00:02:38            7       12 N/A
+    PID                  STARTED CMD
+  14142 Tue Dec  8 04:51:49 2026 /usr/lib/frr/bgpd -A 127.0.0.1
+Tue Dec  8 04:54:44 UTC 2026

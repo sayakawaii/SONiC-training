@@ -1,0 +1,51 @@
+=== ORIGINAL STATE
+04:38:19.315438731
+  network 10.255.2.3/32
+  network 192.168.3.0/24
+16
+fpmsyncd loglevel: NOTICE
+10.0.1.4        4      65100    694860    694861       20    0    0 01w1d01h            7       12 N/A
+10.0.2.4        4      65100    694859    694861       20    0    0 01w1d01h            7       12 N/A
+10.0.3.4        4      65100    694859    694861       20    0    0 01w1d01h            7       12 N/A
+10.0.4.4        4      65100    694859    694861       20    0    0 01w1d01h            7       12 N/A
+=== STEP 1: fpmsyncd loglevel -> INFO
+=== STEP 2: static blackhole route
+04:38:21.462793893
+Routing entry for 172.16.73.0/24
+  Known via "static", distance 1, metric 0, best
+  Last update 00:00:02 ago
+  * unreachable (blackhole), weight 1
+
+      "protocol":"static",
+      "selected":true,
+      "installed":true,
+      "offloaded":true,
+      "uptime":"00:00:02",
+          "blackhole":true,
+--- APPL_DB
+protocol	0xc4
+blackhole	true
+--- APPL_STATE_DB
+protocol	0xc4
+--- kernel
+blackhole 172.16.73.0/24 proto static metric 20 
+--- ASIC_DB
+ASIC_STATE:SAI_OBJECT_TYPE_ROUTE_ENTRY:{"dest":"172.16.73.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION	SAI_PACKET_ACTION_DROP
+=== STEP 3: BGP network statement
+04:38:23.624797298
+BGP routing table entry for 172.16.73.0/24, version 21
+Paths: (1 available, best #1, table default)
+  Advertised to peers:
+  10.0.1.4 10.0.2.4 10.0.3.4 10.0.4.4
+  Local
+    0.0.0.0 from 0.0.0.0 (10.255.2.3)
+      Origin IGP, metric 0, weight 32768, valid, sourced, local, best (First path received)
+      Last update: Tue Dec  8 04:38:23 2026
+=== NEW swss.rec
+2026-12-08.04:38:21.517043|ROUTE_TABLE:172.16.73.0/24|SET|protocol:0xc4|blackhole:true
+=== NEW sairedis.rec (non-get)
+2026-12-08.04:38:21.517759|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"172.16.73.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP
+=== NEW syslog (fpmsyncd / zebra / bgpd)
+Dec  8 04:38:21.515040 leaf3 INFO #fpmsyncd: :- isRawProcessing: Rx MsgType:24 Encap:0
+Dec  8 04:38:21.515321 leaf3 INFO #fpmsyncd: :- onRouteMsg: RouteTable set blackhole msg: 172.16.73.0/24

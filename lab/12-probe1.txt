@@ -1,0 +1,210 @@
+=== date
+Tue Dec  8 04:35:53 UTC 2026
+=== bgp summary
+BGP router identifier 10.255.1.2, local AS number 65100 VRF default vrf-id 0
+BGP table version 9
+RIB entries 17, using 2176 bytes of memory
+Peers 4, using 94 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.2.1        4      65101    694732    694729        9    0    0 01w1d01h            2        9 N/A
+10.0.2.3        4      65102    694723    694721        9    0    0 01w1d01h            2        9 N/A
+10.0.2.5        4      65103    694715    694713        9    0    0 01w1d01h            2        9 N/A
+10.0.2.7        4      65104    694705    694705        9    0    0 01w1d01h            2        9 N/A
+
+Total number of neighbors 4
+=== interfaces
+PORT_TABLE:Ethernet0
+PORT_TABLE:Ethernet100
+PORT_TABLE:Ethernet104
+PORT_TABLE:Ethernet108
+PORT_TABLE:Ethernet112
+PORT_TABLE:Ethernet116
+PORT_TABLE:Ethernet12
+PORT_TABLE:Ethernet120
+PORT_TABLE:Ethernet124
+PORT_TABLE:Ethernet16
+PORT_TABLE:Ethernet20
+PORT_TABLE:Ethernet24
+PORT_TABLE:Ethernet28
+PORT_TABLE:Ethernet32
+PORT_TABLE:Ethernet36
+PORT_TABLE:Ethernet4
+PORT_TABLE:Ethernet40
+PORT_TABLE:Ethernet44
+PORT_TABLE:Ethernet48
+PORT_TABLE:Ethernet52
+PORT_TABLE:Ethernet56
+PORT_TABLE:Ethernet60
+PORT_TABLE:Ethernet64
+PORT_TABLE:Ethernet68
+PORT_TABLE:Ethernet72
+PORT_TABLE:Ethernet76
+PORT_TABLE:Ethernet8
+PORT_TABLE:Ethernet80
+PORT_TABLE:Ethernet84
+PORT_TABLE:Ethernet88
+PORT_TABLE:Ethernet92
+PORT_TABLE:Ethernet96
+Ethernet0 up up 
+Ethernet4 up up 
+Ethernet8 up up 
+Ethernet12 up up 
+Ethernet16 down down 
+Ethernet20 down down 
+=== CONFIG_DB ACL keys
+
+=== ACL_TABLE_TYPE
+
+=== STATE_DB ACL
+ACL_STAGE_CAPABILITY_TABLE|EGRESS
+ACL_STAGE_CAPABILITY_TABLE|INGRESS
+=== APPL_DB ACL
+
+=== ASIC ACL objs
+ASIC_STATE:SAI_OBJECT_TYPE_ACL_TABLE:oid:0x70000000000e1
+=== ACL capability
+QUEUE_COUNTER_CAPABILITIES|WRED_ECN_QUEUE_WRED_DROPPED_BYTE_COUNTER
+DEBUG_COUNTER_CAPABILITIES|SWITCH_INGRESS_DROPS
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_RED_DROP_COUNTER
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_GREEN_DROP_COUNTER
+COPP_TRAP_CAPABILITY_TABLE|traps
+FLOW_COUNTER_CAPABILITY_TABLE|route
+DEBUG_COUNTER_CAPABILITIES|PORT_INGRESS_DROPS
+QUEUE_COUNTER_CAPABILITIES|WRED_ECN_QUEUE_ECN_MARKED_BYTE_COUNTER
+PBH_CAPABILITIES|rule
+DEBUG_COUNTER_CAPABILITIES|SWITCH_EGRESS_DROPS
+SWITCH_CAPABILITY|switch
+ACL_STAGE_CAPABILITY_TABLE|EGRESS
+QUEUE_COUNTER_CAPABILITIES|WRED_ECN_QUEUE_WRED_DROPPED_PKT_COUNTER
+PBH_CAPABILITIES|hash
+PBH_CAPABILITIES|hash-field
+ACL_STAGE_CAPABILITY_TABLE|INGRESS
+QUEUE_COUNTER_CAPABILITIES|WRED_ECN_QUEUE_ECN_MARKED_PKT_COUNTER
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_YELLOW_DROP_COUNTER
+DEBUG_COUNTER_CAPABILITIES|PORT_EGRESS_DROPS
+PBH_CAPABILITIES|table
+PORT_COUNTER_CAPABILITIES|WRED_ECN_PORT_WRED_TOTAL_DROP_COUNTER
+supported_L3V4V6
+true
+is_action_list_mandatory
+false
+action_list
+DISABLE_TRIM_ACTION,DO_NOT_NAT_ACTION,PACKET_ACTION,REDIRECT_ACTION,MIRROR_EGRESS_ACTION,MIRROR_INGRESS_ACTION,DROP_REPORT_ENABLE,FLOW_OP,FLOW_SAMPLE_PERCENT,INT_SESSION,REPORT_ALL_PACKETS,TAIL_DROP_REPORT_ENABLE,DSCP_ACTION,META_DATA_ACTION,INNER_SRC_MAC_REWRITE_ACTION
+HASH|NATIVE_HASH_FIELD_LIST
+SRC_IP,DST_IP,INNER_SRC_IP,INNER_DST_IP,VLAN_ID,IP_PROTOCOL,ETHERTYPE,L4_SRC_PORT,L4_DST_PORT,SRC_MAC,DST_MAC,IN_PORT,INNER_IP_PROTOCOL,INNER_ETHERTYPE,INNER_L4_SRC_PORT,INNER_L4_DST_PORT,INNER_SRC_MAC,INNER_DST_MAC,IPV6_FLOW_LABEL
+SWITCH|NUMBER_OF_TRAFFIC_CLASSES
+16
+LAG_TPID_CAPABLE
+true
+LAG_HASH_ALGORITHM_CAPABLE
+true
+MIRROR
+true
+MIRRORV6
+true
+SWITCH|PACKET_TRIMMING_DSCP_RESOLUTION_MODE
+DSCP_VALUE,FROM_TC
+SWITCH_TRIMMING_CAPABLE
+true
+LAG_HASH_ALGORITHM
+CRC,XOR,RANDOM,CRC_32LO,CRC_32HI,CRC_CCITT,CRC_XOR
+PORT_INGRESS_MIRROR_CAPABLE
+true
+PORT_EGRESS_MIRROR_CAPABLE
+true
+REG_NOTICE_ASIC_SDK_HEALTH_CATEGORY
+true
+ICMP_OFFLOAD_CAPABLE
+true
+ASIC_SDK_HEALTH_EVENT
+true
+ECMP_HASH_CAPABLE
+true
+SWITCH|PACKET_TRIMMING_QUEUE_RESOLUTION_MODE
+STATIC,DYNAMIC
+REG_WARNING_ASIC_SDK_HEALTH_CATEGORY
+true
+PATH_TRACING_CAPABLE
+true
+PORT_EGRESS_SAMPLE_CAPABLE
+true
+LAG_HASH_CAPABLE
+true
+MAX_NEXTHOP_GROUP_COUNT
+512
+ECMP_HASH_ALGORITHM
+CRC,XOR,RANDOM,CRC_32LO,CRC_32HI,CRC_CCITT,CRC_XOR
+ECMP_HASH_ALGORITHM_CAPABLE
+true
+ACL_ACTION|PACKET_ACTION
+COPY,DROP,FORWARD
+SWITCH|NUMBER_OF_UNICAST_QUEUES
+10
+ACL_ACTION|FLOW_OP
+INT,IOAM,NOP,POSTCARD
+PFC_DLR_INIT_CAPABLE
+true
+PORT_TPID_CAPABLE
+true
+REG_FATAL_ASIC_SDK_HEALTH_CATEGORY
+true
+=== show acl table
+/bin/sh: 1: sudo: not found
+Name    Type    Binding    Description    Stage    Status
+------  ------  ---------  -------------  -------  --------
+=== show acl rule
+/bin/sh: 1: sudo: not found
+Table    Rule    Priority    Action    Match    Status
+-------  ------  ----------  --------  -------  --------
+=== aclshow
+RULE NAME    TABLE NAME    PRIO    PACKETS COUNT    BYTES COUNT
+-----------  ------------  ------  ---------------  -------------
+=== iptables
+-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+=== caclmgrd
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 575, uptime 8 days, 1:02:32
+buffermgrd                       RUNNING   pid 508, uptime 8 days, 1:03:02
+coppmgrd                         RUNNING   pid 202, uptime 8 days, 1:03:33
+fabricmgrd                       RUNNING   pid 536, uptime 8 days, 1:02:50
+fdbsyncd                         RUNNING   pid 300, uptime 8 days, 1:03:29
+fpmsyncd                         RUNNING   pid 321, uptime 8 days, 1:03:24
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 471, uptime 8 days, 1:03:15
+mgmtd                            RUNNING   pid 503, uptime 8 days, 1:03:07
+natmgrd                          RUNNING   pid 525, uptime 8 days, 1:02:55
+natsyncd                         RUNNING   pid 528, uptime 8 days, 1:02:53
+nbrmgrd                          RUNNING   pid 512, uptime 8 days, 1:03:00
+neighsyncd                       RUNNING   pid 228, uptime 8 days, 1:03:31
+orchagent                        RUNNING   pid 161, uptime 8 days, 1:03:35
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 340, uptime 8 days, 1:03:18
+portsyncd                        RUNNING   pid 141, uptime 8 days, 1:03:38
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 105, uptime 8 days, 1:03:46
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 100, uptime 8 days, 1:03:48
+sflowmgrd                        RUNNING   pid 522, uptime 8 days, 1:02:57
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 505, uptime 8 days, 1:03:04
+syncd                            RUNNING   pid 138, uptime 8 days, 1:03:40
+teammgrd                         RUNNING   pid 324, uptime 8 days, 1:03:22
+teamsyncd                        RUNNING   pid 318, uptime 8 days, 1:03:27
+tunnelmgrd                       RUNNING   pid 531, uptime 8 days, 1:02:52
+vlanmgrd                         RUNNING   pid 477, uptime 8 days, 1:03:12
+vrfmgrd                          RUNNING   pid 327, uptime 8 days, 1:03:20
+vxlanmgrd                        RUNNING   pid 515, uptime 8 days, 1:02:59
+zebra                            RUNNING   pid 497, uptime 8 days, 1:03:09
+=== DEVICE_METADATA
+buffer_model
+traditional
+hwsku
+Force10-S6000
+mac
+6a:ea:41:2e:d2:0f
+switch_type
+switch

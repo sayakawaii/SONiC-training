@@ -1,0 +1,34 @@
+=== COUNTERS_PORT_NAME_MAP
+32
+oid:0x1000000000005
+oid:0x1000000000148
+=== FLEX_COUNTER keys in FLEX_COUNTER_DB(5)
+FLEX_COUNTER_GROUP_TABLE:PORT_STAT_COUNTER
+FLEX_COUNTER_GROUP_TABLE:WRED_ECN_PORT_STAT_COUNTER
+=== CONFIG FLEX_COUNTER_TABLE
+
+=== ip -d link Ethernet0
+3: Ethernet0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9100 qdisc mq state UNKNOWN mode DEFAULT group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65521 
+    tun type tap pi off vnet_hdr off multi_queue numqueues 1 numdisabled 0 persist off addrgenmode eui64 numtxqueues 256 numrxqueues 256 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+=== ip -d link Ethernet24
+9: Ethernet24: <BROADCAST,MULTICAST> mtu 9100 qdisc mq state DOWN mode DEFAULT group default qlen 1000
+    link/ether 6e:24:9b:4f:a5:5d brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65521 
+    tun type tap pi off vnet_hdr off multi_queue numqueues 1 numdisabled 0 persist off addrgenmode eui64 numtxqueues 256 numrxqueues 256 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+=== STATE PORT_TABLE|Ethernet24
+state	ok netdev_oper_status	down admin_status	down mtu	9100 supported_speeds	 host_tx_ready	false 
+=== HOSTIF count
+7
+=== APPL PORT_TABLE:Ethernet24
+alias	fortyGigE0/24 index	6 lanes	1,2,3,4 speed	100000 subport	0 oper_status	down flap_count	0 mtu	9100 admin_status	down 
+=== show int status head
+/bin/sh: 1: sudo: not found
+  Interface            Lanes    Speed    MTU    FEC           Alias    Vlan    Oper    Admin    Type    Asym PFC
+-----------  ---------------  -------  -----  -----  --------------  ------  ------  -------  ------  ----------
+  Ethernet0      25,26,27,28      10G   9100    N/A    fortyGigE0/0  routed      up       up     N/A         N/A
+  Ethernet4      29,30,31,32      10G   9100    N/A    fortyGigE0/4  routed      up       up     N/A         N/A
+  Ethernet8      33,34,35,36      10G   9100    N/A    fortyGigE0/8  routed      up       up     N/A         N/A
+ Ethernet12      37,38,39,40      10G   9100    N/A   fortyGigE0/12  routed      up       up     N/A         N/A
+ Ethernet16      45,46,47,48      10G   9100    N/A   fortyGigE0/16   trunk      up       up     N/A         N/A
+ Ethernet20      41,42,43,44      10G   9100    N/A   fortyGigE0/20   trunk      up       up     N/A         N/A
+ Ethernet24          1,2,3,4     100G   9100    N/A   fortyGigE0/24  routed    down     down     N/A         N/A

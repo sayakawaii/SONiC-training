@@ -1,0 +1,42 @@
+=== ORIGINAL
+(no ip route lines above = none)
+syncd loglevel: NOTICE
+VIDTORID: 1496
+VIDCOUNTER: 1541
+ASIC NHG count: 1
+=== syncd loglevel -> INFO
+=== add 2-path static route
+04:43:29.862801514
+Routing entry for 172.16.83.0/24
+  Known via "static", distance 1, metric 0, best
+  Last update 00:00:03 ago
+  * 10.0.1.4, via Ethernet0, weight 1
+  * 10.0.2.4, via Ethernet4, weight 1
+
+protocol	0xc4
+nexthop	10.0.1.4,10.0.2.4
+ifname	Ethernet0,Ethernet4
+weight	1,1
+VIDTORID: 1499
+VIDCOUNTER: 1544
+ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x50000000005f7  VID->RID oid:0x500000000
+ASIC_STATE:SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000606  VID->RID oid:0x500000003
+=== NEW sairedis.rec
+2026-12-08.04:43:29.907793|c|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000606|SAI_NEXT_HOP_GROUP_ATTR_TYPE=SAI_NEXT_HOP_GROUP_TYPE_DYNAMIC_UNORDERED_ECMP
+2026-12-08.04:43:29.911698|C|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d000000000607|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID=oid:0x5000000000606|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_ID=oid:0x40000000005f5|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_WEIGHT=1||oid:0x2d000000000608|SAI_NEXT_HOP_GROU
+2026-12-08.04:43:29.914527|C|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"172.16.83.0/24","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x5000000000606
+=== NEW syslog syncd (INFO)
+Dec  8 04:43:29.745587 leaf3 NOTICE #syncd: message repeated 62 times: [ :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME]
+Dec  8 04:43:29.908350 leaf3 INFO #syncd: :- processSingleEvent: key: SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x5000000000606 op: create
+Dec  8 04:43:29.909270 leaf3 INFO #syncd: :- processOidCreate: saved VID oid:0x5000000000606 to RID oid:0x500000003
+Dec  8 04:43:29.909292 leaf3 INFO #syncd: :- sendApiResponse: sending response for SAI_COMMON_API_CREATE api with status: SAI_STATUS_SUCCESS
+Dec  8 04:43:29.909590 leaf3 INFO #syncd: :- sendApiResponse: response for SAI_COMMON_API_CREATE api was send
+Dec  8 04:43:29.912499 leaf3 INFO #syncd: :- processSingleEvent: key: SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER:2 op: bulkcreate
+Dec  8 04:43:29.912676 leaf3 INFO #syncd: :- processBulkQuadEvent: bulk SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER executing with 2 items
+Dec  8 04:43:29.913712 leaf3 INFO #syncd: :- sendApiResponse: sending response for SAI_COMMON_API_BULK_CREATE api with status: SAI_STATUS_SUCCESS
+Dec  8 04:43:29.914059 leaf3 INFO #syncd: :- sendApiResponse: response for SAI_COMMON_API_BULK_CREATE api was send
+Dec  8 04:43:29.915275 leaf3 INFO #syncd: :- processSingleEvent: key: SAI_OBJECT_TYPE_ROUTE_ENTRY:1 op: bulkcreate
+Dec  8 04:43:29.915417 leaf3 INFO #syncd: :- processBulkQuadEvent: bulk SAI_OBJECT_TYPE_ROUTE_ENTRY executing with 1 items
+Dec  8 04:43:29.915643 leaf3 INFO #syncd: :- sendApiResponse: sending response for SAI_COMMON_API_BULK_CREATE api with status: SAI_STATUS_SUCCESS
+Dec  8 04:43:29.916048 leaf3 INFO #syncd: :- sendApiResponse: response for SAI_COMMON_API_BULK_CREATE api was send
+Dec  8 04:43:30.746710 leaf3 NOTICE #syncd: :- get: get switch attr: SAI_SWITCH_ATTR_FDB_AGING_TIME

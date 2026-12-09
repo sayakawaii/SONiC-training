@@ -1,0 +1,7 @@
+### spine3 05:08:47 DASH read-only probe
+DEVICE_METADATA switch_type=[switch] subtype=[]
+DASH keys APPL: 1
+"DPU_APPL_DB"
+/usr/bin/orchagent -d /var/log/swss -b 8192 -s -m 62:e7:63:d3:52:8e
+/usr/bin/syncd_dash 2743264
+# note: 'DASH keys APPL: 1' counts redis-cli's empty-line output; actual DASH keys = 0 (see 16-probe0-spine3.txt == DASH section)

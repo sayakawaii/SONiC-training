@@ -1,0 +1,63 @@
+=== before: members=4
+10.0.1.0,10.0.2.0,10.0.3.0,10.0.4.0
+=== shutdown 03:26:48.483
+=== +1s members=3
+10.0.2.0,10.0.3.0,10.0.4.0
+=== +8s members=3
+10.0.2.0,10.0.3.0,10.0.4.0
+  Known via "bgp", distance 20, metric 0, best
+    10.0.1.0, via Ethernet0 inactive, weight 1
+  * 10.0.2.0, via Ethernet4, weight 1
+  * 10.0.3.0, via Ethernet8, weight 1
+  * 10.0.4.0, via Ethernet12, weight 1
+10.0.1.0        4      65100    690584    690585        0    0    0 00:00:09       Active        0 N/A
+10.0.2.0        4      65100    690594    690596       19    0    0 01w0d23h            7       11 N/A
+10.0.3.0        4      65100    690593    690595       19    0    0 01w0d23h            7       11 N/A
+10.0.4.0        4      65100    690593    690595       19    0    0 01w0d23h            7       11 N/A
+=== port state
+down
+down
+=== sairedis since shutdown
+2026-12-08.03:26:49.055262|s|SAI_OBJECT_TYPE_PORT:oid:0x1000000000004|SAI_PORT_ATTR_ADMIN_STATE=false
+2026-12-08.03:26:49.073802|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.0.1.0/31","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.03:26:49.075215|n|port_state_change|[{"port_error_status":"SAI_PORT_ERROR_STATUS_MAC_LOCAL_FAULT","port_id":"oid:0x1000000000004","port_state":"SAI_PORT_OPER_STATUS_DOWN"}]|
+2026-12-08.03:26:49.081083|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id
+2026-12-08.03:26:49.087212|s|SAI_OBJECT_TYPE_HOSTIF:oid:0xd000000000142|SAI_HOSTIF_ATTR_OPER_STATUS=false
+2026-12-08.03:26:49.088281|r|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER:oid:0x2d0000000005f8
+2026-12-08.03:26:49.093175|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"0.0.0.0/0","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_PACKET_ACTION=SAI_PACKET_ACTION_DROP||{"dest":"0.0.0.0/0","switch_id
+2026-12-08.03:26:49.236686|c|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x50000000005fd|SAI_NEXT_HOP_GROUP_ATTR_TYPE=SAI_NEXT_HOP_GROUP_TYPE_DYNAMIC_UNORDERED_ECMP
+2026-12-08.03:26:49.239184|C|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d0000000005fe|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_GROUP_ID=oid:0x50000000005fd|SAI_NEXT_HOP_GROUP_MEMBER_ATTR_NEXT_HOP_ID=oid:0x40000000005f4|SAI_NEXT_
+2026-12-08.03:26:49.241293|R|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.1.1/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}
+2026-12-08.03:26:49.242849|S|SAI_OBJECT_TYPE_ROUTE_ENTRY||{"dest":"10.255.2.2/32","switch_id":"oid:0x21000000000000","vr":"oid:0x3000000000008"}|SAI_ROUTE_ENTRY_ATTR_NEXT_HOP_ID=oid:0x50000000005fd||{"dest":"10.255.2.3/32","switch
+2026-12-08.03:26:49.245024|R|SAI_OBJECT_TYPE_NEXT_HOP_GROUP_MEMBER||oid:0x2d0000000005fb||oid:0x2d0000000005fa||oid:0x2d0000000005f9
+2026-12-08.03:26:49.248478|r|SAI_OBJECT_TYPE_NEXT_HOP_GROUP:oid:0x50000000005f7
+2026-12-08.03:26:49.250498|r|SAI_OBJECT_TYPE_NEXT_HOP:oid:0x40000000005f5
+2026-12-08.03:26:49.252681|r|SAI_OBJECT_TYPE_NEIGHBOR_ENTRY:{"ip":"10.0.1.0","rif":"oid:0x60000000005e9","switch_id":"oid:0x21000000000000"}
+=== swss.rec since shutdown
+2026-12-08.03:26:49.018210|PORT_TABLE:Ethernet0|SET|alias:fortyGigE0/0|index:0|lanes:25,26,27,28|speed:100000|subport:0
+2026-12-08.03:26:49.053343|PORT_TABLE:Ethernet0|SET|admin_status:down
+2026-12-08.03:26:49.070515|NEIGH_TABLE:Ethernet0:10.0.1.0|DEL
+2026-12-08.03:26:49.070562|NEIGH_TABLE:eth0:172.31.254.1|SET|neigh:9a:af:e4:ae:55:cb|family:IPv4
+2026-12-08.03:26:49.071655|ROUTE_TABLE:fe80::/64|DEL
+2026-12-08.03:26:49.071700|ROUTE_TABLE:10.0.1.0/31|DEL
+2026-12-08.03:26:49.071718|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.03:26:49.071727|ROUTE_TABLE:::/0|DEL
+2026-12-08.03:26:49.092903|ROUTE_TABLE:0.0.0.0/0|DEL
+2026-12-08.03:26:49.093085|ROUTE_TABLE:::/0|DEL
+2026-12-08.03:26:49.235866|ROUTE_TABLE:192.168.4.0/24|SET|protocol:bgp|nexthop:10.0.2.0,10.0.3.0,10.0.4.0|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.03:26:49.235919|ROUTE_TABLE:192.168.3.0/24|SET|protocol:bgp|nexthop:10.0.2.0,10.0.3.0,10.0.4.0|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.03:26:49.236044|ROUTE_TABLE:10.255.2.2|SET|protocol:bgp|nexthop:10.0.2.0,10.0.3.0,10.0.4.0|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.03:26:49.236063|ROUTE_TABLE:10.255.2.3|SET|protocol:bgp|nexthop:10.0.2.0,10.0.3.0,10.0.4.0|ifname:Ethernet4,Ethernet8,Ethernet12|weight:1,1,1
+2026-12-08.03:26:49.236071|ROUTE_TABLE:10.255.1.1|DEL
+=== crm
+ipv4_nexthop                     5              32000
+ipv4_neighbor                    5               4000
+nexthop_group_member             4              16000
+nexthop_group                    1                400
+=== startup 03:26:57
+=== recovered after ~3s members=4
+10.0.1.0,10.0.2.0,10.0.3.0,10.0.4.0
+10.0.1.0        4      65100    690595    690597       26    0    0 00:00:03            7       12 N/A
+10.0.2.0        4      65100    690597    690600       26    0    0 01w0d23h            7       12 N/A
+10.0.3.0        4      65100    690597    690599       26    0    0 01w0d23h            7       12 N/A
+10.0.4.0        4      65100    690596    690599       26    0    0 01w0d23h            7       12 N/A

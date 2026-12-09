@@ -1,0 +1,21 @@
+containerlab-app	ghcr.io/srl-labs/containerlab-web:latest	Up 8 days (healthy)
+clab-api-server	ghcr.io/srl-labs/clab-api-server/clab-api-server:latest	Up 8 days
+clab-fabric-host8	sfl-host:1	Up 8 days
+clab-fabric-spine3	docker-sonic-vs:202511	Up 8 days
+clab-fabric-host6	sfl-host:1	Up 8 days
+clab-fabric-spine1	docker-sonic-vs:202511	Up 8 days
+clab-fabric-spine4	docker-sonic-vs:202511	Up 8 days
+clab-fabric-host1	sfl-host:1	Up 8 days
+clab-fabric-leaf2	docker-sonic-vs:202511	Up 8 days
+clab-fabric-host4	sfl-host:1	Up 8 days
+clab-fabric-host7	sfl-host:1	Up 8 days
+clab-fabric-leaf3	docker-sonic-vs:202511	Up 8 days
+clab-fabric-leaf1	docker-sonic-vs:202511	Up 8 days
+clab-fabric-host5	sfl-host:1	Up 8 days
+clab-fabric-leaf4	docker-sonic-vs:202511	Up 8 days
+clab-fabric-spine2	docker-sonic-vs:202511	Up 8 days
+clab-fabric-host2	sfl-host:1	Up 8 days
+clab-fabric-host3	sfl-host:1	Up 8 days
+configs
+fabric.clab.yml
+fabric.clab.yml.annotations.json

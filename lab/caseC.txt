@@ -1,0 +1,16 @@
+=== set thresholds 03:27:38
+=== syslog
+Dec  8 03:27:48.945703 leaf1 WARNING #orchagent: :- checkCrmThresholds: IPV4_ROUTE THRESHOLD_EXCEEDED for TH_USED 0% Used count 22 free count 100000
+Dec  8 03:27:58.958745 leaf1 WARNING #orchagent: :- checkCrmThresholds: IPV4_ROUTE THRESHOLD_EXCEEDED for TH_USED 0% Used count 22 free count 100000
+=== crm thresholds view
+
+Resource Name    Threshold Type      Low Threshold    High Threshold
+---------------  ----------------  ---------------  ----------------
+ipv4_route       used                           10                20
+
+=== restore 03:28:04
+=== after restore
+Dec  8 03:27:48.945703 leaf1 WARNING #orchagent: :- checkCrmThresholds: IPV4_ROUTE THRESHOLD_EXCEEDED for TH_USED 0% Used count 22 free count 100000
+Dec  8 03:27:58.958745 leaf1 WARNING #orchagent: :- checkCrmThresholds: IPV4_ROUTE THRESHOLD_EXCEEDED for TH_USED 0% Used count 22 free count 100000
+
+(config empty)

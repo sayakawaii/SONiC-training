@@ -1,0 +1,48 @@
+##### Tue Dec  8 04:54:03 UTC 2026 BASELINE
+319
+e59d5bf0f5e99eaefe550029540293bb  /tmp/lab13_cfg_keys_before.txt
+DSCP46=5  DSCP0=1
+fields=64
+ASIC DSCP_TO_TC object: ASIC_STATE:SAI_OBJECT_TYPE_QOS_MAP:oid:0x140000000005de
+ASIC list (selected):
+  dscp 0 -> tc 1
+  dscp 46 -> tc 5
+  dscp 48 -> tc 6
+  count 64
+SWITCH QOS_DSCP_TO_TC_MAP: oid:0x140000000005de
+10.0.2.1        4      65101    695832    695829       27    0    0 01w1d01h            2        9 N/A
+10.0.2.3        4      65102    695825    695821       27    0    0 01w1d01h            2        9 N/A
+10.0.2.5        4      65103    695815    695813       27    0    0 01w1d01h            2        9 N/A
+10.0.2.7        4      65104    695779    695775       27    0    0 00:01:57            2        9 N/A
+##### Tue Dec  8 04:54:03 UTC 2026 WRITE: hset DSCP_TO_TC_MAP|AZURE 46 6
+0
+--- swss.rec
+2026-11-30.03:32:29.510817|DSCP_TO_TC_MAP|AZURE|SET|0:1|1:1|10:1|11:1|12:1|13:1|14:1|15:1|16:1|17:1|18:1|19:1|2:1|20:1|21:1|22:1|23:1|24:1|25:1|26:1|27:1|28:1|29:1|3:3|30:1|31:1|32:1|33:1|34:1|35:1|36:1|37:1|38:1|39:1|4:4|40:1|41:1|42:1|43:1|44:1|45:1|46:5|47:
+2026-12-08.04:54:03.374244|DSCP_TO_TC_MAP|AZURE|SET|0:1|1:1|10:1|11:1|12:1|13:1|14:1|15:1|16:1|17:1|18:1|19:1|2:1|20:1|21:1|22:1|23:1|24:1|25:1|26:1|27:1|28:1|29:1|3:3|30:1|31:1|32:1|33:1|34:1|35:1|36:1|37:1|38:1|39:1|4:4|40:1|41:1|42:1|43:1|44:1|45:1|46:6|47:
+--- sairedis.rec
+2026-11-30.03:32:55.241654|c|SAI_OBJECT_TYPE_QOS_MAP:oid:0x140000000005e3|SAI_QOS_MAP_ATTR_TYPE=SAI_QOS_MAP_TYPE_TC_TO_QUEUE|SAI_QOS_MAP_ATTR_MAP_TO_VALUE_LIST={"count":8,"list":[{"key":{"color":"SAI_PACKET_COLOR_GREEN",
+2026-12-08.04:54:03.375396|s|SAI_OBJECT_TYPE_QOS_MAP:oid:0x140000000005de|SAI_QOS_MAP_ATTR_MAP_TO_VALUE_LIST={"count":64,"list":[{"key":{"color":"SAI_PACKET_COLOR_GREEN","dot1p":0,"dscp":0,"fc":0,"mpls_exp":0,"pg":0,"pri
+--- syslog
+Nov 30 03:32:22.318917 spine2 WARNING #syncd: :- get: SAI_SWITCH_ATTR_QOS_DSCP_TO_TC_MAP not implemented on oid:0x2100000000
+Dec  8 04:54:03.384317 spine2 NOTICE #orchagent: :- processWorkItem: Set [DSCP_TO_TC_MAP:AZURE]
+ASIC list after change (same oid ASIC_STATE:SAI_OBJECT_TYPE_QOS_MAP:oid:0x140000000005de):
+  dscp 0 -> tc 1
+  dscp 46 -> tc 6
+  dscp 48 -> tc 6
+  count 64
+##### Tue Dec  8 04:54:06 UTC 2026 RESTORE: hset DSCP_TO_TC_MAP|AZURE 46 5
+0
+2026-12-08.04:54:06.570879|s|SAI_OBJECT_TYPE_QOS_MAP:oid:0x140000000005de|SAI_QOS_MAP_ATTR_MAP_TO_VALUE_LIST={"count":64
+ASIC list after restore:
+  dscp 0 -> tc 1
+  dscp 46 -> tc 5
+  dscp 48 -> tc 6
+  count 64
+##### VERIFY
+CONFIG_DB DSCP_TO_TC_MAP|AZURE identical to baseline
+ASIC map list identical to baseline: True
+CONFIG_DB key set identical (319 keys)
+10.0.2.1        4      65101    695838    695835       27    0    0 01w1d01h            2        9 N/A
+10.0.2.3        4      65102    695831    695827       27    0    0 01w1d01h            2        9 N/A
+10.0.2.5        4      65103    695821    695819       27    0    0 01w1d01h            2        9 N/A
+10.0.2.7        4      65104    695786    695782       27    0    0 00:02:03            2        9 N/A

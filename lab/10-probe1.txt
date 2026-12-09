@@ -1,0 +1,211 @@
+=== versions ===
+build_version: ''
+asic_type: vs
+commit_id: '199608ef8'
+libsaimetadata 1.0.0
+libsairedis 1.0.0
+libsaivs 1.0.0
+libswsscommon 1.0.0
+python3-swsscommon 1.0.0
+sonic-utilities-data 1.0-1
+swss 1.0.0
+syncd-vs 1.0.0
+=== tools ===
+swssloglevel   /usr/bin/swssloglevel
+saiplayer      /usr/bin/saiplayer
+saidump        /usr/bin/saidump
+gdb            MISSING
+gdbserver      MISSING
+redis-cli      /usr/bin/redis-cli
+supervisorctl  /usr/local/bin/supervisorctl
+orchagent      /usr/bin/orchagent
+syncd          /usr/bin/syncd
+=== supervisorctl status (head) ===
+arp_update                       STOPPED   Not started
+bgpd                             RUNNING   pid 724, uptime 8 days, 1:24:19
+buffermgrd                       RUNNING   pid 631, uptime 8 days, 1:24:31
+coppmgrd                         RUNNING   pid 231, uptime 8 days, 1:25:00
+fabricmgrd                       RUNNING   pid 684, uptime 8 days, 1:24:22
+fdbsyncd                         RUNNING   pid 276, uptime 8 days, 1:24:56
+fpmsyncd                         RUNNING   pid 328, uptime 8 days, 1:24:49
+gbsyncd                          STOPPED   Not started
+gearsyncd                        STOPPED   Not started
+intfmgrd                         RUNNING   pid 570, uptime 8 days, 1:24:40
+mgmtd                            RUNNING   pid 614, uptime 8 days, 1:24:35
+natmgrd                          RUNNING   pid 673, uptime 8 days, 1:24:26
+natsyncd                         RUNNING   pid 676, uptime 8 days, 1:24:24
+nbrmgrd                          RUNNING   pid 635, uptime 8 days, 1:24:30
+neighsyncd                       RUNNING   pid 244, uptime 8 days, 1:24:58
+orchagent                        RUNNING   pid 217, uptime 8 days, 1:25:02
+pathd                            STOPPED   Not started
+portmgrd                         RUNNING   pid 439, uptime 8 days, 1:24:42
+portsyncd                        RUNNING   pid 187, uptime 8 days, 1:25:05
+redis-chassis                    STOPPED   Not started
+redis-server                     RUNNING   pid 133, uptime 8 days, 1:25:11
+restore_neighbors                STOPPED   Not started
+rsyslogd                         RUNNING   pid 128, uptime 8 days, 1:25:13
+sflowmgrd                        RUNNING   pid 651, uptime 8 days, 1:24:27
+start.sh                         EXITED    Nov 30 03:33 AM
+staticd                          RUNNING   pid 628, uptime 8 days, 1:24:33
+syncd                            RUNNING   pid 178, uptime 8 days, 1:25:07
+teammgrd                         RUNNING   pid 400, uptime 8 days, 1:24:47
+teamsyncd                        RUNNING   pid 300, uptime 8 days, 1:24:53
+tunnelmgrd                       RUNNING   pid 679, uptime 8 days, 1:24:23
+=== orchagent / syncd cmdline ===
+orchagent pid=217: /usr/bin/orchagent -d /var/log/swss -b 8192 -s -m 72:98:2f:41:c2:cc 
+syncd pid=178: /usr/bin/syncd -u -s -B null -l -p /usr/share/sonic/hwsku/sai.profile 
+=== swssloglevel -p ===
+SAI_API_ACL                   SAI_LOG_LEVEL_NOTICE
+SAI_API_ARS                   SAI_LOG_LEVEL_NOTICE
+SAI_API_ARS_PROFILE           SAI_LOG_LEVEL_NOTICE
+SAI_API_BFD                   SAI_LOG_LEVEL_NOTICE
+SAI_API_BMTOR                 SAI_LOG_LEVEL_NOTICE
+SAI_API_BRIDGE                SAI_LOG_LEVEL_NOTICE
+SAI_API_BUFFER                SAI_LOG_LEVEL_NOTICE
+SAI_API_COUNTER               SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_ACL              SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_APPLIANCE        SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_DIRECTION_LOOKUP SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_ENI              SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_FLOW             SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_HA               SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_INBOUND_ROUTING  SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_METER            SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_OUTBOUND_CA_TO_PASAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_OUTBOUND_PORT_MAPSAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_OUTBOUND_ROUTING SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_PA_VALIDATION    SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_TRUSTED_VNI      SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_TUNNEL           SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_VIP              SAI_LOG_LEVEL_NOTICE
+SAI_API_DASH_VNET             SAI_LOG_LEVEL_NOTICE
+SAI_API_DEBUG_COUNTER         SAI_LOG_LEVEL_NOTICE
+SAI_API_DTEL                  SAI_LOG_LEVEL_NOTICE
+SAI_API_FDB                   SAI_LOG_LEVEL_NOTICE
+SAI_API_GENERIC_PROGRAMMABLE  SAI_LOG_LEVEL_NOTICE
+SAI_API_HASH                  SAI_LOG_LEVEL_NOTICE
+SAI_API_HOSTIF                SAI_LOG_LEVEL_NOTICE
+SAI_API_ICMP_ECHO             SAI_LOG_LEVEL_NOTICE
+SAI_API_IPMC                  SAI_LOG_LEVEL_NOTICE
+SAI_API_IPMC_GROUP            SAI_LOG_LEVEL_NOTICE
+SAI_API_IPSEC                 SAI_LOG_LEVEL_NOTICE
+SAI_API_ISOLATION_GROUP       SAI_LOG_LEVEL_NOTICE
+SAI_API_L2MC                  SAI_LOG_LEVEL_NOTICE
+SAI_API_L2MC_GROUP            SAI_LOG_LEVEL_NOTICE
+SAI_API_LAG                   SAI_LOG_LEVEL_NOTICE
+SAI_API_MACSEC                SAI_LOG_LEVEL_NOTICE
+SAI_API_MCAST_FDB             SAI_LOG_LEVEL_NOTICE
+=== CONFIG_DB LOGGER keys ===
+LOGGER|SAI_API_ACL
+LOGGER|SAI_API_ARS
+LOGGER|SAI_API_ARS_PROFILE
+LOGGER|SAI_API_BFD
+LOGGER|SAI_API_BMTOR
+LOGGER|SAI_API_BRIDGE
+LOGGER|SAI_API_BUFFER
+LOGGER|SAI_API_COUNTER
+LOGGER|SAI_API_DASH_ACL
+LOGGER|SAI_API_DASH_APPLIANCE
+LOGGER|SAI_API_DASH_DIRECTION_LOOKUP
+LOGGER|SAI_API_DASH_ENI
+LOGGER|SAI_API_DASH_FLOW
+LOGGER|SAI_API_DASH_HA
+LOGGER|SAI_API_DASH_INBOUND_ROUTING
+LOGGER|SAI_API_DASH_METER
+LOGGER|SAI_API_DASH_OUTBOUND_CA_TO_PA
+LOGGER|SAI_API_DASH_OUTBOUND_PORT_MAP
+LOGGER|SAI_API_DASH_OUTBOUND_ROUTING
+LOGGER|SAI_API_DASH_PA_VALIDATION
+LOGGER|SAI_API_DASH_TRUSTED_VNI
+LOGGER|SAI_API_DASH_TUNNEL
+LOGGER|SAI_API_DASH_VIP
+LOGGER|SAI_API_DASH_VNET
+LOGGER|SAI_API_DEBUG_COUNTER
+LOGGER|SAI_API_DTEL
+LOGGER|SAI_API_FDB
+LOGGER|SAI_API_GENERIC_PROGRAMMABLE
+LOGGER|SAI_API_HASH
+LOGGER|SAI_API_HOSTIF
+LOGGER|SAI_API_ICMP_ECHO
+LOGGER|SAI_API_IPMC
+LOGGER|SAI_API_IPMC_GROUP
+LOGGER|SAI_API_IPSEC
+LOGGER|SAI_API_ISOLATION_GROUP
+LOGGER|SAI_API_L2MC
+LOGGER|SAI_API_L2MC_GROUP
+LOGGER|SAI_API_LAG
+LOGGER|SAI_API_MACSEC
+LOGGER|SAI_API_MCAST_FDB
+--- LOGGER|orchagent
+LOGLEVEL
+NOTICE
+LOGOUTPUT
+SYSLOG
+--- LOGGER|SAI_API_PORT
+LOGLEVEL
+SAI_LOG_LEVEL_NOTICE
+LOGOUTPUT
+SYSLOG
+=== /var/log/swss ===
+total 5360
+drwxr-xr-x 2 root root    4096 Nov 30 03:32 .
+drwxr-xr-x 1 root root    4096 Nov 30 03:32 ..
+-rw-r--r-- 1 root root 5430632 Dec  8 04:52 sairedis.rec
+-rw-r--r-- 1 root root   38904 Dec  8 04:52 swss.rec
+=== sairedis.rec head ===
+2026-11-30.03:32:35.510330|#|recording on: /var/log/swss/sairedis.rec
+2026-11-30.03:32:35.510403|a|INIT_VIEW
+2026-11-30.03:32:35.527072|A|SAI_STATUS_SUCCESS
+2026-11-30.03:32:35.545282|c|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_INIT_SWITCH=true|SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY=0x624b4735e580|SAI_SWITCH_ATTR_SWITCH_SHUTDOWN_REQUEST_NOTIFY=0x624b4735e480|SAI_SWITCH_ATTR_SRC_MAC_ADDRESS=72:98:2F:41:C2:CC
+2026-11-30.03:32:37.482865|g|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_DEFAULT_VIRTUAL_ROUTER_ID=oid:0x0
+2026-11-30.03:32:37.494068|G|SAI_STATUS_SUCCESS|SAI_SWITCH_ATTR_DEFAULT_VIRTUAL_ROUTER_ID=oid:0x3000000000006
+=== sairedis.rec op histogram (field 2) ===
+  23288 q
+  23288 Q
+    260 G
+    220 g
+    166 p
+    107 c
+     68 s
+     40 B
+     30 a
+     30 A
+     28 E
+     20 S
+     16 C
+     10 n
+      9 r
+      7 R
+      1 #
+=== sample lines per op ===
+2026-11-30.03:32:35.545282|c|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_INIT_SWITCH=true|SAI_SWITCH_ATTR_PORT_STATE_CHANGE_NOTIFY=0x624b4735e58
+2026-11-30.03:32:37.780048|s|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_SWITCH_ASIC_SDK_HEALTH_EVENT_NOTIFY=0x624b4735e530
+2026-11-30.03:32:37.482865|g|SAI_OBJECT_TYPE_SWITCH:oid:0x21000000000000|SAI_SWITCH_ATTR_DEFAULT_VIRTUAL_ROUTER_ID=oid:0x0
+2026-11-30.03:32:37.494068|G|SAI_STATUS_SUCCESS|SAI_SWITCH_ATTR_DEFAULT_VIRTUAL_ROUTER_ID=oid:0x3000000000006
+2026-11-30.03:32:38.533381|r|SAI_OBJECT_TYPE_VLAN_MEMBER:oid:0x270000000000d0
+2026-11-30.03:34:32.364038|n|port_state_change|[{"port_error_status":"SAI_PORT_ERROR_STATUS_MAC_LOCAL_FAULT","port_id":"oid:0x1000000000003","port_state":"SAI_P
+=== core pattern / ulimit ===
+|/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E
+unlimited
+=== saiplayer -h ===
+Usage: saiplayer [-u] [-i] [-C] [-d] [-s] [-m] [-z mode] [-r] [-p profile] [-x contextConfig] [-h] recordfile
+
+    -u --useTempView:
+        Enable temporary view between init and apply
+
+    -i --inspectAsic:
+        Inspect ASIC by ASIC DB
+
+    -C --skipNotifySyncd:
+        Will not send notify init/apply view to syncd
+
+    -d --enableDebug:
+=== syslog location ===
+-rw-r----- 1 root root 88619713 Dec  8 04:57 /var/log/syslog
+604196
+=== BGP ===
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.1.1        4      65101    696040    696044       35    0    0 01:30:38            2        9 N/A
+10.0.1.3        4      65102    696038    696040       35    0    0 00:16:41            2        9 N/A
+10.0.1.5        4      65103    696027    696028       35    0    0 01w1d01h            2        9 N/A
+10.0.1.7        4      65104    695992    695991       35    0    0 00:05:29            2        9 N/A
